@@ -180,6 +180,54 @@ html.in-app .install-ui,html.in-app #installBanner{display:none!important}
   .rctl .qchips{gap:8px}
   .rctl .qchips .chip{min-height:42px}
 }
+
+/* ===== phone: bottom navigation + steps (one step back / forward) ===== */
+#bnav,#stepbar{display:none}
+@media (max-width:900px){
+  .panel .tabs{display:none!important}
+  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #bnav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;min-height:56px;padding:4px 0;cursor:pointer}
+  #bnav button i{display:grid;place-items:center;padding:4px 16px;border-radius:999px;transition:background .15s}
+  #bnav button svg.i{width:22px;height:22px}
+  #bnav button.on{color:var(--accent);font-weight:600}
+  #bnav button.on i{background:var(--accent-soft)}
+  #stepbar{display:flex;position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:69;align-items:center;gap:6px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.10)}
+  #stepbar .sbtn{flex:none;display:flex;align-items:center;gap:2px;border:0;border-radius:10px;padding:0 10px;min-height:40px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}
+  #stepbar .sbtn.next{background:var(--accent);color:#fff}
+  #stepbar .sbtn:disabled{opacity:.35}
+  #stepbar .sbtn svg.i{width:18px;height:18px}
+  #stepbar .sinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+  #stepbar .sinfo small{font-size:11px;color:var(--muted)}
+  #stepbar .sinfo b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #stepbar .sdots{display:flex;gap:4px;margin-top:3px}#stepbar .sdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}#stepbar .sdots i.on{width:16px;background:var(--accent)}
+  .app{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+  #toast{bottom:calc(130px + env(safe-area-inset-bottom))!important}
+  #pasteBar,#newBar{bottom:calc(122px + env(safe-area-inset-bottom))!important}
+  html.reel-open #bnav,html.reel-open #stepbar{display:none}
+  html[data-tab="settings"] .stage,html[data-tab="library"] .stage{display:none}
+  /* the card gets smaller while you scroll the controls, so they have room */
+  #cv{transition:max-height .2s ease}
+  html.compact #cv{max-height:22vh!important}
+  html.compact .stage .hint,html.compact .stage .warnline{display:none}
+  html.compact .stagebar .btn{min-height:42px!important;font-size:0!important;gap:0!important}
+  html.compact .stagebar .btn.primary{font-size:12.5px!important;gap:4px!important;flex-direction:row}
+  html.compact .v2top{margin-bottom:4px}
+  html.compact .v2top .seg.mode button{padding:4px 6px}
+  /* book + number in one even row */
+  #src-hadith > .row:first-of-type{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px;align-items:end}
+  #src-hadith > .row:first-of-type .fld{margin:0;min-width:0}
+  #src-hadith > .row:first-of-type select,#src-hadith > .row:first-of-type input{height:52px;width:100%;box-sizing:border-box}
+  #src-ayah > .row:first-of-type{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:end}
+  #src-ayah > .row:first-of-type .fld{margin:0;min-width:0}
+  #src-ayah > .row:first-of-type select,#src-ayah > .row:first-of-type input{height:52px;width:100%;box-sizing:border-box}
+  .hbtns{margin-top:10px}
+}
+.verbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}.verbox>div{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.verbox small{color:var(--muted);font-size:12px}.verbox b{font-size:17px}
+.vclh{display:block;margin:12px 0 6px;font-size:13.5px}
+.vcadd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:6px;margin-top:8px}.vcadd input{min-width:0}
+.vci{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--surface)}
+.vci.on{border-color:var(--accent);background:var(--accent-soft)}.vci div{flex:1;min-width:0}.vci b{display:block;font-size:14px}.vci small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vci .btn{min-height:38px}
 .abggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .abgi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:12px;background:var(--surface2,rgba(0,0,0,.04));cursor:pointer;font:inherit;color:inherit}
 .abgi canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block}
@@ -616,6 +664,7 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
       <button type="button" class="btn desk-only" id="themeBtn" title="theme">🌙</button>
     </div>
   </div>
+</header>
 
 <main class="app">
   <!-- ===== STAGE: mode, live card, the few actions used on every post ===== -->
@@ -939,6 +988,24 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
     <!-- SETTINGS (opened from the menu) -->
     <div class="pane hidden" id="p-settings">
       <div class="v3pagehead"><b data-v2t="settings"></b></div>
+      <div class="sect" id="verSect"><h4><span data-i18n="verTitle"></span></h4>
+        <div class="verbox"><div><small data-i18n="verWeb"></small><b id="verWebV"></b></div><div><small data-i18n="verApp"></small><b id="verAppV"></b></div></div>
+        <p class="note" id="verState" style="margin:8px 0"></p>
+        <div class="row"><button type="button" class="btn primary" id="verCheck" data-i18n="verCheck"></button><a class="btn" id="verApk" href="https://github.com/taiful666/TFPCGIAIFM/releases/download/android-latest/TF-Post-Maker.apk" target="_blank" rel="noopener" data-i18n="verApk"></a></div>
+        <p class="note" data-i18n="verNote"></p>
+      </div>
+      <div class="sect" id="voiceSect"><h4><span data-i18n="vcTitle"></span><small>Cartesia AI</small></h4>
+        <label class="fld"><span data-i18n="vcKey"></span><input type="password" id="vcKey" placeholder="sk_car_..." autocomplete="off"></label>
+        <div class="grid2">
+          <label class="fld"><span data-i18n="vcModel"></span><select id="vcModel"><option value="sonic-3">sonic-3</option><option value="sonic-3.5">sonic-3.5</option><option value="sonic-3.6">sonic-3.6</option><option value="sonic-latest">sonic-latest</option></select></label>
+          <label class="fld"><span><span data-i18n="vcSpeed"></span>: <b id="vcSpeedV"></b></span><input type="range" id="vcSpeed" min="0.7" max="1.3" step="0.05"></label>
+        </div>
+        <b class="vclh" data-i18n="vcList"></b>
+        <div class="lib" id="vcList"></div>
+        <div class="vcadd"><input type="text" id="vcName" data-i18n-ph="vcNamePh"><input type="text" id="vcId" placeholder="Voice ID" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" id="vcAdd" data-i18n="vcAddBtn"></button></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn" id="vcTest" data-i18n="vcTest"></button><span class="status hidden" id="vcStatus"><span class="spin"></span><span data-i18n="loading"></span></span></div>
+        <p class="note" data-i18n="vcNote"></p>
+      </div>
       <div class="sect"><h4><span data-i18n="appLook"></span></h4>
         <div class="row"><button type="button" class="btn" id="langBtn2"></button><button type="button" class="btn" id="themeBtn2"></button><button type="button" class="btn primary install-ui" id="installBtn3" data-i18n="installHow"></button></div>
       </div>
@@ -1053,6 +1120,17 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
         <label class="fld" id="rvVolBox" style="margin-top:10px"><span data-i18n="rVol"></span><input type="range" id="rvVol" min="0" max="100" step="1" value="70"></label>
         <p class="note" id="rvSoundNote"></p>
       </div>
+      <div class="sect" id="rvVoiceSect">
+        <h4><span data-i18n="rvVoiceT"></span><small id="rvVoiceStat"></small></h4>
+        <label class="chk"><input type="checkbox" id="rvVoiceOn"> <span data-i18n="rvVoiceOn"></span></label>
+        <div id="rvVoiceBox">
+          <div class="qchips" id="rvVoiceList" style="margin:8px 0"></div>
+          <label class="fld"><span data-i18n="rvVVol"></span><input type="range" id="rvVVol" min="0" max="150" step="1"></label>
+          <label class="fld"><span data-i18n="rvDuck"></span><input type="range" id="rvDuck" min="0" max="90" step="1"></label>
+          <div class="row"><button type="button" class="btn" id="rvVoiceGen" data-i18n="rvVoiceGen"></button><button type="button" class="btn sm" id="rvVoiceSet" data-i18n="rvVoiceSet"></button></div>
+        </div>
+        <p class="note" data-i18n="rvVoiceNote"></p>
+      </div>
       <details class="sect"><summary data-i18n="rManual"></summary><div id="rvManualBox"></div></details>
       <p class="note" data-i18n="rTip" style="text-align:center"></p>
     </div>
@@ -1092,6 +1170,8 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
   <button type="button" class="v2item" id="v2Lang"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span data-v2t="lang"></span><small id="v2LangNow"></small></button>
   <button type="button" class="v2item install-ui" id="v2Install"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></span><span data-v2t="install"></span></button>
 </div></div>
+<div id="stepbar" role="navigation" aria-label="steps"><button type="button" class="sbtn" id="stepPrev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="stPrevS"></span></button><div class="sinfo"><small id="stepNum"></small><b id="stepName"></b><span class="sdots" id="stepDots"></span></div><button type="button" class="sbtn next" id="stepNext"><span data-i18n="stNextS"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<nav id="bnav" role="tablist"><button type="button" data-nav="text"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span data-i18n="nvHome"></span></button><button type="button" data-nav="design"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg></i><span data-i18n="nvDesign"></span></button><button type="button" data-nav="motion"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></i><span data-i18n="nvMotion"></span></button><button type="button" data-nav="library"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></i><span data-i18n="nvLib"></span></button><button type="button" data-nav="settings"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><span data-i18n="nvSet"></span></button></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -2402,7 +2482,7 @@ function setMode(m){
 const TAB_ALIAS = { story:['text','story'], hadith:['text','hadith'], ayah:['text','ayah'], image:['design','image'], brand:['design','brand'] };
 function showTab(k){
   let sub = null; if(TAB_ALIAS[k]){ sub = TAB_ALIAS[k][1]; k = TAB_ALIAS[k][0]; }
-  S.tab = k;
+  S.tab = k; document.documentElement.dataset.tab = k;
   if(k === 'text' && sub) showSrc(sub);
   if(k === 'design') showDes(sub);
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
@@ -2410,7 +2490,8 @@ function showTab(k){
   if(k === 'design') renderGallery();
   if(k === 'library'){ renderLib(); renderUsed(); }
   if(k === 'caption') renderMono();
-  if(k === 'settings') memUi();
+  if(k === 'settings'){ memUi(); verUi(false); }
+  if(typeof bnavUi === 'function' && $('stepNum')) bnavUi();
   refreshKeyHints();
   if(matchMedia('(max-width:900px)').matches && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4032,7 +4113,7 @@ function init(){
   $('modalDl').addEventListener('click', () => { $('modal').classList.add('hidden'); downloadCard('png'); });
   $('modal').addEventListener('click', e => { if(e.target === $('modal')) $('modal').classList.add('hidden'); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape'){ $('shareModal').classList.add('hidden'); $('modal').classList.add('hidden'); $('resetModal').classList.add('hidden'); $('installModal').classList.add('hidden'); } });
-  wireCanvas(); reelWire();
+  wireCanvas(); reelWire(); bnavWire(); voiceWire(); verWire();
   $('memSaveBtn').addEventListener('click', () => memSave(false)); $('memDriveBtn').addEventListener('click', () => memSave(true));
   $('memLoadBtn').addEventListener('click', () => $('memFile').click()); $('memFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if(f) memLoadFile(f); });
   memUi();
@@ -4432,11 +4513,11 @@ const RGROUPS = ['cam', 'txt', 'txtH', 'txtA', 'txtR', 'fx', 'isl', 'grade', 'in
 const RG_TXT = ['txt', 'txtH', 'txtA', 'txtR'];
 const RS = Object.assign({ open:false, playing:false, t:0, t0:0, raf:0, recipe:null, nLines:1, nWords:1, audio:null, audioKey:'', audioJob:null,
   actx:null, src:null, gain:null, ownBuf:null, ownName:'', exporting:false, cancel:false, blob:null, url:'', name:'', cv:null, cardCv:null, bg:null, shadow:null, grain:null, parts:null, partsKey:'' },
-  { dur:10, durPref:'auto', pace:'mid', fps:30, ratio:'9:16', layout:'fill', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
+  { dur:10, durPref:'auto', pace:'mid', fps:30, voiceOn:false, vvol:100, duck:65, ratio:'9:16', layout:'fill', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
 RS.fixed = RS.fixed || {}; if(RS.durPref !== 'auto') RS.durPref = +RS.durPref || 'auto'; RS.fps = RS.fps === 60 ? 60 : 30;
 const PACE = { slow:2.0, mid:2.6, fast:3.3 };
 const EXDIM = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
-function reelSavePrefs(){ store.set('reel_prefs', { durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
+function reelSavePrefs(){ store.set('reel_prefs', { voiceOn:RS.voiceOn, vvol:RS.vvol, duck:RS.duck, durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
 function reelSound(){ return RS.sound || (MODE === 'islamic' ? 'serene' : 'pad'); }
 function reelKey(r){ return [r.cam, r.txt, r.txtH, r.txtA, r.txtR, r.fx, r.isl, r.grade, r.intro].join('|'); }
 function reelHist(){ return store.get('reel_hist_' + MODE, []); }
@@ -4482,6 +4563,7 @@ function reelReadSec(m, wps){
   return Math.max(0.5, n / wps);
 }
 function reelSchedule(){
+  if(reelVoiceSchedule()) return;
   const r = RS.recipe || {}, M = REEL.meta || [], n = Math.max(1, RS.nLines), wps = PACE[RS.pace] || PACE.mid;
   const t0 = r.intro === 'none' ? 0.35 : 0.75, st = [], rd = [], first = {};
   let t = t0, prevK = null, words = 0;
@@ -4914,12 +4996,17 @@ async function reelSynth(kind, dur, seed){
     const g = pk > 1e-4 ? Math.min(8, 0.8 / pk) : 1; if(g !== 1) for(let c = 0; c < out.numberOfChannels; c++){ const d = out.getChannelData(c); for(let i = 0; i < d.length; i++) d[i] *= g; } }
   return out;
 }
-function reelAudioKey(){ const s = reelSound(); return s === 'silent' || (s === 'own' && !RS.ownBuf) ? '' : [s, RS.dur, RS.recipe && RS.recipe.seed, s === 'own' ? RS.ownName + '@' + RS.ownOff : ''].join('|'); }
+function reelAudioKey(){ const s = reelSound(), v = reelVoiceReady(), noMusic = s === 'silent' || (s === 'own' && !RS.ownBuf);
+  if(noMusic && !v) return '';
+  return [noMusic ? 'silent' : s, RS.dur, RS.recipe && RS.recipe.seed, s === 'own' ? RS.ownName + '@' + RS.ownOff : '', v ? 'v:' + RS.voice.key + ':' + RS.vol + ':' + RS.vvol + ':' + RS.duck : ''].join('|'); }
+/* with a voice the volumes are mixed into the sound itself (music ducks under the voice), so play / export it at full level */
+function reelOutGain(){ return reelVoiceReady() ? 1 : RS.vol / 100; }
 function reelAudio(){
   const key = reelAudioKey(); if(!key){ RS.audio = null; RS.audioKey = ''; return Promise.resolve(null); }
   if(RS.audioKey === key && RS.audio) return Promise.resolve(RS.audio);
   if(RS.audioJob && RS.audioJob.key === key) return RS.audioJob.p;
-  const p = reelSynth(reelSound(), RS.dur, RS.recipe ? RS.recipe.seed : 1).then(b => { if(reelAudioKey() === key){ RS.audio = b; RS.audioKey = key; } return b; }).catch(e => { console.warn(e); return null; });
+  const snd = reelSound(), noMusic = snd === 'silent' || (snd === 'own' && !RS.ownBuf);
+  const p = (noMusic ? Promise.resolve(null) : reelSynth(snd, RS.dur, RS.recipe ? RS.recipe.seed : 1)).then(b => reelVoiceReady() ? reelMix(b) : b).then(b => { if(reelAudioKey() === key){ RS.audio = b; RS.audioKey = key; } return b; }).catch(e => { console.warn(e); return null; });
   RS.audioJob = { key, p }; return p;
 }
 function reelStopAudio(){ if(RS.src){ try{ RS.src.stop(); }catch(e){} RS.src = null; } }
@@ -4928,7 +5015,7 @@ async function reelPlayAudio(from){
   const buf = await reelAudio(); if(!buf || !RS.playing) return;
   try{ if(!RS.actx) RS.actx = new (window.AudioContext || window.webkitAudioContext)(); if(RS.actx.state === 'suspended') await RS.actx.resume(); }catch(e){ return; }
   reelStopAudio();
-  const s = RS.actx.createBufferSource(), g = RS.actx.createGain(); s.buffer = buf; g.gain.value = RS.vol / 100; s.connect(g); g.connect(RS.actx.destination);
+  const s = RS.actx.createBufferSource(), g = RS.actx.createGain(); s.buffer = buf; g.gain.value = reelOutGain(); s.connect(g); g.connect(RS.actx.destination);
   const at = RS.playing ? (performance.now() - RS.t0) / 1000 : from; s.start(0, Math.max(0, Math.min(buf.duration - 0.01, at))); RS.src = s; RS.gain = g;
 }
 
@@ -4967,6 +5054,7 @@ function reelArChanged(){ if(!RS.open) return; RS.bg = null; reelUi(); reelRefre
 function reelChip(label, on, data){ return '<button type="button" class="chip' + (on ? ' on' : '') + '" ' + data + '>' + label + '</button>'; }
 function reelUi(){
   const r = RS.recipe; if(!r) return;
+  reelVoiceUi();
   $('rvMode').textContent = MODE === 'islamic' ? '🕌 ' + t('mIslamic') : '🌸 ' + t('mGeneral');
   const ic = { cam:'🎥', txt:'✍️', txtH:'🔠', txtA:'🕋', txtR:'📚', fx:'✨', isl:'🌙', grade:'🎨', intro:'🎬' };
   $('rvTags').innerHTML = reelGroups().filter(g => g !== 'txtA' || (MODE === 'islamic' && arShow() && norm(F().arabic))).map(g => '<span class="rtag' + (RS.fixed[g] ? ' fix' : '') + '">' + ic[g] + ' ' + L(RX[g][r[g]].n) + '</span>').join('');
@@ -4996,13 +5084,14 @@ function reelOpen(){
   RS.open = true; $('reelSheet').classList.remove('hidden'); document.documentElement.classList.add('reel-open');
   try{ history.pushState({ reel:1 }, ''); }catch(e){}
   $('rvDone').classList.add('hidden');
-  ensureFonts().then(() => { if(!RS.recipe || RS.recipeMode !== MODE){ RS.recipeMode = MODE; RS.recipe = null; reelRoll(); } else { reelUi(); reelRefresh(true); } reelPlay(true); });
+  ensureFonts().then(() => { if(!RS.recipe || RS.recipeMode !== MODE){ RS.recipeMode = MODE; RS.recipe = null; reelRoll(); } else { reelUi(); reelRefresh(true); } reelPlay(true);
+    if(reelVoiceWanted() && !reelVoiceReady()) reelVoiceMake(false); bnavUi(); });
 }
 function reelClose(fromPop){
   if(!RS.open || RS.exporting) { if(fromPop && RS.exporting) try{ history.pushState({ reel:1 }, ''); }catch(e){} return; }
   RS.open = false; reelPlay(false); $('reelSheet').classList.add('hidden'); document.documentElement.classList.remove('reel-open');
   if(!fromPop && history.state && history.state.reel) try{ history.back(); }catch(e){}
-  render(); abgLoop();
+  render(); abgLoop(); bnavUi();
 }
 function reelBusy(on, txt){ $('rvBusy').classList.toggle('hidden', !on); if(txt != null) $('rvBusyTxt').textContent = txt; if(on) $('rvBusyBar').style.width = '0%'; }
 function reelProgress(p, txt){ $('rvBusyBar').style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%'; if(txt) $('rvBusySub').textContent = txt; }
@@ -5027,10 +5116,13 @@ function keepAwakeStart(){
   wake(); KEEP.onVis = () => { wake(); if(KEEP.el && KEEP.el.paused) try{ KEEP.el.play().catch(() => {}); }catch(e){} }; document.addEventListener('visibilitychange', KEEP.onVis);
   try{ if(navigator.locks) navigator.locks.request('tf-reel-export', () => new Promise(r => { KEEP.release = r; })).catch(() => {}); }catch(e){}
   KEEP.title = document.title;
+  const W = nativeWork(); if(W) try{ W.start({ title:t('rWorking'), text:'0%' }); }catch(e){}
 }
-function keepAwakeProgress(p){ const pc = Math.round(p * 100) + '%'; try{ document.title = pc + ' · ' + t('rWorking'); }catch(e){}
+function nativeWork(){ try{ const C2 = window.Capacitor; return C2 && C2.isPluginAvailable && C2.isPluginAvailable('TFWork') ? C2.Plugins.TFWork : null; }catch(e){ return null; } }
+function keepAwakeProgress(p){ const pc = Math.round(p * 100) + '%'; const W = nativeWork(); if(W) try{ W.update({ percent:Math.round(p * 100), text:pc }); }catch(e){} try{ document.title = pc + ' · ' + t('rWorking'); }catch(e){}
   try{ if(navigator.mediaSession && navigator.mediaSession.metadata) navigator.mediaSession.metadata.title = pc + ' · ' + t('rWorking'); }catch(e){} }
-function keepAwakeStop(){
+function keepAwakeStop(ok){
+  const W = nativeWork(); if(W) try{ W.stop({ done:!!ok, title:ok ? t('rDoneT') : '', text:'' }); }catch(e){}
   try{ if(KEEP.el){ KEEP.el.pause(); KEEP.el.removeAttribute('src'); KEEP.el.load(); } }catch(e){}
   try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } }catch(e){}
   try{ if(KEEP.wake) KEEP.wake.release(); }catch(e){} KEEP.wake = null;
@@ -5046,12 +5138,14 @@ async function reelExport(){
   reelPlay(false); RS.exporting = true; RS.cancel = false; reelBusy(true, t('rWorking')); reelProgress(0, t('rKeepBg'));
   let res = null, note = '';
   try{
-    await ensureFonts(); reelCount();
+    await ensureFonts();
+    if(reelVoiceWanted() && !reelVoiceReady()){ reelProgress(0, t('rvMaking')); await reelVoiceMake(true); }
+    reelCount();
     res = await reelExportFast();
     if(!res && !RS.cancel){ reelProgress(0, t('rSlow')); res = await reelExportRec(); }
     if(res && res.noAudio) note = t('rNoAudio');
   }catch(e){ console.error(e); toast(t('rFail') + (e && e.message || e)); res = null; }
-  keepAwakeStop();
+  keepAwakeStop(!!(res && res.blob));
   if(res && res.blob && document.hidden) try{ navigator.vibrate && navigator.vibrate([120, 80, 120]); }catch(e){}
   RS.exporting = false; reelBusy(false);
   if(RS.cancel){ toast(t('rCancelled')); RS.t = 0; reelDraw(); return; }
@@ -5085,7 +5179,7 @@ async function reelExportFast(){
   let err = null;
   if(ac){
     const ae = new AudioEncoder({ output:(ch, meta) => muxer.addAudioChunk(ch, meta), error:e => err = e }); ae.configure(ac.cfg);
-    const v = RS.vol / 100, Lc = buf.getChannelData(0), Rc = buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0), CH = 4800;
+    const v = reelOutGain(), Lc = buf.getChannelData(0), Rc = buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0), CH = 4800;
     for(let s = 0; s < buf.length; s += CH){ const n = Math.min(CH, buf.length - s), d = new Float32Array(n * 2);
       for(let i = 0; i < n; i++){ d[i] = Lc[s + i] * v; d[n + i] = Rc[s + i] * v; }
       const a = new AudioData({ format:'f32-planar', sampleRate:48000, numberOfFrames:n, numberOfChannels:2, timestamp:Math.round(s * 1e6 / 48000), data:d }); ae.encode(a); a.close(); }
@@ -5112,7 +5206,7 @@ async function reelExportRec(){
   const stream = cv.captureStream(30); let noAudio = false, src = null;
   const buf = reelAudioKey() ? await reelAudio() : null;
   if(buf){ try{ if(!RS.actx) RS.actx = new (window.AudioContext || window.webkitAudioContext)(); await RS.actx.resume(); const dst = RS.actx.createMediaStreamDestination();
-    src = RS.actx.createBufferSource(); src.buffer = buf; const g = RS.actx.createGain(); g.gain.value = RS.vol / 100; src.connect(g); g.connect(dst); dst.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }catch(e){ noAudio = true; } }
+    src = RS.actx.createBufferSource(); src.buffer = buf; const g = RS.actx.createGain(); g.gain.value = reelOutGain(); src.connect(g); g.connect(dst); dst.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }catch(e){ noAudio = true; } }
   const types = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || '';
   const rec = new MediaRecorder(stream, mime ? { mimeType:mime, videoBitsPerSecond:6e6 } : undefined), chunks = [];
@@ -5184,8 +5278,8 @@ function reelWire(){
     catch(err){ console.warn(err); toast(t('rOwnFail')); } e.target.value = ''; });
   $('rvOwnOff').addEventListener('input', e => { $('rvOwnOffV').textContent = e.target.value; });
   $('rvOwnOff').addEventListener('change', e => { RS.ownOff = +e.target.value; reelSavePrefs(); if(RS.playing) reelPlayAudio(RS.t); else reelAudio(); });
-  $('rvVol').addEventListener('input', e => { RS.vol = +e.target.value; if(RS.gain) RS.gain.gain.value = RS.vol / 100; });
-  $('rvVol').addEventListener('change', reelSavePrefs);
+  $('rvVol').addEventListener('input', e => { RS.vol = +e.target.value; if(RS.gain && !reelVoiceReady()) RS.gain.gain.value = RS.vol / 100; });
+  $('rvVol').addEventListener('change', () => { reelSavePrefs(); if(reelVoiceReady()) reelRemix(); });
   $('rvManualBox').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if(!b) return; const g = b.dataset.g, v = b.dataset.v;
     if(v) RS.fixed[g] = v; else delete RS.fixed[g];
     reelSavePrefs(); if(v){ RS.recipe[g] = v; if(g === 'fx') RS.parts = null; reelRefresh(true); reelUi(); } else reelUi(); if(!RS.playing) reelPlay(true); });
@@ -5194,6 +5288,232 @@ function reelWire(){
   $('rvAnother').addEventListener('click', () => { $('rvDone').classList.add('hidden'); try{ $('rvVideo').pause(); }catch(e){} reelRoll(); reelPlay(true); });
   $('rvDoneX').addEventListener('click', () => { $('rvDone').classList.add('hidden'); try{ $('rvVideo').pause(); }catch(e){} });
 }
+
+/* ================= 📱 bottom navigation + steps (one step back / one step forward) ================= */
+Object.assign(T.en, { nvHome:'Write', nvDesign:'Design', nvMotion:'Motion', nvLib:'Library', nvSet:'Settings', stPrevS:'Back', stNextS:'Next', stepOf:'Step {a} of {b}',
+  stp1:'Write / hadith / ayah', stp2:'Design & background', stp3:'Motion & voice (reel)', stp4:'Caption', stp5:'Save & share' });
+Object.assign(T.bn, { nvHome:'লেখা', nvDesign:'ডিজাইন', nvMotion:'মোশন', nvLib:'লাইব্রেরি', nvSet:'সেটিংস', stPrevS:'আগের', stNextS:'পরের', stepOf:'ধাপ {a} / {b}',
+  stp1:'লেখা / হাদিস / আয়াত', stp2:'ডিজাইন ও ব্যাকগ্রাউন্ড', stp3:'মোশন ও ভয়েস (রিল)', stp4:'ক্যাপশন', stp5:'সেভ ও শেয়ার' });
+const STEPS = ['text', 'design', 'motion', 'caption', 'share'];
+let STEP = 0;
+function stepGo(i){
+  STEP = Math.max(0, Math.min(STEPS.length - 1, i)); const k = STEPS[STEP];
+  if(k === 'motion'){ reelOpen(); }
+  else if(k === 'share'){ if(RS.open) reelClose(false); const b = $('v3ExportBtn'); if(b) b.click(); }
+  else { if(RS.open) reelClose(false); showTab(k); const pn = document.querySelector('.panel'); if(pn && matchMedia('(max-width:900px)').matches) pn.scrollIntoView({ block:'start', behavior:'smooth' }); }
+  bnavUi();
+}
+function bnavUi(){
+  const cur = RS.open ? 'motion' : S.tab, si = STEPS.indexOf(cur); if(si >= 0) STEP = si;
+  document.querySelectorAll('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (cur === 'caption' ? 'text' : cur)));
+  if(!$('stepNum')) return;
+  $('stepNum').textContent = t('stepOf').replace('{a}', bnN(STEP + 1)).replace('{b}', bnN(STEPS.length));
+  $('stepName').textContent = t('stp' + (STEP + 1));
+  $('stepDots').innerHTML = STEPS.map((x, i) => '<i class="' + (i === STEP ? 'on' : '') + '"></i>').join('');
+  $('stepPrev').disabled = STEP === 0; $('stepNext').disabled = STEP === STEPS.length - 1;
+}
+function bnavWire(){
+  document.querySelectorAll('#bnav [data-nav]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.nav;
+    if(k === 'motion'){ stepGo(2); return; }
+    if(RS.open) reelClose(false);
+    showTab(k); window.scrollTo({ top:0, behavior:'smooth' }); bnavUi();
+  }));
+  $('stepPrev').addEventListener('click', () => stepGo(STEP - 1));
+  $('stepNext').addEventListener('click', () => stepGo(STEP + 1));
+  let compact = false;
+  const onScroll = () => { if(!matchMedia('(max-width:900px)').matches){ if(compact){ compact = false; document.documentElement.classList.remove('compact'); } return; }
+    const y = window.scrollY; if(!compact && y > 170){ compact = true; document.documentElement.classList.add('compact'); } else if(compact && y < 30){ compact = false; document.documentElement.classList.remove('compact'); } };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  bnavUi();
+}
+
+/* ================= 🎙️ VOICE (Cartesia AI) — your own saved voices read the card; the music ducks under the voice ================= */
+Object.assign(T.en, { vcTitle:'🎙️ Voice (text-to-speech)', vcKey:'Cartesia API key', vcModel:'Model', vcSpeed:'Speed', vcList:'Saved voices', vcNamePh:'Name (e.g. My voice)', vcAddBtn:'+ Add',
+  vcTest:'▶ Test the selected voice', vcUse:'Use', vcDel:'Delete', vcEmpty:'No voice saved yet — add a name and the Voice ID from play.cartesia.ai (Voices → your voice → copy ID).',
+  vcNote:'The key stays only on this phone. Add as many voices as you like (e.g. your cloned voice); the one marked ✓ is used in reels.', vcAdded:'Voice saved', vcNeed:'Add the Cartesia API key and a voice in Settings first',
+  vcFail:'Voice could not be made: ', vcCors:'This browser blocked the voice request — use the Android app (it works there).',
+  rvVoiceT:'🎙️ Voice-over', rvVoiceOn:'Read the card aloud (Cartesia voice)', rvVVol:'Voice volume', rvDuck:'Music goes down while the voice speaks',
+  rvVoiceGen:'🔄 Make the voice again', rvVoiceSet:'⚙ Voices', rvVoiceNote:'Heading, text, reference and lesson are read one after another; each line appears when it is spoken, and the length follows the voice.',
+  rvMaking:'🎙️ Making the voice…', rvVReady:'✓ voice ready', rvVNone:'no voice yet', rVol:'Music volume',
+  verTitle:'ℹ️ App version & updates', verWeb:'App (page) version', verApp:'Android app build', verCheck:'🔄 Check for update', verApk:'⬇ Latest APK',
+  verNote:'Page updates arrive by themselves every time the app opens. A new Android build is offered inside the app and installs over the old one (same signing key) — your work stays.',
+  verLatest:'✓ You have the latest version', verNew:'New build available: {v}', verOffline:'Could not check — no internet?', verWebOnly:'Running in the browser — the page is always the newest.' });
+Object.assign(T.bn, { vcTitle:'🎙️ ভয়েস (লেখা থেকে কণ্ঠ)', vcKey:'Cartesia API কী', vcModel:'মডেল', vcSpeed:'গতি', vcList:'সেভ করা ভয়েস', vcNamePh:'নাম (যেমন: আমার কণ্ঠ)', vcAddBtn:'+ যোগ',
+  vcTest:'▶ বাছাই করা ভয়েস শুনুন', vcUse:'ব্যবহার', vcDel:'মুছুন', vcEmpty:'এখনো কোনো ভয়েস সেভ হয়নি — নাম আর play.cartesia.ai থেকে Voice ID (Voices → আপনার ভয়েস → ID কপি) দিয়ে যোগ করুন।',
+  vcNote:'কী শুধু এই ফোনেই থাকে। যত খুশি ভয়েস যোগ করুন (যেমন নিজের ক্লোন করা কণ্ঠ); ✓ চিহ্ন দেওয়াটা রিলে ব্যবহার হবে।', vcAdded:'ভয়েস সেভ হয়েছে', vcNeed:'আগে সেটিংসে Cartesia API কী ও একটি ভয়েস যোগ করুন',
+  vcFail:'ভয়েস তৈরি হয়নি: ', vcCors:'এই ব্রাউজার ভয়েসের অনুরোধ আটকে দিয়েছে — অ্যান্ড্রয়েড অ্যাপ থেকে ব্যবহার করুন (সেখানে কাজ করে)।',
+  rvVoiceT:'🎙️ ভয়েস ওভার', rvVoiceOn:'কার্ডের লেখা কণ্ঠে পড়ে শোনাও (Cartesia)', rvVVol:'ভয়েসের ভলিউম', rvDuck:'ভয়েস চলার সময় মিউজিক কতটা কমবে',
+  rvVoiceGen:'🔄 ভয়েস আবার তৈরি', rvVoiceSet:'⚙ ভয়েস তালিকা', rvVoiceNote:'শিরোনাম, মূল লেখা, রেফারেন্স ও শিক্ষা একটার পর একটা পড়া হয়; যে লাইন পড়া হচ্ছে ঠিক তখনই সেটা পর্দায় আসে, আর ভিডিওর দৈর্ঘ্য ভয়েস অনুযায়ী হয়।',
+  rvMaking:'🎙️ ভয়েস তৈরি হচ্ছে…', rvVReady:'✓ ভয়েস প্রস্তুত', rvVNone:'এখনো ভয়েস নেই', rVol:'মিউজিকের ভলিউম',
+  verTitle:'ℹ️ অ্যাপ ভার্সন ও আপডেট', verWeb:'অ্যাপের (পেজ) ভার্সন', verApp:'অ্যান্ড্রয়েড অ্যাপ বিল্ড', verCheck:'🔄 আপডেট আছে কিনা দেখুন', verApk:'⬇ সর্বশেষ APK',
+  verNote:'পেজের আপডেট প্রতিবার অ্যাপ খুললেই নিজে থেকে আসে। নতুন অ্যান্ড্রয়েড বিল্ড এলে অ্যাপের ভেতরেই জানাবে ও পুরোনোটার উপর বসে যাবে (একই সিগনেচার কী) — আপনার কাজ থেকে যাবে।',
+  verLatest:'✓ আপনি সর্বশেষ ভার্সনে আছেন', verNew:'নতুন বিল্ড এসেছে: {v}', verOffline:'দেখা গেল না — ইন্টারনেট আছে তো?', verWebOnly:'ব্রাউজারে চলছে — পেজ সবসময় সর্বশেষ।' });
+const WEB_VER = '2.1 (v20)';
+const VC = { key:store.get('vc_key', ''), model:store.get('vc_model', 'sonic-3'), speed:+store.get('vc_speed', 1) || 1, voices:store.get('vc_voices', []), sel:store.get('vc_sel', '') };
+const VC_BUF = new Map();
+function vcSave(){ store.set('vc_key', VC.key); store.set('vc_model', VC.model); store.set('vc_speed', VC.speed); store.set('vc_voices', VC.voices); store.set('vc_sel', VC.sel); }
+function vcCur(){ return VC.voices.find(v => v.id === VC.sel) || VC.voices[0] || null; }
+const b64ToAb = b => { const s2 = atob(b), u = new Uint8Array(s2.length); for(let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u.buffer; };
+async function cartesiaBytes(text, voiceId){
+  const body = { model_id:VC.model, transcript:text, voice:{ mode:'id', id:voiceId }, output_format:{ container:'wav', encoding:'pcm_s16le', sample_rate:44100 }, language:'bn' };
+  if(VC.speed && Math.abs(VC.speed - 1) > 0.01) body.generation_config = { speed:VC.speed };
+  const C2 = window.Capacitor, NH = C2 && C2.isNativePlatform && C2.isNativePlatform() && C2.Plugins && C2.Plugins.CapacitorHttp;
+  for(const ver of ['2026-08-14', '2025-04-16']){
+    const headers = { 'Authorization':'Bearer ' + VC.key, 'X-API-Key':VC.key, 'Cartesia-Version':ver, 'Content-Type':'application/json' };
+    let status = 0, ab = null, msg = '';
+    if(NH){
+      const r = await NH.request({ url:'https://api.cartesia.ai/tts/bytes', method:'POST', headers, data:body, responseType:'arraybuffer', connectTimeout:30000, readTimeout:90000 });
+      status = r.status; if(status === 200) ab = typeof r.data === 'string' ? b64ToAb(r.data) : r.data; else msg = typeof r.data === 'string' ? r.data : JSON.stringify(r.data || '');
+    } else {
+      let r; try{ r = await fetch('https://api.cartesia.ai/tts/bytes', { method:'POST', headers, body:JSON.stringify(body) }); }catch(e){ throw friendly(t('vcCors')); }
+      status = r.status; if(r.ok) ab = await r.arrayBuffer(); else msg = await r.text().catch(() => '');
+    }
+    if(ab) return ab;
+    if(status === 400 && /version/i.test(msg)) continue;
+    const e = new Error('HTTP ' + status + ' ' + String(msg).slice(0, 160)); e.status = status; throw e;
+  }
+  throw new Error('version');
+}
+async function vcSpeak(text){
+  const v = vcCur(); if(!VC.key || !v) throw friendly(t('vcNeed'));
+  const key = [v.id, VC.model, VC.speed, text].join('|'); if(VC_BUF.has(key)) return VC_BUF.get(key);
+  const ab = await cartesiaBytes(text, v.id);
+  const buf = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(ab);
+  VC_BUF.set(key, buf); if(VC_BUF.size > 60) VC_BUF.delete(VC_BUF.keys().next().value);
+  return buf;
+}
+/* what is read: the parts that are on the card, in card order (the Arabic is not read) */
+function reelVoiceSegs(){
+  const f = F(), out = [], clean = x => norm(String(x || '').replace(/\*/g, '').replace(/[“”"]/g, '').replace(/\s*\n\s*/g, '। ').replace(/।\s*।/g, '।'));
+  if(norm(f.heading)) out.push({ k:'heading', text:clean(f.heading) });
+  if(norm(f.text)) out.push({ k:'text', text:clean(f.text) });
+  if(norm(f.ref)) out.push({ k:'ref', text:clean(f.ref).replace(/হাদিস:\s*/, 'হাদিস নম্বর ') });
+  if(norm(f.note)) out.push({ k:'note', text:clean(f.note) });
+  return out.filter(x => x.text.length > 1);
+}
+function reelVoiceKey(){ const v = vcCur(); return v ? [v.id, VC.model, VC.speed, reelVoiceSegs().map(x => x.k + ':' + x.text).join('¦')].join('|') : ''; }
+function reelVoiceWanted(){ return !!(RS.voiceOn && VC.key && vcCur()); }
+function reelVoiceReady(){ return !!(reelVoiceWanted() && RS.voice && RS.voice.key === reelVoiceKey() && RS.voice.segs.length); }
+let VC_JOB = null;
+async function reelVoiceMake(force){
+  if(!reelVoiceWanted()){ if(force) toast(t('vcNeed')); return false; }
+  const key = reelVoiceKey(); if(RS.voice && RS.voice.key === key) return true;
+  if(VC_JOB && VC_JOB.key === key) return VC_JOB.p;
+  const job = { key }; VC_JOB = job;
+  job.p = (async () => {
+    RS.vBusy = true; reelVoiceUi();
+    try{
+      const segs = [];
+      for(const sg of reelVoiceSegs()){ const buf = await vcSpeak(sg.text); segs.push({ k:sg.k, buf, dur:buf.duration }); }
+      if(VC_JOB !== job) return false;
+      RS.voice = { key, segs }; RS.audio = null; RS.audioKey = '';
+      if(RS.open){ reelRefresh(true); reelUi(); if(RS.playing) reelPlayAudio(0); }
+      return true;
+    }catch(e){ console.warn(e); toast(t('vcFail') + aiErr(e)); return false; }
+    finally{ if(VC_JOB === job) VC_JOB = null; RS.vBusy = false; reelVoiceUi(); }
+  })();
+  return job.p;
+}
+/* timing from the voice: each part starts when its voice starts; inside a part the lines follow the words */
+function reelVoiceSchedule(){
+  if(!reelVoiceReady()) return false;
+  const r = RS.recipe || {}, M = REEL.meta || [], n = Math.max(1, RS.nLines), t0 = r.intro === 'none' ? 0.45 : 0.85, gap = 0.45;
+  const seg = {}; let t = t0; RS.voice.segs.forEach(x => { x.start = t; seg[x.k] = x; t += x.dur + gap; });
+  const voiceEnd = t - gap, words = {}, seen = {};
+  for(let i = 0; i < n; i++){ const m = M[i] || {}; words[m.k] = (words[m.k] || 0) + Math.max(1, m.n || 1); }
+  const st = [], rd = [], first = {};
+  for(let i = 0; i < n; i++){
+    const m = M[i] || { k:'text', n:1 }, k = m.k, sg = seg[k === 'note' ? 'note' : k];
+    if(first[k] == null) first[k] = i;
+    if(sg){ const before = seen[k] || 0, w = Math.max(1, m.n || 1); seen[k] = before + w;
+      st[i] = Math.max(0, sg.start + sg.dur * before / words[k] - 0.12); rd[i] = sg.dur * w / words[k]; }
+    else { const nx = seg.text || seg.heading || { start:t0, dur:0 }; st[i] = k === 'arabic' ? Math.max(0, (seg.heading ? seg.heading.start + seg.heading.dur : t0) - 0.1) : k === 'orn' || k === 'bar' ? Math.max(0, nx.start - 0.35) : st[i - 1] || t0; rd[i] = 0.6; }
+  }
+  const out = r.intro === 'none' ? 0.35 : 0.65;
+  RS.autoDur = Math.max(4, Math.ceil((voiceEnd + 1.8 + out) * 2) / 2);
+  RS.dur = RS.durPref === 'auto' ? RS.autoDur : Math.max(RS.durPref, Math.ceil(voiceEnd + 1.2));
+  RS.first = first; RS.sched = st; RS.read = rd; RS.readEnd = voiceEnd;
+  return true;
+}
+/* music + voice → one sound: music at its volume, ducked smoothly while the voice speaks */
+function reelMix(music){
+  const sr = 48000, n = Math.ceil(RS.dur * sr), out = new AudioBuffer({ numberOfChannels:2, length:n, sampleRate:sr });
+  const mv = RS.vol / 100, vv = RS.vvol / 100, low = 1 - RS.duck / 100, env = new Float32Array(n).fill(1), R = Math.round(0.35 * sr);
+  RS.voice.segs.forEach(sg => { const a = Math.round(sg.start * sr) - R, b = Math.round((sg.start + sg.dur) * sr) + R;
+    for(let i = Math.max(0, a - R); i < Math.min(n, b + R); i++){ let g = low; if(i < a) g = 1 - (1 - low) * ((i - (a - R)) / R); else if(i > b) g = low + (1 - low) * ((i - b) / R); if(g < env[i]) env[i] = g; } });
+  for(let c = 0; c < 2; c++){
+    const d = out.getChannelData(c), M2 = music ? music.getChannelData(Math.min(c, music.numberOfChannels - 1)) : null;
+    if(M2) for(let i = 0, L = Math.min(n, M2.length); i < L; i++) d[i] = M2[i] * mv * env[i];
+    RS.voice.segs.forEach(sg => { const v = sg.buf.getChannelData(0), off = Math.round(sg.start * sr); for(let j = 0; j < v.length && off + j < n; j++) d[off + j] += v[j] * vv; });
+    for(let i = 0; i < n; i++){ const x = d[i]; if(x > 0.95 || x < -0.95) d[i] = Math.tanh(x * 1.1) * 0.98; }
+  }
+  return out;
+}
+function reelRemix(){ RS.audio = null; RS.audioKey = ''; if(RS.playing){ RS.t0 = performance.now() - RS.t * 1000; reelPlayAudio(RS.t); } else reelAudio(); }
+function reelVoiceUi(){
+  if(!$('rvVoiceOn')) return;
+  $('rvVoiceOn').checked = !!RS.voiceOn; $('rvVoiceBox').classList.toggle('hidden', !RS.voiceOn);
+  $('rvVVol').value = RS.vvol; $('rvDuck').value = RS.duck;
+  const cur = vcCur();
+  $('rvVoiceList').innerHTML = VC.voices.length ? VC.voices.map(v => reelChip(esc(v.name), cur && v.id === cur.id, 'data-vid="' + esc(v.id) + '"')).join('') : '<small class="note">' + t('vcEmpty') + '</small>';
+  $('rvVoiceStat').textContent = !RS.voiceOn ? '' : RS.vBusy ? t('rvMaking') : reelVoiceReady() ? t('rvVReady') : t('rvVNone');
+}
+const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function vcListUi(){
+  const box = $('vcList'); if(!box) return; box.innerHTML = ''; const cur = vcCur();
+  if(!VC.voices.length){ const p2 = document.createElement('p'); p2.className = 'note'; p2.textContent = t('vcEmpty'); box.appendChild(p2); return; }
+  VC.voices.forEach(v => { const r = document.createElement('div'); r.className = 'vci' + (cur && cur.id === v.id ? ' on' : '');
+    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = (cur && cur.id === v.id ? '✓ ' : '') + v.name; const sm = document.createElement('small'); sm.textContent = v.id; d.append(b, sm);
+    const use = document.createElement('button'); use.type = 'button'; use.className = 'btn sm'; use.textContent = t('vcUse'); use.addEventListener('click', () => { VC.sel = v.id; vcSave(); vcListUi(); reelVoiceUi(); });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm'; del.textContent = '🗑'; del.title = t('vcDel'); del.addEventListener('click', () => { if(!confirm(t('vcDel') + ': ' + v.name + '?')) return; VC.voices = VC.voices.filter(x => x.id !== v.id); if(VC.sel === v.id) VC.sel = (VC.voices[0] || {}).id || ''; vcSave(); vcListUi(); reelVoiceUi(); });
+    r.append(d, use, del); box.appendChild(r); });
+}
+let VC_PLAY = null;
+function voiceWire(){
+  $('vcKey').value = VC.key; $('vcModel').value = VC.model; $('vcSpeed').value = VC.speed; $('vcSpeedV').textContent = VC.speed.toFixed(2) + '×';
+  $('vcKey').addEventListener('change', e => { VC.key = e.target.value.trim(); vcSave(); reelVoiceUi(); });
+  $('vcModel').addEventListener('change', e => { VC.model = e.target.value; vcSave(); });
+  $('vcSpeed').addEventListener('input', e => { VC.speed = +e.target.value; $('vcSpeedV').textContent = VC.speed.toFixed(2) + '×'; });
+  $('vcSpeed').addEventListener('change', vcSave);
+  $('vcAdd').addEventListener('click', () => { const name = norm($('vcName').value), id = norm($('vcId').value);
+    if(!id || id.length < 8){ $('vcId').focus(); return; }
+    const ex = VC.voices.find(v => v.id === id); if(ex) ex.name = name || ex.name; else VC.voices.push({ name:name || ('Voice ' + (VC.voices.length + 1)), id });
+    if(!VC.sel) VC.sel = id; vcSave(); $('vcName').value = ''; $('vcId').value = ''; vcListUi(); reelVoiceUi(); toast(t('vcAdded')); });
+  $('vcTest').addEventListener('click', async () => { busy('vcStatus', true);
+    try{ const buf = await vcSpeak('আসসালামু আলাইকুম। এটি আমার কণ্ঠের একটি পরীক্ষা।');
+      if(VC_PLAY) try{ VC_PLAY.stop(); }catch(e){}
+      if(!RS.actx) RS.actx = new (window.AudioContext || window.webkitAudioContext)(); await RS.actx.resume();
+      const s2 = RS.actx.createBufferSource(); s2.buffer = buf; s2.connect(RS.actx.destination); s2.start(); VC_PLAY = s2; }
+    catch(e){ toast(t('vcFail') + aiErr(e)); } finally{ busy('vcStatus', false); } });
+  vcListUi();
+  $('rvVoiceOn').addEventListener('change', e => { RS.voiceOn = e.target.checked; reelSavePrefs();
+    if(RS.voiceOn && !(VC.key && vcCur())){ toast(t('vcNeed')); }
+    RS.audio = null; RS.audioKey = ''; reelVoiceUi();
+    if(RS.voiceOn) reelVoiceMake(true); else { reelRefresh(true); reelUi(); } });
+  $('rvVoiceList').addEventListener('click', e => { const b = e.target.closest('[data-vid]'); if(!b) return; VC.sel = b.dataset.vid; vcSave(); vcListUi(); reelVoiceUi(); reelVoiceMake(true); });
+  $('rvVVol').addEventListener('change', e => { RS.vvol = +e.target.value; reelSavePrefs(); if(reelVoiceReady()) reelRemix(); });
+  $('rvDuck').addEventListener('change', e => { RS.duck = +e.target.value; reelSavePrefs(); if(reelVoiceReady()) reelRemix(); });
+  $('rvVoiceGen').addEventListener('click', () => { RS.voice = null; VC_BUF.clear(); reelVoiceMake(true); });
+  $('rvVoiceSet').addEventListener('click', () => { reelClose(false); showTab('settings'); setTimeout(() => { const v = $('voiceSect'); if(v) v.scrollIntoView({ block:'start', behavior:'smooth' }); }, 200); });
+  reelVoiceUi();
+}
+
+/* ================= ℹ️ version shown in settings + update check (the Android app updates itself in place) ================= */
+async function verUi(force){
+  if(!$('verWebV')) return;
+  $('verWebV').textContent = WEB_VER;
+  const inApp = typeof window.TFAppVersion === 'function';
+  if(!inApp){ $('verAppV').textContent = '—'; $('verState').textContent = t('verWebOnly'); return; }
+  try{ const v = await window.TFAppVersion(); $('verAppV').textContent = v.version || '—'; }catch(e){}
+  if(!force) return;
+  $('verState').textContent = t('loading');
+  window.TFVerUi = true;
+  try{ const r = await window.TFCheckUpdate();
+    $('verState').textContent = !r ? '' : r.state === 'latest' ? t('verLatest') : r.state === 'update' ? t('verNew').replace('{v}', '1.0.' + r.latest) : r.state === 'offline' || r.state === 'error' ? t('verOffline') : ''; }
+  catch(e){ $('verState').textContent = t('verOffline'); }
+}
+function verWire(){ $('verCheck').addEventListener('click', () => verUi(true)); verUi(false); }
 
 window.TFPC = { mem: MEM, reel: { RS, RX, compose: reelCompose, count: reelCount, synth: reelSynth }, state: C, F: () => F(), D: () => D(), B: () => B(), renderTo, setMode, showTab };
 const startApp = () => { if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); };

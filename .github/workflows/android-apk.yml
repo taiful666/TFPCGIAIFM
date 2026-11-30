@@ -50,11 +50,8 @@ jobs:
       - name: Icons and splash screen
         run: npx capacitor-assets generate --android --iconBackgroundColor '#0f3d2e' --iconBackgroundColorDark '#0f3d2e' --splashBackgroundColor '#0f3d2e' --splashBackgroundColorDark '#0f3d2e'
 
-      - name: Permissions (save pictures / videos) and keep running in the background
-        run: |
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />#' "$M"
-          grep -n "permission" "$M"
+      - name: Add the in-app updater and background video export
+        run: node add-native.mjs
 
       - name: Set version number
         run: |
@@ -88,13 +85,17 @@ jobs:
           ./gradlew assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/TF-Post-Maker.apk"
 
-      - name: Publish the APK on the Releases page
+      - name: Publish the APK on the Releases page (the app checks version.json to offer updates)
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          SUM=$(sha256sum TF-Post-Maker.apk | cut -d' ' -f1)
+          printf '{"build":%s,"version":"1.0.%s","sha256":"%s"}\n' "${{ github.run_number }}" "${{ github.run_number }}" "$SUM" > version.json
           gh release delete android-latest --yes --cleanup-tag || true
-          gh release create android-latest TF-Post-Maker.apk \
+          gh release create android-latest TF-Post-Maker.apk version.json \
             --target "${{ github.sha }}" \
             --title "TF Post Maker — Android app (build ${{ github.run_number }})" \
-            --notes "ফোনে ইনস্টল করতে TF-Post-Maker.apk ফাইলটি ডাউনলোড করে খুলুন। অ্যাপটি সবসময় সর্বশেষ ভার্সন খোলে — পরের আপডেটগুলোর জন্য আর নতুন APK লাগবে না। (Build ${{ github.run_number }})"
+            --notes "ফোনে ইনস্টল করতে TF-Post-Maker.apk ফাইলটি ডাউনলোড করে খুলুন। পরের আপডেট অ্যাপের ভেতরেই আসবে (সেটিংস → অ্যাপ ভার্সন)। (Build ${{ github.run_number }})
+
+          SHA256: $SUM"
