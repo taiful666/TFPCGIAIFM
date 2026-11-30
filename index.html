@@ -162,6 +162,28 @@ textarea.cap{min-height:260px;font-size:15px!important}
 #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:13.5px;z-index:90;transition:all .2s;pointer-events:none;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 html[data-mode="general"] .isl-only{display:none!important}
+/* phone: big, even tap targets — nothing squeezed or wrapping half-way */
+@media (max-width:700px){
+  .hbtns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .hbtns > .btn{min-height:48px;font-size:15px;padding:10px 6px;border-radius:12px;width:100%}
+  .hbtns > .btn.primary{grid-column:1/-1}
+  #src-hadith .chk,#src-ayah .chk,.rctl .chk{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14.5px;margin:0 0 6px}
+  #src-hadith .chk input,#src-ayah .chk input,.rctl .chk input{width:22px;height:22px;flex:none}
+  #src-hadith .row,#src-ayah .row{flex-wrap:wrap}
+  #hTools .btn,#aLessonBtn{flex:1 1 calc(50% - 6px);min-height:44px;font-size:14px}
+  #hView button,#usedFilter button,#imgSrcSeg button{min-height:44px;font-size:14px}
+  .rleft{position:sticky;top:0;z-index:3;background:#0d0d0f}
+  #rvCv{max-height:46vh;width:auto!important;max-width:100%}
+  .rctl .seg.full button{min-height:46px}
+  .rctl .qchips{gap:8px}
+  .rctl .qchips .chip{min-height:42px}
+}
+.abggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.abgi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:12px;background:var(--surface2,rgba(0,0,0,.04));cursor:pointer;font:inherit;color:inherit}
+.abgi canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block}
+.abgi span{font-size:11px;line-height:1.25;text-align:center;min-height:28px}
+.abgi.on{border-color:var(--accent)}
+@media (max-width:600px){.abggrid{grid-template-columns:repeat(3,1fr)}}
 
 /* ===== polish ===== */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -693,24 +715,29 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <label class="fld"><span data-i18n="hBook"></span><select id="hBook"></select></label>
           <label class="fld" style="flex:0 0 120px"><span data-i18n="hNum"></span><input type="number" id="hNum" min="1" step="1"></label>
         </div>
-        <div class="row" style="margin-bottom:8px">
+        <div class="row hbtns" style="margin-bottom:8px">
           <button type="button" class="btn primary" id="hTodayBtn" data-i18n="hToday"></button>
           <button type="button" class="btn" id="hRandBtn" data-i18n="hRandom"></button>
           <button type="button" class="btn" id="hGetBtn" data-i18n="hGet"></button>
           <button type="button" class="btn" id="hPrevBtn">◀</button>
           <button type="button" class="btn" id="hNextBtn">▶</button>
         </div>
+        <div class="fld"><span data-i18n="hViewLbl"></span><div class="seg full" id="hView"><button type="button" data-hv="core" data-i18n="hViewCore"></button><button type="button" data-hv="full" data-i18n="hViewFull"></button></div></div>
         <div class="row">
-          <label class="chk"><input type="checkbox" id="hArabic"> <span data-i18n="hWithArabic"></span></label>
+          <label class="chk"><input type="checkbox" id="hArabic" checked> <span data-i18n="arShowLbl"></span></label>
+          <label class="chk"><input type="checkbox" id="hLesson" checked> <span data-i18n="hLessonLbl"></span></label>
           <label class="chk"><input type="checkbox" id="hSahih" checked> <span data-i18n="hOnlySahih"></span></label>
           <label class="chk"><input type="checkbox" id="hGrade" checked> <span data-i18n="hShowGrade"></span></label>
         </div>
         <span class="status hidden" id="hStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="loading"></span></span>
         <div class="meta hidden" id="hMeta"></div>
         <div class="row hidden" id="hTools" style="margin-top:8px">
-          <button type="button" class="btn sm" id="hMatnBtn" data-i18n="hMatn"></button>
+          <button type="button" class="btn sm" id="hCoreBtn" data-i18n="hCoreBtn"></button>
           <button type="button" class="btn sm" id="hFullBtn" data-i18n="hFull"></button>
+          <button type="button" class="btn sm" id="hLessonBtn" data-i18n="hLessonBtn"></button>
+          <button type="button" class="btn sm" id="hMatnBtn" data-i18n="hMatn"></button>
         </div>
+        <p class="note" data-i18n="hCoreNote"></p>
       </div>
       <div class="sect hidden" id="src-ayah">
         <h4><span data-i18n="aTitle"></span><small>api.alquran.cloud</small></h4>
@@ -718,13 +745,13 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <label class="fld"><span data-i18n="aRef"></span><input type="text" id="aRefIn" placeholder="2:255"></label>
           <label class="fld"><span data-i18n="aTrans"></span><select id="aTransSel"><option value="bn.bengali">মুহিউদ্দীন খান (bn.bengali)</option><option value="bn.hoque">জহুরুল হক (bn.hoque)</option></select></label>
         </div>
-        <div class="row" style="margin-bottom:8px">
+        <div class="row hbtns" style="margin-bottom:8px">
           <button type="button" class="btn primary" id="aTodayBtn" data-i18n="aToday"></button>
           <button type="button" class="btn" id="aRandBtn" data-i18n="hRandom"></button>
           <button type="button" class="btn" id="aGetBtn" data-i18n="hGet"></button>
           <button type="button" class="btn" id="aNextBtn">▶</button>
         </div>
-        <label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="hWithArabic"></span></label>
+        <div class="row" style="align-items:center"><label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="arShowLbl"></span></label><button type="button" class="btn sm" id="aLessonBtn" data-i18n="hLessonBtn"></button></div>
         <span class="status hidden" id="aStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="loading"></span></span>
         <div class="meta hidden" id="aMeta"></div>
       </div>
@@ -806,7 +833,9 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <button type="button" data-isrc="upload" data-i18n="iUpload"></button>
           <button type="button" data-isrc="ai" data-i18n="iAi"></button>
           <button type="button" data-isrc="link" data-i18n="iLink"></button>
+          <button type="button" data-isrc="anim" data-i18n="iAnim"></button>
         </div>
+        <div id="abgBox" class="hidden" style="margin-top:10px"><p class="note" data-i18n="abgNote" style="margin:0 0 8px"></p><div class="abggrid" id="abgGrid"></div></div>
         <input type="file" id="imgFile" class="hidden" accept="image/png,image/jpeg,image/webp,image/gif">
         <div class="row hidden" id="linkRow" style="margin-top:8px"><label class="fld"><span data-i18n="iLinkLbl"></span><input type="url" id="imgLink" placeholder="https://..."></label><button type="button" class="btn" id="imgLinkBtn" data-i18n="hGet"></button></div>
         <div class="prev" style="margin-top:10px"><img id="imgThumb" alt="" class="hidden"><span id="imgInfo"></span></div>
@@ -895,6 +924,13 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <button type="button" class="btn sm" id="libImportBtn" data-i18n="libImport"></button>
           <input type="file" id="libFile" class="hidden" accept="application/json,.json">
         </div>
+      </div>
+      <div class="sect isl-only" id="usedSect"><h4><span data-i18n="usedTitle"></span><small id="usedCount"></small></h4>
+        <div class="seg full" id="usedFilter"><button type="button" data-uf="all" data-i18n="usedAll"></button><button type="button" data-uf="h" data-i18n="usedH"></button><button type="button" data-uf="a" data-i18n="usedA"></button></div>
+        <div class="meta" id="usedSum" style="margin-top:8px"></div>
+        <div class="lib" id="usedList"></div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="usedCopy" data-i18n="usedCopy"></button><button type="button" class="btn sm" id="usedDl" data-i18n="usedDl"></button></div>
+        <p class="note" data-i18n="usedNote"></p>
       </div>
     </div>
 
@@ -996,7 +1032,13 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
         <div class="seg full" id="rvRatio"><button type="button" data-r="9:16">📱 9:16</button><button type="button" data-r="4:5">4:5</button><button type="button" data-r="1:1">1:1</button><button type="button" data-r="16:9">16:9</button></div>
         <div class="seg full" id="rvLayout" style="margin-top:8px"><button type="button" data-l="fill" data-i18n="rFill"></button><button type="button" data-l="frame" data-i18n="rFrame"></button></div>
         <h4 style="margin-top:14px" data-i18n="rLen"></h4>
-        <div class="seg full" id="rvDur"><button type="button" data-d="6">6s</button><button type="button" data-d="8">8s</button><button type="button" data-d="10">10s</button><button type="button" data-d="15">15s</button><button type="button" data-d="20">20s</button></div>
+        <div class="seg full" id="rvDur"><button type="button" data-d="auto" data-i18n="rDurAuto"></button><button type="button" data-d="10">10s</button><button type="button" data-d="15">15s</button><button type="button" data-d="30">30s</button><button type="button" data-d="60">60s</button></div>
+        <small class="note" id="rvDurInfo" style="display:block;margin-top:6px"></small>
+        <h4 style="margin-top:12px" data-i18n="rPace"></h4>
+        <div class="seg full" id="rvPace"><button type="button" data-p="slow" data-i18n="rPaceSlow"></button><button type="button" data-p="mid" data-i18n="rPaceMid"></button><button type="button" data-p="fast" data-i18n="rPaceFast"></button></div>
+        <h4 style="margin-top:12px" data-i18n="rFps"></h4>
+        <div class="seg full" id="rvFps"><button type="button" data-f="30" data-i18n="rFps30"></button><button type="button" data-f="60" data-i18n="rFps60"></button></div>
+        <label class="chk isl-only" style="margin-top:12px"><input type="checkbox" id="rvAr"> <span data-i18n="arShowLbl"></span></label>
       </div>
       <div class="sect">
         <h4 data-i18n="rSound"></h4>
@@ -1418,6 +1460,11 @@ const BRAND = { general: Object.assign({}, DEF_BRAND.general, store.get('brand_g
 ['general', 'islamic'].forEach(m => { if(!TPLS[DESIGN[m].template] || TPLS[DESIGN[m].template].mode !== m) DESIGN[m] = defDesign(m); });
 const D = () => DESIGN[MODE], F = () => FIELDS[MODE], B = () => BRAND[MODE];
 const S = { ckey: store.get('ckey', ''), cmodel: store.get('cmodel', 'claude-sonnet-5-5'), useClaude: store.get('useClaude', true), gkey: store.get('gkey', ''), gmodel: store.get('gmodel', ''), imodel: store.get('imodel', ''), theme: store.get('theme', 'light'), tab: 'text', src: null };
+/* Arabic on the card: on = small, just above the Bangla text; off = hidden (the Arabic is still kept for the caption) */
+let AR_SHOW = null;
+function arShow(){ if(AR_SHOW === null) AR_SHOW = store.get('ar_show', true) !== false; return AR_SHOW; }
+function setArShow(on){ AR_SHOW = !!on; store.set('ar_show', AR_SHOW); ['hArabic', 'aArabic', 'rvAr'].forEach(id => { const e = document.getElementById(id); if(e && 'checked' in e) e.checked = AR_SHOW; });
+  if(typeof reelArChanged === 'function') reelArChanged(); render(); }
 const C = { isrc:'none', img:null, tainted:false, upUrl:'', aiUrl:'', linkUrl:'', panX:0, panY:0, zoom:100, pmax:{x:0,y:0}, regions:[], logos:{}, aiImages:[], aiIdx:-1, textFs:99, undo:[], loadTok:0 };
 let saveT;
 function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(() => { persistNow(); histRecord(); }, 350); }
@@ -1526,7 +1573,7 @@ function drawItem(ctx, it, boxX, y, boxW, align){
   /* reel animation: every line / block gets its own entrance (only while a reel frame is drawn) */
   const RA = REEL.on && DZ && !DZ.thumb ? REEL : null;
   if(RA && (it.type === 'bar' || it.type === 'orn' || it.type === 'pill')){
-    ctx.save(); RA.line(ctx, RA.k++, bx + it.w / 2, y + it.h / 2); if(it.type === 'pill') RA.word(ctx, RA.wk++);
+    ctx.save(); RA.line(ctx, RA.k++, bx + it.w / 2, y + it.h / 2, { k: it.k || it.type, n: it.type === 'pill' ? String(it.text || '').split(/\s+/).length : 0, x: bx, w: it.w, h: it.h }); if(it.type === 'pill') RA.word(ctx, RA.wk++);
     drawItem0(ctx, it, bx, y, null, align); ctx.restore(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; return;
   }
   drawItem0(ctx, it, bx, y, RA, align);
@@ -1539,7 +1586,7 @@ function drawItem0(ctx, it, bx, y, RA, align){
     ctx.fillStyle = it.color; ctx.font = fontStr(it.size, it.weight || 700, it.fam || BODY); ctx.fillText(it.text, bx + it.size * 0.8, y + it.h / 2 + it.size * 0.05);
     C.regions.push({ k: it.k, x: bx, y, w: it.w, h: it.h }); return;
   }
-  if(it.bg){ ctx.save(); if(RA){ RA.line(ctx, RA.k, bx + it.w / 2, y + it.h / 2); RA.word(ctx, RA.wk); } ctx.fillStyle = it.bg; rr(ctx, bx, y, it.w, it.h, it.radius != null ? it.radius : it.fs * 0.2); ctx.fill(); ctx.restore(); }
+  if(it.bg){ ctx.save(); if(RA){ RA.line(ctx, RA.k, bx + it.w / 2, y + it.h / 2, { k: it.k, bg: true, x: bx, w: it.w, h: it.h }); RA.word(ctx, RA.wk); } ctx.fillStyle = it.bg; rr(ctx, bx, y, it.w, it.h, it.radius != null ? it.radius : it.fs * 0.2); ctx.fill(); ctx.restore(); }
   ctx.font = fontStr(it.fs, it.weight, it.fam);
   const innerW = it.w - 2 * it.padX, inX = bx + it.padX;
   const shadowOn = () => { if(it.shadow){ ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = it.fs * 0.2; ctx.shadowOffsetY = it.fs * 0.04; } };
@@ -1547,7 +1594,7 @@ function drawItem0(ctx, it, bx, y, RA, align){
   it.lay.lines.forEach((ln, i) => {
     const lx = align === 'center' ? inX + (innerW - ln.w) / 2 : align === 'right' ? inX + innerW - ln.w : inX;
     const cy = y + it.padY + i * it.lhpx + it.lhpx / 2 + it.fs * 0.05;
-    if(RA){ ctx.save(); RA.line(ctx, RA.k++, lx + ln.w / 2, cy); }
+    if(RA){ ctx.save(); RA.line(ctx, RA.k++, lx + ln.w / 2, cy, { k: it.k, n: ln.words.length, x: lx, w: ln.w, h: it.lhpx, rtl: !!it.rtl }); }
     if(it.rtl){
       if(RA) RA.word(ctx, RA.wk++);
       ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = it.color; shadowOn();
@@ -1602,12 +1649,12 @@ function contentStack(ctx, u, maxW, maxH, o){
   const d = DZ, f = F(), bf = BFONTS[d.bfont] || BFONTS.hind, af = AFONTS[d.afont] || AFONTS.amiri;
   const hf = d.headFont && BFONTS[d.headFont], headFam = hf ? hf.fam : BODY, headW = hf ? hf.w : 600, headK = hf && hf.w < 600 ? 1.15 : 1;
   const hlF = d.hlFont && BFONTS[d.hlFont] && d.hlFont !== d.bfont ? { fam: BFONTS[d.hlFont].fam, w: BFONTS[d.hlFont].w, scale: BFONTS[d.hlFont].w < 600 ? 1.08 : 1 } : null;
-  const ts = d.tSize / 100, as = d.aSize / 100, hs = (d.hSize || 100) / 100, rs = (d.rSize || 100) / 100, ns = (d.nSize || 100) / 100, hasAr = MODE === 'islamic' && !!norm(f.arabic);
-  let textMax = maxH * (hasAr ? 0.5 : 0.72), st;
+  const ts = d.tSize / 100, as = d.aSize / 100, hs = (d.hSize || 100) / 100, rs = (d.rSize || 100) / 100, ns = (d.nSize || 100) / 100, hasAr = MODE === 'islamic' && arShow() && !!norm(f.arabic);
+  let textMax = maxH * (hasAr ? 0.6 : 0.72), st;
   for(let pass = 0; pass < 4; pass++){
     const items = [];
     if(norm(f.heading)) items.push(o.headStyle === 'pill' ? { type:'pill', k:'heading', text:f.heading, size:(o.pillSize || 28) * u * hs * headK, bg:o.headBg, color:d.hcol || o.headColor, weight:headW, fam:headFam } : { k:'heading', text:f.heading, size:(o.headSize || 34) * u * hs * headK, weight:headW, fam:headFam, color:d.hcol || o.headColor || o.hl, maxLines:3, shadow:o.shadow });
-    if(hasAr) items.push({ k:'arabic', rtl:true, text:f.arabic, size:64 * u * as, weight:af.w, fam:af.fam, color:d.acol || o.ac || o.tc, maxH:maxH * 0.3, lh:1.8, gap:20 * u, shadow:o.shadow });
+    if(hasAr) items.push({ k:'arabic', rtl:true, text:f.arabic, size:36 * u * as, min:18 * u, weight:af.w, fam:af.fam, color:d.acol || o.ac || o.tc, maxH:maxH * 0.18, lh:1.75, gap:14 * u, shadow:o.shadow });
     if(o.orn) items.push({ type:'orn', style:o.ornStyle, color:o.ornColor || o.hl, ow:300 * u, oh:(o.ornStyle === 'arch' ? 44 : 34) * u, gap:16 * u, u });
     items.push({ k:'text', text:f.text, size:(o.textSize || 88) * u * ts, min:20 * u, weight:bf.w, fam:bf.fam, color:o.tc, hl:o.hl, hlMode:d.hlStyle || o.hlMode || 'color', hlF, hlText:o.hlText, shadow:o.shadow, maxH:textMax, lh:bf.lh, gap:(o.orn ? 16 : 22) * u });
     if(norm(f.ref)) items.push(o.refPlate ? { k:'ref', text:f.ref, size:29 * u * rs, weight:700, fam:BODY, color:o.refPlateText || '#111', bg:d.rcol || o.refColor, maxLines:3, gap:28 * u } : { k:'ref', text:(o.refPrefix || '') + f.ref, size:30 * u * rs, weight:600, fam:BODY, color:d.rcol || o.refColor || o.hl, maxLines:3, gap:26 * u, shadow:o.shadow });
@@ -1621,6 +1668,7 @@ function contentStack(ctx, u, maxW, maxH, o){
   return st;
 }
 function place(ctx, st, box, align, valign){
+  if(MODE === 'islamic' && valign === 'top') valign = 'middle'; /* Islamic cards: the text block always sits in the middle (with or without Arabic) */
   const rsv = C.logoReserve || 0; if(rsv && box.y < rsv && valign !== 'bottom'){ box = Object.assign({}, box, { h: box.h - (rsv - box.y), y: rsv }); }
   let tot = 0, first = true;
   st.items.forEach(it => { if(isFree(it)) return; tot += (first ? 0 : it.gapB) + it.h; first = false; });
@@ -2346,6 +2394,7 @@ function setMode(m){
   C.undo = []; fillSelects(); buildPalettes(); buildElemRows(); buildGallery(); renderPresets(); if(HIST[m].last === null) HIST[m].last = snap(); histButtons(); syncFields(); syncDesign(); syncBrand(); loadLogo();
   showSrc(m === 'islamic' ? (S.srcI || 'hadith') : (S.srcG || 'quick'));
   $('capText').value = store.get('cap_' + m, ''); $('styleEx').value = getStyle(m); $('aiOpts').innerHTML = ''; qgBuildUi(); stBuildUi(); $('stOut').innerHTML = '';
+  if(store.get('abg_on_' + m, false)){ if(C.isrc !== 'anim') setImgSrc('anim', true); else { abgTick(abgNow()); updateImgUi(); } } else if(C.isrc === 'anim') setImgSrc('none');
   render();
 }
 const TAB_ALIAS = { story:['text','story'], hadith:['text','hadith'], ayah:['text','ayah'], image:['design','image'], brand:['design','brand'] };
@@ -2357,7 +2406,7 @@ function showTab(k){
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.id !== 'p-' + k));
   if(k === 'design') renderGallery();
-  if(k === 'library') renderLib();
+  if(k === 'library'){ renderLib(); renderUsed(); }
   if(k === 'caption') renderMono();
   if(k === 'settings') memUi();
   refreshKeyHints();
@@ -2437,12 +2486,15 @@ async function getHadith(kind){
       if(!got) n = kind === 'random' ? 1 + Math.floor(Math.random() * bk.max) : n + step;
     }
     if(!got) throw new Error('none');
-    let arabic = '';
-    if($('hArabic').checked){ try{ arabic = (await fetchHadith(bk.id, got.n, 'ara')).text; }catch(e){} }
+    let arFull = '';
+    try{ arFull = (await fetchHadith(bk.id, got.n, 'ara')).text; }catch(e){}
     const g = mainGrade(got.grades);
     const ref = bk.bn + ', হাদিস: ' + bnNum(got.n) + ($('hGrade').checked && g ? ' (' + gradeBn(g) + ')' : '');
     H_LAST = { book: bk.id, n: got.n }; store.set('hlast', H_LAST); $('hNum').value = got.n;
-    setFields({ heading: kind === 'today' ? 'আজকের হাদিস' : 'হাদিসের বাণী', arabic, text: got.text, ref, full: { text: got.text, arabic, ref }, srcId: 'h:' + bk.id + ':' + got.n }, 'hadith');
+    const core = hadithCore(got.text), arCore = arabicCore(arFull), full = { text: got.text, arabic: arCore, arFull, ref, core };
+    const asCore = hView() === 'core' && core.text.length >= 12;
+    setFields({ heading: kind === 'today' ? 'আজকের হাদিস' : 'হাদিসের বাণী', arabic: asCore ? arCore : arFull.length < 420 ? arFull : arCore, text: asCore ? core.card : got.text, ref, full, srcId: 'h:' + bk.id + ':' + got.n }, 'hadith');
+    if($('hLesson').checked && S.ckey) hadithLesson(true);
     const meta = $('hMeta'); meta.innerHTML = ''; meta.classList.remove('hidden');
     const add = (lbl, val) => { const b = document.createElement('b'); b.textContent = lbl + ': '; meta.append(b, document.createTextNode(val), document.createElement('br')); };
     add(t('hBook'), (LANG === 'bn' ? bk.bn : bk.en) + ' #' + got.n);
@@ -2465,6 +2517,89 @@ async function extractMatn(){
     pushUndo(); f.text = out; syncFields(); saveSoon(); render();
   }catch(e){ toast(aiErr(e)); }
   finally{ busy('hStatus', false); }
+}
+
+/* ---- hadith summary: the core words only (verbatim from the translation) — no chain of narrators, no book cross-references ----
+   The card shows "the Prophet ﷺ said: …" (or the main event) cut to what a reader takes in at a glance; the full hadith goes to the caption. */
+/* Bangla letters with a nukta come in two spellings (য় / য + ়) — use one, so the patterns below always match */
+const bnFix = x => String(x || '').replace(/\u09AF\u09BC/g, '\u09DF').replace(/\u09A1\u09BC/g, '\u09DC').replace(/\u09A2\u09BC/g, '\u09DD');
+const SAW_RE = new RegExp(bnFix("\\s*\\(?\\s*সাল্লাল্লাহু\\s*['‘’`]?\\s*আ?লাইহি\\s*ওয়া\\s*-?\\s*সাল্লাম\\s*\\)?"), 'g');
+const AR_CH = '؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿';
+function hView(){ return store.get('h_view', 'core') === 'full' ? 'full' : 'core'; }
+function hadithClean(raw){
+  let s = ' ' + bnFix(raw) + ' ';
+  s = s.replace(new RegExp('[' + AR_CH + '][' + AR_CH + '\\s\\u064B-\\u065F\\u0670():،.؛\\-]*', 'g'), ' ').replace(/\(\s*\)/g, ' ').replace(/[­​‌‍]/g, '');
+  const bi = s.indexOf('বর্ণিত');
+  if(bi > 0){ const head = s.slice(0, bi), re = /(?:^|\s)[০-৯0-9]{1,4}\s*\.\s+/g; let m, cut = -1; while((m = re.exec(head))) cut = m.index + m[0].length; if(cut > 0) s = s.slice(cut); }
+  for(let k = 0; k < 4; k++){
+    s = s.replace(/\[[^\[\]]*[০-৯0-9][^\[\]]*\]/g, ' ')
+      .replace(/\([^()]*(?:প্রকাশনী|ফাউন্ডেশন|মুসলিম\s*[০-৯]|আহমাদ\s*[০-৯]|হাঃ|তিরমিযী\s*[০-৯]|দাঊদ\s*[০-৯]|নাসাঈ\s*[০-৯]|মাজাহ\s*[০-৯]|[০-৯]{2,}\s*[,;])[^()]*\)/g, ' ')
+      .replace(/\(\s*[০-৯0-9][০-৯0-9,;\s\/]*\)/g, ' ');
+  }
+  s = s.replace(SAW_RE, ' (সা.) ').replace(/\s*\(সা\.\)\s*-\s*/g, ' (সা.)-').replace(/\s+([,।?!ঃ:])/g, '$1').replace(/।{2,}/g, '।').replace(/\s{2,}/g, ' ');
+  return s.trim();
+}
+const SPEAKERS = [
+  { re:/(?:রাসূলুল্লাহ্?|আল্লাহ্?র\s+রাসূল|নবী|রাসূল)\s*(?:\(সা\.\))?\s*-?\s*(?:কে\s+)?(?:বলতে\s+শুনেছ(?:িলাম|েন|ি)|বলেছেন|বলেন|বললেন|ইরশাদ\s+কর(?:েছেন|েন|লেন))\s*[ঃ:,]?\s*/, lead:'রাসূলুল্লাহ (সা.) বলেছেন' },
+  { re:/আল্লাহ্?\s*(?:তা[‘’'`]?\s*আলা)?\s*(?:বলেন|বলেছেন|ইরশাদ\s+করেন)\s*[ঃ:,]?\s*/, lead:'আল্লাহ তাআলা বলেন' }
+];
+function hadithCore(raw){
+  let s = hadithClean(raw), narr = '';
+  const nm = s.match(/^(.{2,160}?)\s*(?:(?:হতে|থেকে)\s+বর্ণিত(?:\s+আছে)?|(?:হতে|থেকে)?\s*বর্ণনা\s+কর(?:েন|েছেন))\s*(?:যে)?\s*[।,:ঃ]?\s*/);
+  let lead = '', q, best = null, direct = false;
+  if(nm){ narr = nm[1].trim(); s = s.slice(nm[0].length);
+    const pm = narr.match(/^(.*?(?:সূত্রে|হতে|থেকে|\)))\s*(?:সূত্রে|হতে|থেকে)?\s*(?:নবী|রাসূলুল্লাহ|আল্লাহর\s+রাসূল)/); if(pm){ narr = pm[1].replace(/\s*(?:সূত্রে|হতে|থেকে)$/, '').trim(); direct = true; } }
+  s = s.replace(/^(?:তিনি\s+)?(?:বলেন|বলেছেন)\s*[,ঃ:]?\s*/, '').replace(/^যে,?\s*/, '');
+  q = s;
+  if(direct && !/^(?:নবী|রাসূলুল্লাহ|আল্লাহর\s+রাসূল)/.test(s)) lead = SPEAKERS[0].lead;
+  SPEAKERS.forEach(sp => { const m = s.match(sp.re); if(m && (!best || m.index < best.m.index)) best = { m, sp }; });
+  if(!lead && best && best.m.index < Math.max(220, s.length * 0.6)){
+    lead = best.sp.lead; q = s.slice(best.m.index + best.m[0].length).replace(/^যে\s*,?\s*/, '');
+    const op = q.charAt(0), cl = { '[':/\]/, '“':/”/, '‘':/’(?![\u0980-\u09FF])/, '"':/"/ }[op];
+    if(op === '‘' && q.charAt(1) === '‘'){ const e = q.indexOf('’’', 2); if(e > 4) q = q.slice(2, e); }
+    else if(cl){ const m2 = cl.exec(q.slice(1)); if(m2 && m2.index > 3) q = q.slice(1, m2.index + 1); }
+    else { const c2 = q.search(/[’”](?![\u0980-\u09FF])/), o2 = q.search(/[‘“]/); if(c2 > 12 && (o2 < 0 || c2 < o2)) q = q.slice(0, c2); }
+    q = q.replace(/\s[^\s।]{1,30}(?:\s[^\s।]{1,30})?\s\((?:রাঃ|রাযি\.|রা\.)\)\s+(?:বলেন|বললেন)[\s\S]*$/, '');
+  }
+  q = q.replace(/^[\s‘’“”"\[\]'—–-]+|[\s‘’“”"\[\]'—–-]+$/g, '').replace(/\]/g, '').trim();
+  if((q.match(/(?:^|\s)[০-৯]{1,2}\s*[.।]\s/g) || []).length >= 2) q = q.replace(/\s([০-৯]{1,2})\s*[.।]\s/g, '\n$1. ');
+  const sents = q.split(/(?<=[।?!;])[ \t]+|(?=\n)/).filter(x => x.trim() && !/(?:\(রহ\.\)|সূত্রে|\.{3,}).*বর্ণনা\s+করেছেন/.test(x)); let out = '', cut = false;
+  for(const x of sents){ if(out && (out + ' ' + x).length > 240){ cut = true; break; } out = out ? out + (x.charAt(0) === '\n' ? '' : ' ') + x : x; }
+  if(out.length > 320){ const w = out.slice(0, 300).replace(/\s+\S*$/, ''); out = w; cut = true; }
+  out = out.split('\n').map(norm).filter(Boolean).join('\n').replace(/[;,]$/, '') + (cut ? ' …' : '');
+  const card = lead ? lead + ':\n“' + out + '”' : out;
+  return { text: out, card, lead, narrator: narr, trimmed: cut, clean: s };
+}
+/* Arabic: only the Prophet's ﷺ quoted words ("‏ … ‏"), never the long chain of narrators */
+function arabicCore(ar){
+  const s = String(ar || '').replace(/‏/g, '');
+  const m = s.match(/"\s*([^"]{6,}?)\s*"/); if(!m) return '';
+  let q = norm(m[1].replace(/[.‏]+$/, ''));
+  if(q.length > 240){ q = q.slice(0, 220).replace(/\s+\S*$/, '') + ' …'; }
+  return q;
+}
+function hadithShow(view){
+  const f = F(); if(f.origin !== 'hadith' || !f.full){ toast(t('tEmpty')); return; }
+  store.set('h_view', view); hViewUi();
+  const core = f.full.core || hadithCore(f.full.text); pushUndo();
+  if(view === 'core'){ f.text = core.card; f.arabic = f.full.arabic || ''; }
+  else { f.text = f.full.text; f.arabic = f.full.arFull && f.full.arFull.length < 420 ? f.full.arFull : (f.full.arabic || ''); }
+  syncFields(); saveSoon(); render();
+}
+function hViewUi(){ const v = hView(); document.querySelectorAll('#hView [data-hv]').forEach(b => b.classList.toggle('on', b.dataset.hv === v)); }
+/* the lesson: one short line in our own words (clearly marked "শিক্ষা") — this is the page's own effort, the hadith itself stays verbatim */
+async function hadithLesson(auto){
+  const f = F(); if(!f.full || !['hadith', 'ayah'].includes(f.origin)){ if(!auto) toast(t('tEmpty')); return; }
+  if(!S.ckey){ if(!auto) needKey(); return; }
+  const src = f.full.text, id = f.srcId; busy(f.origin === 'ayah' ? 'aStatus' : 'hStatus', true);
+  try{
+    const r = await writeAI({ contents: [{ role: 'user', parts: [{ text: 'Below is a ' + (f.origin === 'ayah' ? 'Quran verse (Bengali translation)' : 'hadith (Bengali translation)') + '. Write ONE short, warm Bengali sentence (at most 16 words) telling the reader the practical lesson for daily life, in your own words. Do NOT quote or paraphrase it as if it were the text, do not attribute any words to Allah or the Prophet ﷺ, no numbers, no hashtags, no emoji, no quotation marks, no "শিক্ষা:" prefix. Output only the sentence.\n\nTEXT:\n' + src }] }], generationConfig: { temperature: 0.6 } }, 60000);
+    let out = norm(String(r.text || '').replace(/^["“'«]+|["”'»]+$/g, '').replace(/^শিক্ষা\s*[:ঃ]\s*/, ''));
+    if(out.length < 6) return; if(out.length > 140) out = out.slice(0, 138).replace(/\s+\S*$/, '') + '…';
+    if(F().srcId !== id) return;
+    pushUndo(); F().note = t('lessonPrefix') + out; syncFields(); saveSoon(); render();
+  }catch(e){ if(!auto) toast(aiErr(e)); }
+  finally{ busy('hStatus', false); busy('aStatus', false); }
 }
 
 /* ================= Quran ayah ================= */
@@ -2491,8 +2626,8 @@ async function getAyah(kind){
     const text = norm(bn.text);
     const refTxt = 'সূরা ' + (SURAH[s - 1] || ar.surah.englishName) + ', আয়াত ' + bnNum(a) + ' (' + bnNum(s) + ':' + bnNum(a) + ')';
     A_LAST = { num: ar.number, s, a }; store.set('alast', A_LAST); $('aRefIn').value = s + ':' + a;
-    const useAr = $('aArabic').checked ? arabic : '';
-    setFields({ heading: kind === 'today' ? 'আজকের আয়াত' : 'কুরআনের বাণী', arabic: useAr, text, ref: refTxt, full: { text, arabic, ref: refTxt }, srcId: 'a:' + ar.number }, 'ayah');
+    setFields({ heading: kind === 'today' ? 'আজকের আয়াত' : 'কুরআনের বাণী', arabic, text, ref: refTxt, full: { text, arabic, ref: refTxt }, srcId: 'a:' + ar.number }, 'ayah');
+    if($('hLesson').checked && S.ckey) hadithLesson(true);
     const meta = $('aMeta'); meta.innerHTML = ''; meta.classList.remove('hidden');
     const b = document.createElement('b'); b.textContent = (SURAH[s - 1] || '') + ' — ' + ar.surah.englishName + ' ' + s + ':' + a; meta.append(b, document.createElement('br'), document.createTextNode((bn.edition && bn.edition.englishName) || tr));
   }catch(e){ toast(t('tAyahFail')); }
@@ -2662,8 +2797,13 @@ async function loadExportable(url){
   return { img: await loadImg(url, false), tainted: true };
 }
 function imgUrl(src){ return src === 'upload' ? C.upUrl : src === 'ai' ? C.aiUrl : src === 'link' ? C.linkUrl : ''; }
-async function setImgSrc(src){
+async function setImgSrc(src, quiet){
   $('linkRow').classList.toggle('hidden', src !== 'link');
+  if(src === 'anim'){ C.isrc = 'anim'; ++C.loadTok; C.img = abgCanvas(); C.tainted = false; C.panX = C.panY = 0; C.zoom = 100; $('zoom').value = 100; store.set('abg_on_' + MODE, true); abgTick(abgNow());
+    const want = MODE === 'islamic' ? ['photoi', 'storyi'] : ['overlay', 'storyg', 'cine'];
+    if(quiet !== true && !want.includes(D().template)){ applyTemplate(want[0]); D().overlay = 48; syncDesign(); saveSoon(); toast(t('abgTpl')); }
+    updateImgUi(); render(); abgLoop(); return; }
+  store.set('abg_on_' + MODE, false);
   const url = imgUrl(src);
   if(src === 'upload' && !url){ $('imgFile').click(); return; }
   if(src === 'ai' && !url){ toast(LANG === 'bn' ? 'নিচে AI দিয়ে একটি ছবি তৈরি করুন' : 'Generate an AI image below first'); $('imgPrompt').focus(); return; }
@@ -2678,6 +2818,8 @@ async function setImgSrc(src){
 }
 function updateImgUi(){
   document.querySelectorAll('#imgSrcSeg [data-isrc]').forEach(b => b.classList.toggle('on', b.dataset.isrc === C.isrc));
+  if($('abgBox')){ $('abgBox').classList.toggle('hidden', C.isrc !== 'anim'); if(C.isrc === 'anim') abgGridUi(); }
+  if(C.isrc === 'anim'){ $('imgThumb').classList.add('hidden'); $('imgInfo').textContent = L(ABG[abgKey()].n); return; }
   const u = imgUrl(C.isrc), th = $('imgThumb');
   if(u){ th.src = /^(data|blob):/.test(u) ? u : proxImg(u); th.classList.remove('hidden'); } else { th.removeAttribute('src'); th.classList.add('hidden'); }
   $('imgInfo').textContent = C.isrc === 'none' ? (LANG === 'bn' ? 'টেমপ্লেটের নিজস্ব ব্যাকগ্রাউন্ড' : 'Template’s own background') : '';
@@ -2795,6 +2937,50 @@ function renderLib(){
     const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm'; del.textContent = '🗑'; del.title = t('del');
     del.addEventListener('click', () => { LIB = LIB.filter(y => y.id !== x.id); saveLib(); renderLib(); });
     r.append(ic, d, use, del); box.appendChild(r);
+  });
+}
+
+/* ================= 📚 used hadith & ayah — everything already posted, with date (from the never-repeat memory) ================= */
+Object.assign(T.en, { hViewLbl:'On the card', hViewCore:'📝 Summary (core words)', hViewFull:'📜 Full hadith', arShowLbl:'Show Arabic (small, above the Bangla)',
+  hLessonLbl:'💡 Add the lesson (AI)', hCoreBtn:'📝 Summary', hLessonBtn:'💡 Write the lesson (AI)', lessonPrefix:'Lesson: ',
+  hCoreNote:'Summary drops the chain of narrators and the book cross-references and keeps only the core words (verbatim from the translation); “…” marks a cut. The full hadith with reference goes to the caption. The “Lesson” line is your page’s own words — that is your original effort for monetization.',
+  usedTitle:'📚 Used hadith & ayah', usedAll:'All', usedH:'Hadith', usedA:'Ayah', usedCopy:'📋 Copy list', usedDl:'⬇ Download list (TXT)', usedEmpty:'No hadith or ayah has been posted yet.',
+  usedNote:'Every hadith / ayah you saved as a picture, shared or made into a reel is listed here with its date — the app will not bring them again by itself. Sources: hadith — fawazahmed0/hadith-api (Bangla translation); Quran — api.alquran.cloud.', usedQuran:'Quran', usedCopied:'List copied' });
+Object.assign(T.bn, { hViewLbl:'কার্ডে কী দেখাবে', hViewCore:'📝 সারসংক্ষেপ (মূল কথা)', hViewFull:'📜 পুরো হাদিস', arShowLbl:'আরবি দেখান (ছোট করে, বাংলার উপরে)',
+  hLessonLbl:'💡 শিক্ষা যোগ করুন (AI)', hCoreBtn:'📝 সারসংক্ষেপ', hLessonBtn:'💡 শিক্ষা লিখুন (AI)', lessonPrefix:'শিক্ষা: ',
+  hCoreNote:'সারসংক্ষেপে বর্ণনাকারীদের ধারা ও অন্য গ্রন্থের তালিকা বাদ দিয়ে শুধু মূল কথা (অনুবাদ থেকে হুবহু) কার্ডে বসে; কাটা হলে শেষে “…” থাকে। পুরো হাদিস রেফারেন্সসহ ক্যাপশনে যায়। “শিক্ষা” লাইনটা আপনার পেজের নিজের কথা — মনিটাইজেশনে এটাই আপনার নিজস্ব কাজ।',
+  usedTitle:'📚 ব্যবহৃত হাদিস ও আয়াত', usedAll:'সব', usedH:'হাদিস', usedA:'আয়াত', usedCopy:'📋 তালিকা কপি', usedDl:'⬇ তালিকা ডাউনলোড (TXT)', usedEmpty:'এখনো কোনো হাদিস বা আয়াত পোস্ট করা হয়নি।',
+  usedNote:'যে হাদিস/আয়াত দিয়ে ছবি সেভ, শেয়ার বা রিল বানানো হয়েছে, সেগুলো তারিখসহ এখানে থাকে — অ্যাপ এগুলো আর নিজে থেকে আনে না। উৎস: হাদিস — fawazahmed0/hadith-api (বাংলা অনুবাদ); কুরআন — api.alquran.cloud।', usedQuran:'কুরআন', usedCopied:'তালিকা কপি হয়েছে' });
+let USED_F = 'all';
+function usedItems(){
+  const out = [];
+  ['islamic', 'general'].forEach(m => pubHist(m).forEach(x => { const src = String(x.src || ''); if(!/^[ha]:/.test(src)) return; out.push(x); }));
+  /* stories built from a hadith / Quran passage are remembered too */
+  ['islamic', 'general'].forEach(m => store.get('st_hist_' + m, []).forEach(x => { const k = String(x.k || ''); const mm = k.match(/^(?:h|hadith)[:_](\w+)[:_](\d+)$/); if(mm && x.sum !== 'skip') out.push({ src:'h:' + mm[1] + ':' + mm[2], ref:'', text:x.sum || '', kinds:['story'], t:x.t || 0 }); }));
+  const seen = new Map(); out.forEach(x => { const p = seen.get(x.src); if(!p || p.t < x.t) seen.set(x.src, Object.assign({}, x, { kinds: Array.from(new Set(((p && p.kinds) || []).concat(x.kinds || []))) })); });
+  return Array.from(seen.values()).sort((a, b) => b.t - a.t);
+}
+function usedRef(x){ if(x.ref) return x.ref; const p = x.src.split(':');
+  if(p[0] === 'h'){ const bk = HBOOKS.find(b => b.id === p[1]); return (bk ? (LANG === 'bn' ? bk.bn : bk.en) : p[1]) + ', ' + (LANG === 'bn' ? 'হাদিস: ' + bnNum(p[2]) : '#' + p[2]); }
+  return t('usedQuran') + ' #' + bnN(p[1]); }
+function usedText(list){ return list.map((x, i) => (i + 1) + '. ' + usedRef(x) + ' — ' + new Date(x.t).toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + (x.text ? '\n   ' + String(x.text).replace(/\s+/g, ' ').slice(0, 160) : '')).join('\n'); }
+function renderUsed(){
+  const box = $('usedList'); if(!box) return;
+  const all = usedItems(), list = all.filter(x => USED_F === 'all' || x.src.charAt(0) === USED_F);
+  document.querySelectorAll('#usedFilter [data-uf]').forEach(b => b.classList.toggle('on', b.dataset.uf === USED_F));
+  const nh = all.filter(x => x.src.charAt(0) === 'h').length, na = all.length - nh;
+  $('usedCount').textContent = bnN(list.length);
+  const per = {}; all.forEach(x => { const k = x.src.charAt(0) === 'a' ? t('usedQuran') : (HBOOKS.find(b => b.id === x.src.split(':')[1]) || {})[LANG === 'bn' ? 'bn' : 'en'] || x.src.split(':')[1]; per[k] = (per[k] || 0) + 1; });
+  $('usedSum').textContent = all.length ? t('usedH') + ': ' + bnN(nh) + ' · ' + t('usedA') + ': ' + bnN(na) + '  —  ' + Object.keys(per).map(k => k + ' ' + bnN(per[k])).join(' · ') : '';
+  box.innerHTML = '';
+  if(!list.length){ const p = document.createElement('p'); p.className = 'note'; p.textContent = t('usedEmpty'); box.appendChild(p); return; }
+  const ic = { png:'🖼', jpg:'🖼', share:'📤', reel:'🎬', story:'📖' };
+  list.slice(0, 400).forEach(x => {
+    const r = document.createElement('div'); r.className = 'libi';
+    const i = document.createElement('span'); i.textContent = x.src.charAt(0) === 'a' ? '📖' : '📜';
+    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = usedRef(x);
+    const sm = document.createElement('small'); sm.textContent = [new Date(x.t).toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB', { day:'numeric', month:'short', year:'numeric' }), (x.kinds || []).map(k => ic[k] || '').join(''), String(x.text || '').replace(/\s+/g, ' ').slice(0, 90)].filter(Boolean).join(' · ');
+    d.append(b, sm); r.append(i, d); box.appendChild(r);
   });
 }
 
@@ -3049,7 +3235,7 @@ function postCaption(p){
   return p.text.replace(/\*/g, '') + (p.ref ? '\n\nসূত্র: ' + p.ref : '') + (p.caption ? '\n\n' + p.caption : '') + (all ? '\n\n' + all : '');
 }
 function applyPost(p){
-  const useAr = MODE === 'islamic' && $('aArabic').checked && p.arabic && p.arabic.length < 260 ? p.arabic : '';
+  const useAr = MODE === 'islamic' && p.arabic && p.arabic.length < 260 ? p.arabic : '';
   setFields({ heading: p.heading, arabic: useAr, text: p.text, ref: p.ref || '', full: p.full || null }, p.full ? 'sacred' : 'ai');
   setCaption(postCaption(p));
   showPostPreview(p);
@@ -3674,7 +3860,7 @@ function init(){
   document.documentElement.dataset.theme = S.theme; $('themeBtn').textContent = S.theme === 'dark' ? '☀️' : '🌙';
   applyI18n();
   $('gKey').value = S.gkey; $('gModel').value = S.gmodel; $('iModel').value = S.imodel;
-  ['hArabic', 'hSahih', 'hGrade', 'aArabic', 'capEmoji', 'capTags', 'capFull', 'capCta', 'noFigures', 'aiWithImg'].forEach(id => { const v = store.get('chk_' + id, null); if(v !== null) $(id).checked = v; $(id).addEventListener('change', () => store.set('chk_' + id, $(id).checked)); });
+  ['hLesson', 'hSahih', 'hGrade', 'capEmoji', 'capTags', 'capFull', 'capCta', 'noFigures', 'aiWithImg'].forEach(id => { const v = store.get('chk_' + id, null); if(v !== null) $(id).checked = v; $(id).addEventListener('change', () => store.set('chk_' + id, $(id).checked)); });
   document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $('langBtn').addEventListener('click', () => { LANG = LANG === 'en' ? 'bn' : 'en'; store.set('lang', LANG); applyI18n(); fillSelects(); buildElemRows(); buildGallery(); renderPresets(); syncBrand(); updateImgUi(); syncDesign(); renderLib(); qgBuildUi(); stBuildUi(); renderMono(); writerBadge(); });
   $('themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; store.set('theme', S.theme); document.documentElement.dataset.theme = S.theme; $('themeBtn').textContent = S.theme === 'dark' ? '☀️' : '🌙'; });
@@ -3694,7 +3880,17 @@ function init(){
   $('hNextBtn').addEventListener('click', () => getHadith('next'));
   $('hPrevBtn').addEventListener('click', () => getHadith('prev'));
   $('hMatnBtn').addEventListener('click', extractMatn);
-  $('hFullBtn').addEventListener('click', () => { const f = F(); if(f.full){ pushUndo(); f.text = f.full.text; syncFields(); saveSoon(); render(); } });
+  $('hFullBtn').addEventListener('click', () => hadithShow('full'));
+  $('hCoreBtn').addEventListener('click', () => hadithShow('core'));
+  $('hLessonBtn').addEventListener('click', () => hadithLesson(false));
+  $('aLessonBtn').addEventListener('click', () => hadithLesson(false));
+  $('usedFilter').addEventListener('click', e => { const b = e.target.closest('[data-uf]'); if(!b) return; USED_F = b.dataset.uf; renderUsed(); });
+  $('usedCopy').addEventListener('click', async () => { const x = usedText(usedItems().filter(y => USED_F === 'all' || y.src.charAt(0) === USED_F)); if(await copyText(x)) toast(t('usedCopied')); });
+  $('usedDl').addEventListener('click', () => { const x = usedText(usedItems().filter(y => USED_F === 'all' || y.src.charAt(0) === USED_F)); download(new Blob(['\ufeff' + t('usedTitle') + '\n\n' + x], { type:'text/plain;charset=utf-8' }), 'used-hadith-ayah.txt'); });
+  $('hView').addEventListener('click', e => { const b = e.target.closest('[data-hv]'); if(!b) return; store.set('h_view', b.dataset.hv); hViewUi(); if(F().origin === 'hadith' && F().full) hadithShow(b.dataset.hv); });
+  hViewUi();
+  if(store.get('abg_on_' + MODE, false)) setImgSrc('anim', true);
+  ['hArabic', 'aArabic'].forEach(id => { $(id).checked = arShow(); $(id).addEventListener('change', () => setArShow($(id).checked)); });
   $('aTodayBtn').addEventListener('click', () => getAyah('today'));
   $('aRandBtn').addEventListener('click', () => getAyah('random'));
   $('aGetBtn').addEventListener('click', () => getAyah('ref'));
@@ -3882,7 +4078,7 @@ function pubRecord(kind){
   store.set('pub_hist_' + MODE, h);
   const n = store.get('mem_since', 0) + (e ? 0 : 1); store.set('mem_since', n);
   if(!e && n > 0 && n % 25 === 0) setTimeout(() => toast(t('memNudge').replace('{n}', bnN(n))), 3200);
-  memUi();
+  memUi(); renderUsed();
 }
 function memData(){ const o = {}; MEM.keys().forEach(k => { o[k] = MEM.get(k); }); return o; }
 function memFile(){ const d = new Date(), st = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -3928,6 +4124,170 @@ function newPostUndo(){
   saveSoon(); render();
 }
 
+/* ================= 🌙 ANIMATED BACKGROUNDS — 10 calm Islamic scenes drawn by the app (no copyright, never the same frame twice)
+   They act like a photo: every template shows them, the card PNG takes the current frame, and in a reel they move. ================= */
+Object.assign(T.en, { iAnim:'✨ Moving', abgTpl:'Switched to a photo template so the text stays clear on the moving background (change it any time in Design).', abgNote:'Slowly moving backgrounds made by the app — the card moves in the preview and in the reel. Free to use, no copyright.' });
+Object.assign(T.bn, { iAnim:'✨ চলমান', abgTpl:'চলমান ব্যাকগ্রাউন্ডে লেখা স্পষ্ট রাখতে ছবি-উপযোগী টেমপ্লেট বসানো হলো (ডিজাইন থেকে যেকোনো সময় বদলাতে পারবেন)।', abgNote:'অ্যাপের নিজের তৈরি ধীরে নড়া ব্যাকগ্রাউন্ড — প্রিভিউ ও রিলে হালকা নড়বে। কপিরাইট-মুক্ত।' });
+const ABG = {
+  nightMosque: { n:{ en:'Starry night & mosque', bn:'তারাভরা রাতে মসজিদ' } },
+  goldGeo:     { n:{ en:'Golden geometry', bn:'সোনালি জ্যামিতিক নকশা' } },
+  lanterns:    { n:{ en:'Lantern night', bn:'ফানুসের রাত' } },
+  desert:      { n:{ en:'Desert dawn', bn:'মরুভূমিতে ভোর' } },
+  noorSky:     { n:{ en:'Light through clouds', bn:'মেঘের ফাঁকে নূর' } },
+  maroon:      { n:{ en:'Maroon arabesque', bn:'মেরুন আরবেস্ক' } },
+  moonSea:     { n:{ en:'Moon over the sea', bn:'শান্ত সাগরে চাঁদ' } },
+  leaves:      { n:{ en:'Green leaves & light', bn:'সবুজ পাতা ও আলো' } },
+  mihrab:      { n:{ en:'Light in the mihrab', bn:'মেহরাবের আলো' } },
+  rain:        { n:{ en:'Soft rain, night of dua', bn:'ঝিরঝির বৃষ্টির রাত' } },
+  fireflies:   { n:{ en:'Fireflies at night', bn:'জোনাকির রাত' } },
+  dawnMist:    { n:{ en:'Misty hills at dawn', bn:'ভোরের কুয়াশা ও পাহাড়' } },
+  milkyWay:    { n:{ en:'Slowly turning sky', bn:'ধীরে ঘোরা তারার আকাশ' } },
+  lake:        { n:{ en:'Still lake, slow ripples', bn:'শান্ত পুকুরে ধীর ঢেউ' } },
+  lightFall:   { n:{ en:'Falling grains of light', bn:'ঝরে পড়া নূরের কণা' } }
+};
+const AB = { cv:null, key:'', raf:0, last:-1, P:null };
+function abgKey(){ const k = store.get('abg_' + MODE, 'nightMosque'); return ABG[k] ? k : 'nightMosque'; }
+function abgNow(){ return performance.now() / 1000; }
+function abgCanvas(){
+  if(!AB.cv){ const c = document.createElement('canvas'); c.width = 720; c.height = 1280;
+    Object.defineProperty(c, 'naturalWidth', { get(){ return this.width; } }); Object.defineProperty(c, 'naturalHeight', { get(){ return this.height; } }); AB.cv = c; }
+  return AB.cv;
+}
+function abgParts(){ if(!AB.P){ const q = rng(20251130), a = []; for(let i = 0; i < 140; i++) a.push({ x:q(), y:q(), z:q(), ph:q() * 6.283, sp:0.5 + q() }); AB.P = a; } return AB.P; }
+function abgSky(c, W, H, stops){ const g = c.createLinearGradient(0, 0, 0, H); stops.forEach(([o, col]) => g.addColorStop(o, col)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+function abgGlow(c, x, y, r, col, a){ const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + col + ',' + a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+function abgStars(c, W, H, t, n, top, col){ const P = abgParts(); for(let i = 0; i < n; i++){ const p = P[i], tw = 0.4 + 0.6 * Math.abs(Math.sin(t * (0.18 + 0.3 * p.sp) + p.ph)); c.fillStyle = 'rgba(' + (col || '255,248,225') + ',' + tw + ')'; c.beginPath(); c.arc(p.x * W, p.y * H * top, (0.8 + 1.8 * p.z), 0, 6.283); c.fill(); } }
+function abgMoon(c, x, y, r, dir){ abgGlow(c, x, y, r * 4, '255,236,190', 0.28); c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.arc(x + r * 0.42 * dir, y - r * 0.2, r * 0.85, 0, 6.283, true); c.fillStyle = '#fff2cf'; c.fill('evenodd'); c.restore(); }
+function abgMosque(c, W, H, base, col){
+  c.fillStyle = col; const cx = W / 2, s = W / 720;
+  c.beginPath(); c.moveTo(0, H); c.lineTo(0, base + 40 * s);
+  [[0.08, 18], [0.2, 26], [0.8, 26], [0.92, 18]].forEach(([fx, r]) => { const x = W * fx; c.lineTo(x - r * s, base + 40 * s); c.arc(x, base + 40 * s, r * s, Math.PI, 0); });
+  c.lineTo(W, base + 40 * s); c.lineTo(W, H); c.closePath(); c.fill();
+  c.fillRect(cx - 170 * s, base - 10 * s, 340 * s, H); c.beginPath(); c.moveTo(cx - 110 * s, base - 10 * s); c.quadraticCurveTo(cx - 120 * s, base - 150 * s, cx, base - 190 * s); c.quadraticCurveTo(cx + 120 * s, base - 150 * s, cx + 110 * s, base - 10 * s); c.fill();
+  c.fillRect(cx - 2 * s, base - 225 * s, 4 * s, 40 * s); abgMoonTiny(c, cx, base - 232 * s, 9 * s, col);
+  [-1, 1].forEach(d => { const x = cx + d * 235 * s; c.fillRect(x - 13 * s, base - 260 * s, 26 * s, H); c.beginPath(); c.moveTo(x - 17 * s, base - 260 * s); c.lineTo(x, base - 320 * s); c.lineTo(x + 17 * s, base - 260 * s); c.fill(); c.fillRect(x - 19 * s, base - 190 * s, 38 * s, 8 * s);
+    c.beginPath(); c.moveTo(cx + d * 110 * s, base - 10 * s); c.quadraticCurveTo(cx + d * 150 * s, base - 90 * s, cx + d * 175 * s, base - 10 * s); c.fill(); });
+}
+function abgMoonTiny(c, x, y, r, col){ c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.arc(x + r * 0.45, y - r * 0.15, r * 0.8, 0, 6.283, true); c.fillStyle = col; c.fill('evenodd'); c.restore(); }
+function abgLantern(c, x, y, s, glow){ c.save(); c.translate(x, y); abgGlow(c, 0, s * 1.6, s * 3.4, '255,196,100', 0.45 * glow); c.restore(); drawLantern(c, x, y, s, glow); }
+function abgDraw(k, t){
+  const c = abgCanvas().getContext('2d'), W = 720, H = 1280, P = abgParts(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
+  if(k === 'nightMosque'){
+    abgSky(c, W, H, [[0, '#071330'], [0.55, '#163a5f'], [1, '#2b4d6e']]); abgStars(c, W, H, t, 110, 0.7);
+    const mp = (t % 300) / 300; abgMoon(c, W * (0.9 - 0.75 * mp), H * (0.2 - 0.09 * Math.sin(mp * Math.PI)), 46, -1);
+    for(let i = 0; i < 3; i++){ const x = ((t * (2.2 + i) + i * 300) % (W + 500)) - 250, y = H * (0.25 + i * 0.1); c.globalAlpha = 0.12; abgGlow(c, x, y, 220, '200,215,240', 0.6); } c.globalAlpha = 1;
+    abgGlow(c, W / 2, H * 0.78, 420, '255,205,120', 0.12 + 0.04 * Math.sin(t * 0.3)); abgMosque(c, W, H, H * 0.8, '#0a1a2e');
+  } else if(k === 'goldGeo'){
+    abgSky(c, W, H, [[0, '#0b3b2e'], [1, '#062219']]); const pc = islPatternCv(W, H), D2 = pc.width;
+    c.save(); c.translate(W / 2, H / 2); c.rotate(t * 0.01); c.globalAlpha = 0.35; c.drawImage(pc, -D2 / 2, -D2 / 2); c.restore(); c.globalAlpha = 1;
+    c.globalCompositeOperation = 'lighter'; const sx = ((t * 0.04) % 1.6 - 0.3) * W; const g = c.createLinearGradient(sx - 160, 0, sx + 160, 0); g.addColorStop(0, 'rgba(255,215,140,0)'); g.addColorStop(0.5, 'rgba(255,215,140,0.10)'); g.addColorStop(1, 'rgba(255,215,140,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for(let i = 0; i < 30; i++){ const p = P[i]; abgGlow(c, p.x * W, ((p.y - t * 0.015 * p.sp) % 1 + 1) % 1 * H, 6 + 10 * p.z, '255,215,140', 0.5 * (0.5 + 0.5 * Math.sin(t * 0.7 + p.ph))); }
+  } else if(k === 'lanterns'){
+    abgSky(c, W, H, [[0, '#1a0f2e'], [0.6, '#2c1745'], [1, '#3d1f3a']]); abgStars(c, W, H, t, 60, 0.6);
+    c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 16; i++){ const p = P[i + 20]; abgGlow(c, p.x * W, (0.3 + 0.7 * p.y) * H + 10 * Math.sin(t * 0.2 + p.ph), 30 + 50 * p.z, '255,170,90', 0.12 + 0.08 * Math.sin(t * 0.4 + p.ph)); } c.globalCompositeOperation = 'source-over';
+    [[0.12, 0.2, 1.1], [0.3, 0.34, 0.8], [0.7, 0.3, 0.85], [0.88, 0.18, 1.15], [0.5, 0.1, 0.6]].forEach(([fx, len, sc], i) => { const sw = 0.06 * Math.sin(t * (0.32 + i * 0.05) + i); c.save(); c.translate(W * fx, 0); c.rotate(sw);
+      c.strokeStyle = 'rgba(214,170,90,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, H * len); c.stroke(); abgLantern(c, 0, H * len, 34 * sc, 0.8 + 0.2 * Math.sin(t * 0.8 + i * 1.3)); c.restore(); });
+  } else if(k === 'desert'){
+    const sun = Math.min(1, t / 40 % 1.2); abgSky(c, W, H, [[0, '#2a3e6b'], [0.45, '#e9a25f'], [0.62, '#f6d29a'], [1, '#c98a4b']]);
+    const sy = H * (0.62 - 0.08 * ((t % 400) / 400)); abgGlow(c, W * 0.5, sy, 360, '255,220,150', 0.5); c.fillStyle = '#fff1cf'; c.beginPath(); c.arc(W * 0.5, sy, 56, 0, 6.283); c.fill();
+    [['#b8733d', 0.66, 0.006, 40], ['#9a5b2e', 0.74, 0.011, 55], ['#7a4422', 0.84, 0.018, 70]].forEach(([col, y0, sp, amp], j) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H);
+      for(let x = 0; x <= W; x += 12){ c.lineTo(x, H * y0 + amp * Math.sin(x / W * 4 + j * 2 + t * sp * 3) + amp * 0.4 * Math.sin(x / W * 9 + j)); } c.lineTo(W, H); c.closePath(); c.fill(); });
+    c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 40; i++){ const p = P[i]; c.fillStyle = 'rgba(255,230,190,' + 0.25 * p.z + ')'; c.fillRect(((p.x + t * 0.006 * p.sp) % 1) * W, (0.55 + 0.4 * p.y) * H, 2, 1); }
+    void sun;
+  } else if(k === 'noorSky'){
+    abgSky(c, W, H, [[0, '#7fa8d9'], [0.6, '#cfe0f2'], [1, '#f7efe0']]);
+    c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 8; i++){ const a = Math.PI / 2 + (i - 3.5) * 0.13 + 0.04 * Math.sin(t * 0.08 + i), al = 0.07 + 0.05 * Math.sin(t * 0.2 + i);
+      c.save(); c.translate(W / 2, -60); c.rotate(a - Math.PI / 2); const g = c.createLinearGradient(0, 0, 0, H * 1.2); g.addColorStop(0, 'rgba(255,240,200,' + al + ')'); g.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(-8, 0); c.lineTo(8, 0); c.lineTo(70, H * 1.2); c.lineTo(-70, H * 1.2); c.closePath(); c.fill(); c.restore(); }
+    c.globalCompositeOperation = 'source-over'; for(let i = 0; i < 9; i++){ const p = P[i + 40], x = ((p.x * (W + 600) + t * (2.5 + 3 * p.z)) % (W + 600)) - 300, y = (0.08 + 0.85 * p.y) * H;
+      c.globalAlpha = 0.5 + 0.3 * p.z; for(let j = 0; j < 5; j++) abgGlow(c, x + (j - 2) * 55, y + Math.sin(j) * 18, 90 + 40 * p.z, '255,255,255', 0.55); } c.globalAlpha = 1;
+  } else if(k === 'maroon'){
+    abgSky(c, W, H, [[0, '#5a1420'], [1, '#2e0810']]); const pc = islPatternCv(W, H), D2 = pc.width;
+    c.save(); c.globalAlpha = 0.22; c.translate(W / 2 + 30 * Math.sin(t * 0.04), H / 2 + (t * 2) % (W / 5.2)); c.drawImage(pc, -D2 / 2, -D2 / 2); c.restore(); c.globalAlpha = 1;
+    abgGlow(c, W / 2, H * 0.45, 520, '255,200,140', 0.12 + 0.05 * Math.sin(t * 0.25)); c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 24; i++){ const p = P[i + 60]; abgGlow(c, p.x * W, ((p.y - t * 0.007 * p.sp) % 1 + 1) % 1 * H, 5 + 9 * p.z, '255,210,140', 0.5 * (0.5 + 0.5 * Math.sin(t * 0.7 + p.ph))); }
+  } else if(k === 'moonSea'){
+    abgSky(c, W, H, [[0, '#081428'], [0.55, '#1a3354'], [0.56, '#0d2240'], [1, '#050d1c']]); abgStars(c, W, H, t, 80, 0.5); const mq = (t % 360) / 360; abgMoon(c, W * (0.3 + 0.4 * mq), H * (0.22 - 0.06 * Math.sin(mq * Math.PI)), 52, 1);
+    const hz = H * 0.555; c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 70; i++){ const y = hz + Math.pow(i / 70, 1.6) * (H - hz), w = 30 + i * 3.2, sh = Math.sin(t * 0.5 + i * 0.7) * (8 + i * 0.4), al = 0.18 * (1 - i / 80) * (0.5 + 0.5 * Math.sin(t * 0.8 + i));
+      c.fillStyle = 'rgba(255,236,190,' + al + ')'; c.fillRect(W * (0.3 + 0.4 * mq) - w / 2 + sh, y, w, 2 + i * 0.05); }
+    c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(150,190,230,.10)'; c.lineWidth = 1.5;
+    for(let j = 0; j < 14; j++){ const y = hz + 20 + j * j * 3.4; c.beginPath(); for(let x = 0; x <= W; x += 16) c.lineTo(x, y + 4 * Math.sin(x / 60 + t * (0.3 + j * 0.02) + j)); c.stroke(); }
+  } else if(k === 'leaves'){
+    abgSky(c, W, H, [[0, '#d9ecd2'], [0.5, '#9fc59a'], [1, '#3f6e47']]); c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 26; i++){ const p = P[i + 80]; abgGlow(c, p.x * W, ((p.y - t * 0.004 * p.sp) % 1 + 1) % 1 * H, 20 + 40 * p.z, '255,250,215', 0.14 + 0.1 * Math.sin(t * 0.3 + p.ph)); }
+    c.globalCompositeOperation = 'source-over';
+    [[-0.02, 0.05, 1, 0.9], [1.02, 0.12, -1, 0.85], [-0.02, 0.8, 1, 1], [1.02, 0.86, -1, 1.1]].forEach(([fx, fy, d, sc], bi) => { c.save(); c.translate(W * fx, H * fy); c.rotate(d * (0.5 + 0.06 * Math.sin(t * 0.28 + bi)) + (fy > 0.5 ? -d * 0.9 : 0)); c.strokeStyle = 'rgba(40,80,45,.7)'; c.lineWidth = 4 * sc;
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(140 * sc, 30, 300 * sc, 10); c.stroke();
+      for(let j = 0; j < 9; j++){ const x = 30 * sc + j * 30 * sc, s2 = (j % 2 ? 1 : -1), sw = 0.1 * Math.sin(t * 0.45 + j * 0.6 + bi); c.save(); c.translate(x, 12 - j); c.rotate(s2 * (0.7 + sw)); c.fillStyle = j % 3 ? 'rgba(52,110,60,.85)' : 'rgba(70,135,75,.85)';
+        c.beginPath(); c.ellipse(0, -26 * sc, 11 * sc, 28 * sc, 0, 0, 6.283); c.fill(); c.restore(); } c.restore(); });
+  } else if(k === 'mihrab'){
+    abgSky(c, W, H, [[0, '#2a2118'], [1, '#14100b']]); const cx = W / 2, top = H * 0.16, bw = W * 0.56, bh = H * 0.72;
+    c.save(); c.beginPath(); c.moveTo(cx - bw / 2, top + bh); c.lineTo(cx - bw / 2, top + bw * 0.45); c.quadraticCurveTo(cx - bw / 2, top, cx, top - 40); c.quadraticCurveTo(cx + bw / 2, top, cx + bw / 2, top + bw * 0.45); c.lineTo(cx + bw / 2, top + bh); c.closePath();
+    const g = c.createLinearGradient(0, top, 0, top + bh); g.addColorStop(0, 'rgba(255,226,160,' + (0.75 + 0.1 * Math.sin(t * 0.25)) + ')'); g.addColorStop(1, 'rgba(200,140,70,.55)'); c.fillStyle = g; c.fill(); c.clip();
+    c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 40; i++){ const p = P[i]; c.fillStyle = 'rgba(255,240,200,' + 0.5 * p.z + ')'; c.beginPath(); c.arc(cx + (p.x - 0.5) * bw, top + ((p.y - t * 0.004 * p.sp) % 1 + 1) % 1 * bh, 1 + 2 * p.z, 0, 6.283); c.fill(); } c.restore();
+    c.strokeStyle = 'rgba(214,170,90,.8)'; c.lineWidth = 6; c.beginPath(); c.moveTo(cx - bw / 2 - 14, top + bh); c.lineTo(cx - bw / 2 - 14, top + bw * 0.45); c.quadraticCurveTo(cx - bw / 2 - 14, top - 14, cx, top - 56); c.quadraticCurveTo(cx + bw / 2 + 14, top - 14, cx + bw / 2 + 14, top + bw * 0.45); c.lineTo(cx + bw / 2 + 14, top + bh); c.stroke();
+    abgGlow(c, cx, top + bh * 0.4, 520, '255,200,120', 0.15 + 0.05 * Math.sin(t * 0.3)); c.fillStyle = '#100c08'; c.fillRect(0, top + bh, W, H);
+  } else if(k === 'rain'){
+    abgSky(c, W, H, [[0, '#0d1626'], [1, '#1d2b40']]); c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 18; i++){ const p = P[i + 100]; abgGlow(c, p.x * W, p.y * H, 40 + 70 * p.z, i % 3 ? '255,190,120' : '140,180,255', 0.08 + 0.05 * Math.sin(t * 0.7 + p.ph)); }
+    c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(200,215,240,.22)'; c.lineCap = 'round';
+    for(let i = 0; i < 70; i++){ const p = P[i % 140], len = 16 + 20 * p.z, y = ((p.y + t * (0.16 + 0.12 * p.z)) % 1) * (H + len) - len, x = ((p.x + i * 0.0071) % 1) * W; c.lineWidth = 1 + 1.4 * p.z; c.beginPath(); c.moveTo(x, y); c.lineTo(x - len * 0.12, y + len); c.stroke(); }
+  }
+}
+function abgHills(c, W, H, y0, amp, f, ph, col){ c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for(let x = 0; x <= W; x += 10) c.lineTo(x, y0 + amp * Math.sin(x / W * f + ph) + amp * 0.35 * Math.sin(x / W * f * 2.3 + ph * 1.7)); c.lineTo(W, H); c.closePath(); c.fill(); }
+function abgDraw2(k, t){
+  const c = abgCanvas().getContext('2d'), W = 720, H = 1280, P = abgParts();
+  if(k === 'fireflies'){
+    abgSky(c, W, H, [[0, '#06141a'], [0.6, '#0c2a2a'], [1, '#0a1f17']]); abgStars(c, W, H, t, 50, 0.45);
+    abgHills(c, W, H, H * 0.8, 30, 5, 1, '#06120d');
+    c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 38; i++){ const p = P[i], x = (p.x + 0.04 * Math.sin(t * 0.12 * p.sp + p.ph)) * W, y = (0.35 + 0.6 * p.y + 0.03 * Math.sin(t * 0.1 + p.ph * 2)) * H, bl = Math.max(0, Math.sin(t * (0.25 + 0.2 * p.sp) + p.ph));
+      abgGlow(c, x, y, 14 + 10 * p.z, '200,255,150', 0.55 * bl); c.fillStyle = 'rgba(240,255,200,' + 0.9 * bl + ')'; c.beginPath(); c.arc(x, y, 1.8, 0, 6.283); c.fill(); }
+  } else if(k === 'dawnMist'){
+    abgSky(c, W, H, [[0, '#a9b9d6'], [0.45, '#f2d0c0'], [0.7, '#f7e3cf'], [1, '#e9d6c2']]);
+    const sy = H * (0.5 - 0.05 * ((t % 400) / 400)); abgGlow(c, W * 0.62, sy, 300, '255,225,180', 0.55);
+    [['rgba(140,150,175,.55)', 0.56, 40, 3, 0], ['rgba(115,125,150,.7)', 0.64, 55, 4, 2], ['rgba(85,95,118,.85)', 0.74, 60, 3.4, 4], ['rgba(60,68,88,.95)', 0.86, 50, 5, 1]].forEach(([col, y0, a, f, ph], j) => {
+      abgHills(c, W, H, H * y0, a, f, ph, col);
+      for(let m = 0; m < 3; m++){ const x = ((t * (1.2 + j * 0.6) + m * 320 + j * 100) % (W + 600)) - 300; c.globalAlpha = 0.35; abgGlow(c, x, H * y0 + 20, 260, '255,245,235', 0.5); c.globalAlpha = 1; } });
+  } else if(k === 'milkyWay'){
+    abgSky(c, W, H, [[0, '#03050f'], [1, '#0d1430']]);
+    c.save(); c.translate(W * 0.5, H * 0.95); c.rotate(t * 0.006);
+    for(let i = 0; i < 140; i++){ const p = P[i], r = 80 + p.y * 1300, a = p.x * 6.283; const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 0.2 * p.sp + p.ph)); c.fillStyle = 'rgba(255,250,235,' + tw * (0.4 + 0.6 * p.z) + ')'; c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, 0.7 + 1.6 * p.z, 0, 6.283); c.fill(); }
+    c.rotate(-0.6); c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 9; i++) abgGlow(c, 0, -300 - i * 110, 160, i % 2 ? '170,160,255' : '255,210,230', 0.07); c.restore();
+    abgHills(c, W, H, H * 0.86, 26, 4, 2, '#03060c'); abgMosque(c, W, H, H * 0.86, '#03060c');
+  } else if(k === 'lake'){
+    abgSky(c, W, H, [[0, '#173a4a'], [0.42, '#5f8d93'], [0.43, '#2c5560'], [1, '#0f2a33']]); abgGlow(c, W * 0.5, H * 0.3, 360, '255,225,170', 0.28);
+    abgHills(c, W, H, H * 0.42, 18, 6, 1, '#123039'); c.fillStyle = '#21474f'; c.fillRect(0, H * 0.43, W, H);
+    c.globalCompositeOperation = 'lighter'; abgGlow(c, W * 0.5, H * 0.6, 300, '255,225,170', 0.12);
+    for(let i = 0; i < 5; i++){ const per = 14, ph = ((t + i * per / 5) % per) / per, p = P[i + 90], cx = (0.2 + 0.6 * p.x) * W, cy = (0.55 + 0.35 * p.y) * H;
+      c.strokeStyle = 'rgba(220,240,240,' + (0.32 * (1 - ph)) + ')'; c.lineWidth = 1.6; for(let r = 0; r < 3; r++){ const rr2 = (ph * 260) - r * 40; if(rr2 <= 0) continue; c.beginPath(); c.ellipse(cx, cy, rr2, rr2 * 0.28, 0, 0, 6.283); c.stroke(); } }
+    for(let i = 0; i < 40; i++){ const y = H * 0.45 + i * 18, a = 0.05 + 0.04 * Math.sin(t * 0.4 + i); c.fillStyle = 'rgba(255,230,180,' + a + ')'; c.fillRect(W * 0.5 - 40 - i * 2 + 6 * Math.sin(t * 0.3 + i), y, 80 + i * 4, 2); }
+  } else if(k === 'lightFall'){
+    abgSky(c, W, H, [[0, '#2b1d12'], [0.5, '#4a3020'], [1, '#1d140c']]); abgGlow(c, W / 2, H * 0.2, 600, '255,200,130', 0.2);
+    c.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 60; i++){ const p = P[i + 20], y = ((p.y + t * (0.01 + 0.012 * p.z)) % 1) * H, x = (p.x + 0.02 * Math.sin(t * 0.15 + p.ph)) * W; abgGlow(c, x, y, 6 + 12 * p.z, '255,215,150', 0.35 + 0.3 * Math.sin(t * 0.5 + p.ph)); }
+  }
+}
+function abgTick(t){ if(C.isrc !== 'anim') return; const k = abgKey(); abgPaint(k, t); AB.key = k; }
+function abgPaint(k, t){ abgDraw(k, t); abgDraw2(k, t); }
+/* live preview: the card keeps moving gently (about 20 fps), paused when the app is hidden or the reel studio is open */
+function abgLoop(){
+  if(AB.raf) return;
+  const step = now => { AB.raf = 0; if(C.isrc !== 'anim' || document.hidden || (typeof RS !== 'undefined' && RS.open)) return;
+    if(now - AB.last > 48){ AB.last = now; abgTick(now / 1000); renderTo($('cv')); } AB.raf = requestAnimationFrame(step); };
+  AB.raf = requestAnimationFrame(step);
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && C.isrc === 'anim') abgLoop(); });
+function abgGridUi(){
+  const box = $('abgGrid'); if(!box) return; const cur = abgKey();
+  if(box.childElementCount !== Object.keys(ABG).length){ box.innerHTML = '';
+    Object.keys(ABG).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'abgi'; b.dataset.k = k; const cv = document.createElement('canvas'); cv.width = 90; cv.height = 160; const sp = document.createElement('span'); b.append(cv, sp); box.appendChild(b);
+      b.addEventListener('click', () => { store.set('abg_' + MODE, k); abgTick(abgNow()); abgGridUi(); updateImgUi(); render(); toast(L(ABG[k].n)); }); }); }
+  box.querySelectorAll('.abgi').forEach(b => { const k = b.dataset.k; b.classList.toggle('on', k === cur); b.querySelector('span').textContent = L(ABG[k].n);
+    const cv = b.querySelector('canvas'); if(!cv.dataset.done){ abgPaint(k, 6); cv.getContext('2d').drawImage(AB.cv, 0, 0, 90, 160); cv.dataset.done = 1; } });
+  abgTick(abgNow());
+}
+
 /* ================= 🎬 REEL STUDIO — turn the card into a short video (MP4) =================
    The card is redrawn for every video frame: the photo gets a "camera" move, text lines / words
    make an entrance, light effects float inside the photo, then colour grade, vignette and grain.
@@ -3968,12 +4328,26 @@ Object.assign(T.bn, {
   rOwnFail:'এই অডিও ফাইলটি পড়া গেল না', rBack:'← রিল স্টুডিওতে ফিরুন', rTip:'টিপস: ভিডিওর উপর চাপলে প্লে / থামবে · লেখা টেনে সরানো যাবে'
 });
 
+Object.assign(T.en, { rDurAuto:'⏱️ Auto', rDurAutoNow:'Auto: {s} — as long as reading takes (lines appear one after another).', rDurFixedNow:'Fixed {s} · reading needs about {a} — choose “Auto” to fit the text.',
+  rPace:'📖 Reading speed', rPaceSlow:'Slow', rPaceMid:'Normal', rPaceFast:'Fast', rFps:'🎞️ Smoothness', rFps30:'30 fps (faster to make)', rFps60:'60 fps (extra smooth)',
+  gTxt:'✍️ Main text entrance', gTxtH:'🔠 Heading entrance', gTxtA:'🕋 Arabic entrance', gTxtR:'📚 Reference & lesson entrance', gIsl:'🌙 Islamic motion',
+  sSerene:'🕊️ Serenity (soft choir)', sHum:'🎙️ Humming (nasheed style)', sNey:'🎐 Reed flute', sDua:'🤲 Quiet dua ambience',
+  nIsl:'Calm, slow and made fresh for every reel. “Humming” is voice-like only (no instruments).',
+  rKeepBg:'You can turn the screen off or switch apps — making continues. Keep the app open in the background.' });
+Object.assign(T.bn, { rDurAuto:'⏱️ অটো', rDurAutoNow:'অটো: {s} — যতক্ষণ পড়তে লাগে (লাইনগুলো একটার পর একটা আসবে)।', rDurFixedNow:'নির্দিষ্ট {s} · পড়তে লাগে প্রায় {a} — লেখার মাপে চাইলে “অটো” বেছে নিন।',
+  rPace:'📖 পড়ার গতি', rPaceSlow:'ধীরে', rPaceMid:'স্বাভাবিক', rPaceFast:'দ্রুত', rFps:'🎞️ মসৃণতা', rFps30:'৩০ fps (দ্রুত তৈরি)', rFps60:'৬০ fps (খুব মসৃণ)',
+  gTxt:'✍️ মূল লেখা আসার ধরন', gTxtH:'🔠 শিরোনাম আসার ধরন', gTxtA:'🕋 আরবি আসার ধরন', gTxtR:'📚 রেফারেন্স ও শিক্ষা আসার ধরন', gIsl:'🌙 ইসলামিক মোশন',
+  sSerene:'🕊️ প্রশান্তি (নরম কোরাস)', sHum:'🎙️ গুনগুন (নাশিদ ধাঁচে)', sNey:'🎐 বাঁশির সুর', sDua:'🤲 দোয়ার নীরব আবহ',
+  nIsl:'ধীর ও শান্ত, প্রতিটা রিলের জন্য নতুন সুর। “গুনগুন” শুধু কণ্ঠের মতো শব্দ — কোনো বাদ্যযন্ত্র নেই।',
+  rKeepBg:'স্ক্রিন বন্ধ করলে বা অন্য অ্যাপে গেলেও ভিডিও তৈরি চলতে থাকবে — শুধু অ্যাপটা পুরো বন্ধ (সোয়াইপ করে মুছে) করবেন না।' });
+
 const REEL = { on:false, k:0, wk:0, W:1080, H:1080, u:1, sc:1, pre:null, fxDone:false, cam:null,
   camera(ctx, x, y, w, h){ const c = this.cam; this.pre = ctx.getTransform(); if(!c) return; const cx = x + w / 2, cy = y + h / 2;
     ctx.translate(cx + c.x * w, cy + c.y * h); if(c.r) ctx.rotate(c.r); if(c.kx || c.ky) ctx.transform(1, c.ky || 0, c.kx || 0, 1, 0, 0); ctx.scale(c.s, c.s); ctx.translate(-cx, -cy); },
   sceneFx(ctx, x, y, w, h){ reelFx(ctx, x, y, w, h, this.u, 1); },
-  line(ctx, i, cx, cy){ reelLine(ctx, i, cx, cy); },
-  word(ctx, j){ reelWord(ctx, j); }
+  line(ctx, i, cx, cy, m){ if(this.counting){ if(m && !m.bg && !this.meta[i]) this.meta[i] = m; this.cur = i; return; } reelLine(ctx, i, cx, cy, m); },
+  word(ctx, j){ if(this.counting){ const L = this.cur, a = this.wmap; if(a[j] == null){ const prev = this.wcount[L] || 0; a[j] = [L, prev]; this.wcount[L] = prev + 1; } return; } reelWord(ctx, j); },
+  counting:false, meta:[], wmap:[], wcount:[], cur:0
 };
 const RX = { cam:{}, txt:{}, fx:{}, grade:{}, intro:{} };
 const ease = p => p <= 0 ? 0 : p >= 1 ? 1 : p * p * (3 - 2 * p);
@@ -4000,7 +4374,25 @@ RX.txt = {
   pop:    { n:{en:'Pop in',bn:'হালকা লাফিয়ে আসা'} },
   blurIn: { n:{en:'Focus in',bn:'ঝাপসা থেকে স্পষ্ট'} },
   word:   { n:{en:'Word by word',bn:'শব্দে শব্দে'} },
+  type:   { n:{en:'Typewriter (reading pace)',bn:'টাইপরাইটার (পড়ার গতিতে)'} },
+  wipe:   { n:{en:'Ink wipe',bn:'কালির মতো ফুটে ওঠা'} },
+  glow:   { n:{en:'Glow of light',bn:'নূরের আভায় ফুটে ওঠা'} },
+  rise:   { n:{en:'Rise & unfold (3D)',bn:'নিচ থেকে খুলে ওঠা (3D)'} },
+  zoom:   { n:{en:'Settle from large',bn:'বড় থেকে বসে যাওয়া'} },
+  drop:   { n:{en:'Float down',bn:'উপর থেকে নেমে আসা'} },
   gentle: { n:{en:'All together, gently',bn:'একসাথে ধীরে'} }
+};
+/* each part of the card can have its own entrance — by default every part gets a different one */
+RX.txtH = RX.txt; RX.txtA = RX.txt; RX.txtR = RX.txt;
+/* Islamic motion layer (over the whole video) */
+RX.isl = {
+  geo:      { n:{en:'Turning geometric star',bn:'ঘুরন্ত জ্যামিতিক নকশা'} },
+  crescent: { n:{en:'Crescent moon & stars',bn:'চাঁদ-তারার ঝিকিমিকি'} },
+  lanterns: { n:{en:'Swaying lanterns',bn:'দোলানো ফানুস'} },
+  frame:    { n:{en:'Golden frame drawing itself',bn:'সোনালি ফ্রেম আঁকা'} },
+  noor:     { n:{en:'Light from above',bn:'উপর থেকে নূরের আলো'} },
+  stars8:   { n:{en:'Rising golden stars',bn:'ভেসে ওঠা সোনালি তারা'} },
+  none:     { n:{en:'None',bn:'কিছু না'} }
 };
 RX.fx = {
   dust:    { n:{en:'Floating dust',bn:'ভাসমান ধুলিকণা'}, m:'gi' },
@@ -4029,17 +4421,22 @@ RX.intro = {
   white: { n:{en:'Glow from white',bn:'সাদা আলো থেকে আসা'} },
   none:  { n:{en:'Direct start',bn:'সরাসরি শুরু'} }
 };
-const RGROUPS = ['cam', 'txt', 'fx', 'grade', 'intro'];
+const RGROUPS = ['cam', 'txt', 'txtH', 'txtA', 'txtR', 'fx', 'isl', 'grade', 'intro'];
+const RG_TXT = ['txt', 'txtH', 'txtA', 'txtR'];
 const RS = Object.assign({ open:false, playing:false, t:0, t0:0, raf:0, recipe:null, nLines:1, nWords:1, audio:null, audioKey:'', audioJob:null,
   actx:null, src:null, gain:null, ownBuf:null, ownName:'', exporting:false, cancel:false, blob:null, url:'', name:'', cv:null, cardCv:null, bg:null, shadow:null, grain:null, parts:null, partsKey:'' },
-  { dur:10, ratio:'9:16', layout:'fill', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
-RS.fixed = RS.fixed || {};
+  { dur:10, durPref:'auto', pace:'mid', fps:30, ratio:'9:16', layout:'fill', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
+RS.fixed = RS.fixed || {}; if(RS.durPref !== 'auto') RS.durPref = +RS.durPref || 'auto'; RS.fps = RS.fps === 60 ? 60 : 30;
+const PACE = { slow:2.0, mid:2.6, fast:3.3 };
 const EXDIM = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
-function reelSavePrefs(){ store.set('reel_prefs', { dur:RS.dur, ratio:RS.ratio, layout:RS.layout, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
-function reelSound(){ return RS.sound || (MODE === 'islamic' ? 'nature' : 'pad'); }
-function reelKey(r){ return [r.cam, r.txt, r.fx, r.grade, r.intro].join('|'); }
+function reelSavePrefs(){ store.set('reel_prefs', { durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
+function reelSound(){ return RS.sound || (MODE === 'islamic' ? 'serene' : 'pad'); }
+function reelKey(r){ return [r.cam, r.txt, r.txtH, r.txtA, r.txtR, r.fx, r.isl, r.grade, r.intro].join('|'); }
 function reelHist(){ return store.get('reel_hist_' + MODE, []); }
-function reelPool(g){ return Object.keys(RX[g]).filter(k => g !== 'fx' || (RX.fx[k].m.indexOf(MODE === 'islamic' ? 'i' : 'g') >= 0)); }
+function reelPool(g){
+  if(g === 'isl' && MODE !== 'islamic') return ['none'];
+  return Object.keys(RX[g]).filter(k => g !== 'fx' || (RX.fx[k].m.indexOf(MODE === 'islamic' ? 'i' : 'g') >= 0)); }
+function reelGroups(){ return RGROUPS.filter(g => g !== 'isl' || MODE === 'islamic'); }
 function reelRoll(){
   const hist = reelHist(), prev = RS.recipe, used = new Set(hist);
   let best = null;
@@ -4047,11 +4444,15 @@ function reelRoll(){
     const r = { seed:(Math.random() * 1e9) >>> 0 };
     RGROUPS.forEach(g => { const pool = reelPool(g); r[g] = RS.fixed[g] && RX[g][RS.fixed[g]] ? RS.fixed[g] : pool[Math.floor(Math.random() * pool.length)]; });
     if(!RS.fixed.fx && r.fx === 'none' && Math.random() < 0.8) continue; /* effects look better — "none" only now and then */
+    if(MODE === 'islamic' && !RS.fixed.isl && r.isl === 'none' && Math.random() < 0.85) continue;
+    /* every part of the text gets its own entrance (a different one from the main text) */
+    if(RG_TXT.some((g, a) => RG_TXT.some((h, b) => b > a && !RS.fixed[g] && !RS.fixed[h] && r[g] === r[h])) && i < 70) continue;
     if(prev && !RS.fixed.cam && r.cam === prev.cam) continue;
     if(prev && !RS.fixed.fx && r.fx === prev.fx && i < 60) continue;
     best = r; if(!used.has(reelKey(r))) break;
   }
   if(!best){ best = { seed:(Math.random() * 1e9) >>> 0 }; RGROUPS.forEach(g => { best[g] = RS.fixed[g] || reelPool(g)[0]; }); }
+  RGROUPS.forEach(g => { if(!RX[g][best[g]]) best[g] = reelPool(g)[0]; });
   const q = rng(best.seed);
   best.dir = q() < 0.5 ? -1 : 1; best.spd = 0.82 + q() * 0.36; best.vig = 0.22 + q() * 0.22; best.grain = 0.025 + q() * 0.04; best.tone = q();
   RS.recipe = best; RS.parts = null;
@@ -4059,29 +4460,73 @@ function reelRoll(){
 }
 function reelMarkUsed(){ if(!RS.recipe) return; const h = reelHist().filter(k => k !== reelKey(RS.recipe)); h.unshift(reelKey(RS.recipe)); store.set('reel_hist_' + MODE, h.slice(0, 20000)); }
 
-/* ---- text entrance timing ---- */
-function reelTimes(){
-  const r = RS.recipe || {}, d = RS.dur, t0 = r.intro === 'none' ? 0.2 : 0.55;
-  const n = Math.max(1, RS.nLines), nw = Math.max(1, RS.nWords);
-  const win = Math.min(d * 0.5, Math.max(0.8, n * 0.55)), stg = n > 1 ? win / n : 0;
-  const wwin = Math.min(d * 0.55, nw * 0.2), wst = wwin / nw;
-  return { t0, stg, ld:0.85, wst, wd:0.38 };
+/* ---- text entrance timing: lines come one after another at READING pace ----
+   Every line waits until the line before it could be read (words ÷ reading speed). With "Auto" length the video
+   lasts exactly as long as reading takes (+ a calm hold at the end); a fixed length squeezes the same order in. */
+function reelPartOf(k){ return k === 'heading' ? 'txtH' : k === 'arabic' ? 'txtA' : (k === 'ref' || k === 'note') ? 'txtR' : 'txt'; }
+function reelAnimOf(m){ const r = RS.recipe || {}; const g = reelPartOf(m && m.k); return (m && (m.k === 'orn' || m.k === 'bar')) ? 'fade' : (r[g] || r.txt || 'fade'); }
+function reelReadSec(m, wps){
+  const k = m && m.k, n = (m && m.n) || 0;
+  if(k === 'orn' || k === 'bar') return 0.3;
+  if(k === 'arabic') return 0.9;
+  if(k === 'heading') return Math.max(0.55, n / (wps * 1.6));
+  if(k === 'ref' || k === 'note') return Math.max(0.5, n / (wps * 1.15));
+  if(k === 'brand' || k === 'date') return 0.4;
+  return Math.max(0.5, n / wps);
 }
-function reelLine(ctx, i, cx, cy){
-  const r = RS.recipe; if(!r || r.txt === 'word') return;
-  const tm = reelTimes(), u = REEL.u;
-  const q = r.txt === 'gentle' ? ease((RS.t - tm.t0) / 1.5) : ease((RS.t - tm.t0 - i * tm.stg) / tm.ld);
-  if(q >= 1) return;
-  ctx.globalAlpha *= Math.max(0, q);
-  if(r.txt === 'fadeUp') ctx.translate(0, (1 - q) * 36 * u);
-  else if(r.txt === 'slide') ctx.translate((i % 2 ? 1 : -1) * r.dir * (1 - easeOut(q)) * 80 * u, 0);
-  else if(r.txt === 'pop'){ const s = 0.84 + 0.16 * backOut(Math.max(0, q)); ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); }
-  else if(r.txt === 'gentle'){ const s = 1.05 - 0.05 * q; ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); }
-  else if(r.txt === 'blurIn' && q > 0) ctx.filter = 'blur(' + ((1 - q) * 12 * u * REEL.sc).toFixed(1) + 'px)';
+function reelSchedule(){
+  const r = RS.recipe || {}, M = REEL.meta || [], n = Math.max(1, RS.nLines), wps = PACE[RS.pace] || PACE.mid;
+  const t0 = r.intro === 'none' ? 0.35 : 0.75, st = [], rd = [], first = {};
+  let t = t0, prevK = null, words = 0;
+  for(let i = 0; i < n; i++){
+    const m = M[i] || { k:'text', n:4 }; words += m.n || 0;
+    if(i && prevK !== m.k) t += 0.3;
+    st[i] = t; rd[i] = reelReadSec(m, wps); if(first[m.k] == null) first[m.k] = i;
+    t += m.k === 'orn' || m.k === 'bar' ? 0.25 : rd[i] * (m.k === 'arabic' ? 1 : 0.92) + 0.08;
+    prevK = m.k;
+  }
+  const read = t, hold = Math.min(4, 2 + words * 0.03), out = r.intro === 'none' ? 0.35 : 0.65;
+  RS.autoDur = Math.max(6, Math.min(90, Math.ceil((read + hold + out) * 2) / 2));
+  RS.dur = RS.durPref === 'auto' ? RS.autoDur : RS.durPref;
+  /* fixed length shorter than reading time: squeeze so the last line still lands at ~70% of the video */
+  const lim = RS.dur * 0.7; let k = 1; if(read > lim && read > t0) k = Math.max(0.15, (lim - t0) / (read - t0));
+  RS.first = first; RS.sched = st.map(x => t0 + (x - t0) * k); RS.read = rd.map(x => x * k); RS.readEnd = t0 + (read - t0) * k;
+}
+function reelEntrance(a, m, i){
+  const base = { fade:0.9, fadeUp:0.85, slide:0.8, pop:0.6, blurIn:1.0, gentle:1.4, glow:1.3, rise:0.85, zoom:0.9, drop:0.85 }[a] || 0.85;
+  if(a === 'wipe') return Math.min(1.8, 0.45 + ((m && m.n) || 3) * 0.11);
+  return base;
+}
+function reelLine(ctx, i, cx, cy, m){
+  const r = RS.recipe; if(!r) return;
+  const a = reelAnimOf(m); if(a === 'word' || a === 'type') return;
+  const u = REEL.u, st = RS.sched ? (RS.sched[i] != null ? RS.sched[i] : RS.readEnd || 0) : 0.5;
+  const raw = (RS.t - (a === 'gentle' && RS.sched && m && RS.first && RS.first[m.k] != null ? RS.sched[RS.first[m.k]] : st)) / reelEntrance(a, m, i);
+  if(raw >= 1) return;
+  const q = ease(raw), d = r.dir || 1;
+  ctx.globalAlpha *= Math.max(0, a === 'wipe' ? Math.min(1, raw * 4) : q);
+  if(q <= 0 && a !== 'wipe') return;
+  if(a === 'fadeUp') ctx.translate(0, (1 - q) * 36 * u);
+  else if(a === 'drop') ctx.translate(0, -(1 - easeOut(Math.max(0, raw))) * 42 * u);
+  else if(a === 'slide') ctx.translate((i % 2 ? 1 : -1) * d * (1 - easeOut(q)) * 80 * u, 0);
+  else if(a === 'pop'){ const s = 0.84 + 0.16 * backOut(Math.max(0, q)); ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); }
+  else if(a === 'gentle'){ const s = 1.05 - 0.05 * q; ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); }
+  else if(a === 'zoom'){ const s = 1.28 - 0.28 * easeOut(Math.max(0, raw)); ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); }
+  else if(a === 'rise'){ const e = easeOut(Math.max(0, raw)); ctx.translate(cx, cy + (1 - e) * 30 * u); ctx.scale(1, 0.25 + 0.75 * e); ctx.translate(-cx, -cy); }
+  else if(a === 'blurIn' && q > 0) ctx.filter = 'blur(' + ((1 - q) * 12 * u * REEL.sc).toFixed(1) + 'px)';
+  else if(a === 'glow' && q > 0){ const g = (1 - q) * 22 * u * REEL.sc + 2 * u * REEL.sc * (1 - q); ctx.filter = 'drop-shadow(0 0 ' + g.toFixed(1) + 'px rgba(255,214,140,' + (0.95 * (1 - q * 0.6)).toFixed(2) + '))'; }
+  else if(a === 'wipe' && m && m.w){
+    const e = easeOut(Math.max(0, raw)), h = (m.h || 60 * u) * 0.75, pad = 12 * u, w = (m.w + pad * 2) * e;
+    ctx.beginPath(); if(m.rtl) ctx.rect(m.x + m.w + pad - w, cy - h, w, h * 2); else ctx.rect(m.x - pad, cy - h, w, h * 2); ctx.clip();
+  }
 }
 function reelWord(ctx, j){
-  const r = RS.recipe; if(!r || r.txt !== 'word') return;
-  const tm = reelTimes(); ctx.globalAlpha *= ease((RS.t - tm.t0 - j * tm.wst) / tm.wd);
+  const r = RS.recipe; if(!r || !RS.sched) return;
+  const wm = REEL.wmap[j]; if(!wm) return;
+  const [L, idx] = wm, m = REEL.meta[L], a = reelAnimOf(m); if(a !== 'word' && a !== 'type') return;
+  const n = Math.max(1, REEL.wcount[L] || 1), rd = RS.read[L] || 1, st = RS.sched[L];
+  if(a === 'type'){ ctx.globalAlpha *= ease((RS.t - st - idx * (rd * 0.9 / n)) / 0.16); return; }
+  ctx.globalAlpha *= ease((RS.t - st - idx * Math.min(0.24, rd * 0.75 / n)) / 0.4);
 }
 
 /* ---- particles & light effects (drawn inside the photo, behind the text) ---- */
@@ -4170,17 +4615,100 @@ function reelFx(ctx, x, y, w, h, u, amt){
   ctx.restore();
 }
 
+/* ---- Islamic motion layer: gentle, slow, and kept to the edges so the text stays clear ---- */
+function islStarPath(ctx, cx, cy, r, inner){ drawStar8(ctx, cx, cy, r, inner); }
+function islPatternCv(W, H){
+  const key = Math.round(W) + 'x' + Math.round(H), cache = RS.islPats || (RS.islPats = {}); if(cache[key]) return cache[key];
+  if(Object.keys(cache).length > 6) RS.islPats = {};
+  const D2 = Math.ceil(Math.hypot(W, H)), cv = document.createElement('canvas'); cv.width = cv.height = D2; const c = cv.getContext('2d');
+  const cell = Math.min(W, H) / 5.2, gold = 'rgba(255,220,150,1)'; c.strokeStyle = gold; c.lineWidth = Math.max(1, cell * 0.012);
+  for(let y = -cell; y < D2 + cell; y += cell) for(let x = -cell; x < D2 + cell; x += cell){
+    const ox = ((Math.round(y / cell)) % 2) * cell / 2;
+    islStarPath(c, x + ox, y, cell * 0.42, 0.72); c.stroke();
+    c.beginPath(); c.arc(x + ox, y, cell * 0.17, 0, 6.283); c.stroke();
+  }
+  /* fade the middle out so the pattern only lives around the edges */
+  c.globalCompositeOperation = 'destination-out';
+  const g = c.createRadialGradient(D2 / 2, D2 / 2, Math.min(W, H) * 0.18, D2 / 2, D2 / 2, Math.min(W, H) * 0.62);
+  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, D2, D2);
+  (RS.islPats || (RS.islPats = {}))[key] = cv; return cv;
+}
+function drawLantern(ctx, x, y, s, glow){
+  ctx.save(); ctx.translate(x, y);
+  const g = ctx.createRadialGradient(0, s * 1.6, 0, 0, s * 1.6, s * 3.2); g.addColorStop(0, 'rgba(255,200,110,' + (0.42 * glow) + ')'); g.addColorStop(1, 'rgba(255,200,110,0)');
+  ctx.fillStyle = g; ctx.fillRect(-s * 3.2, -s * 1.6, s * 6.4, s * 6.4);
+  ctx.strokeStyle = 'rgba(214,170,90,.95)'; ctx.fillStyle = 'rgba(214,170,90,.95)'; ctx.lineWidth = s * 0.07;
+  ctx.beginPath(); ctx.moveTo(-s * 0.45, s * 0.55); ctx.quadraticCurveTo(0, -s * 0.05, s * 0.45, s * 0.55); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-s * 0.55, s * 0.6); ctx.lineTo(s * 0.55, s * 0.6); ctx.lineTo(s * 0.7, s * 1.6); ctx.lineTo(s * 0.4, s * 2.55); ctx.lineTo(-s * 0.4, s * 2.55); ctx.lineTo(-s * 0.7, s * 1.6); ctx.closePath();
+  const b = ctx.createLinearGradient(0, s * 0.6, 0, s * 2.55); b.addColorStop(0, 'rgba(255,236,180,' + (0.55 + 0.4 * glow) + ')'); b.addColorStop(1, 'rgba(255,170,70,' + (0.5 + 0.4 * glow) + ')');
+  ctx.save(); ctx.fillStyle = b; ctx.fill(); ctx.restore(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, s * 0.6); ctx.lineTo(0, s * 2.55); ctx.moveTo(-s * 0.7, s * 1.6); ctx.lineTo(s * 0.7, s * 1.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s * 0.4, s * 2.55); ctx.lineTo(s * 0.4, s * 2.55); ctx.lineTo(0, s * 3.05); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function reelIsl(ctx, x, y, w, h){
+  const r = RS.recipe, t = RS.t, d = RS.dur, k = r.isl, u = Math.min(w, h) / 1080, inA = ease(t / 1.6) * (1 - ease((t - (d - 0.9)) / 0.9));
+  if(inA <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const gold = r.tone < 0.5 ? '255,214,140' : '255,232,180';
+  if(k === 'geo'){
+    const pc = islPatternCv(w, h), D2 = pc.width; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = inA * (0.10 + 0.04 * Math.sin(t * 0.9));
+    ctx.translate(x + w / 2, y + h / 2); ctx.rotate(t * 0.035 * (r.dir || 1)); const s = 1 + 0.04 * Math.sin(t * 0.4); ctx.scale(s, s); ctx.drawImage(pc, -D2 / 2, -D2 / 2);
+  } else if(k === 'crescent'){
+    const cx = x + w * (r.dir > 0 ? 0.84 : 0.16), cy = y + h * 0.1, R = 52 * u, a = inA;
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 3.4); g.addColorStop(0, 'rgba(' + gold + ',' + 0.35 * a + ')'); g.addColorStop(1, 'rgba(' + gold + ',0)'); ctx.fillStyle = g; ctx.fillRect(cx - R * 3.4, cy - R * 3.4, R * 6.8, R * 6.8);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.arc(cx + R * 0.42 * (r.dir > 0 ? -1 : 1), cy - R * 0.18, R * 0.86, 0, 6.283, true); ctx.fillStyle = 'rgba(255,236,190,.96)'; ctx.fill('evenodd'); ctx.restore();
+    const P = reelParts(); ctx.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 14; i++){ const p = P[i], px = x + (0.05 + 0.9 * p.x) * w, py = y + (0.02 + 0.2 * p.y) * h, tw = Math.max(0, Math.sin(t * (1 + p.sp) + p.ph)), sz = (5 + 9 * p.z) * u * (0.5 + 0.5 * tw);
+      if(Math.hypot(px - cx, py - cy) < R * 1.6 || tw < 0.05) continue; ctx.fillStyle = 'rgba(' + gold + ',' + 0.85 * tw * a + ')'; islStarPath(ctx, px, py, sz, 0.45); ctx.fill(); }
+  } else if(k === 'lanterns'){
+    const L = [[0.09, 0.30, 1], [0.91, 0.24, 1.05], [0.2, 0.15, 0.7], [0.8, 0.13, 0.65]];
+    L.forEach(([fx, len, sc], i) => { const ax = x + w * fx, ay = y, sw = 0.06 * Math.sin(t * (0.9 + i * 0.13) + i), drop = ease((t - 0.2 - i * 0.25) / 1.4);
+      if(drop <= 0) return; const s = 46 * u * sc, ll = h * len * drop;
+      ctx.save(); ctx.globalAlpha = inA; ctx.translate(ax, ay); ctx.rotate(sw);
+      ctx.strokeStyle = 'rgba(214,170,90,.85)'; ctx.lineWidth = 2 * u; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, ll); ctx.stroke();
+      drawLantern(ctx, 0, ll, s, 0.75 + 0.25 * Math.sin(t * 2.2 + i * 1.7) + 0.05 * Math.sin(t * 7 + i)); ctx.restore(); });
+  } else if(k === 'frame'){
+    const m = Math.min(w, h) * 0.035, fx = x + m, fy = y + m, fw = w - m * 2, fh = h - m * 2, rad = m * 1.4, per = 2 * (fw + fh), p = easeOut(t / 2.6);
+    ctx.globalAlpha = inA; ctx.lineWidth = 3.2 * u; ctx.strokeStyle = 'rgba(' + gold + ',.9)'; ctx.setLineDash([per * p, per]); rr(ctx, fx, fy, fw, fh, rad); ctx.stroke();
+    ctx.lineWidth = 1.4 * u; ctx.setLineDash([per * p, per]); rr(ctx, fx + 10 * u, fy + 10 * u, fw - 20 * u, fh - 20 * u, rad * 0.7); ctx.stroke(); ctx.setLineDash([]);
+    const cs = ease((t - 1.6) / 0.8); if(cs > 0){ ctx.fillStyle = 'rgba(' + gold + ',' + 0.95 * cs + ')'; [[fx, fy], [fx + fw, fy], [fx, fy + fh], [fx + fw, fy + fh]].forEach(([cx, cy]) => { islStarPath(ctx, cx, cy, 16 * u * cs, 0.55); ctx.fill(); }); }
+    if(t > 2.6){ const q = ((t - 2.6) * 0.18) % 1, pos = q * per; let px, py;
+      if(pos < fw){ px = fx + pos; py = fy; } else if(pos < fw + fh){ px = fx + fw; py = fy + pos - fw; } else if(pos < 2 * fw + fh){ px = fx + fw - (pos - fw - fh); py = fy + fh; } else { px = fx; py = fy + fh - (pos - 2 * fw - fh); }
+      ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(px, py, 0, px, py, 60 * u); g.addColorStop(0, 'rgba(' + gold + ',.55)'); g.addColorStop(1, 'rgba(' + gold + ',0)'); ctx.fillStyle = g; ctx.fillRect(px - 60 * u, py - 60 * u, 120 * u, 120 * u); }
+  } else if(k === 'noor'){
+    ctx.globalCompositeOperation = 'lighter'; const ox = x + w / 2, oy = y - h * 0.08, D2 = Math.hypot(w, h);
+    for(let i = 0; i < 7; i++){ const ang = Math.PI / 2 + (i - 3) * 0.16 + 0.05 * Math.sin(t * 0.25 + i), wd = (50 + 30 * Math.sin(i * 1.7)) * u, al = inA * (0.06 + 0.05 * (0.5 + 0.5 * Math.sin(t * 0.6 + i * 1.3)));
+      ctx.save(); ctx.translate(ox, oy); ctx.rotate(ang - Math.PI / 2); const g = ctx.createLinearGradient(0, 0, 0, D2 * 0.95); g.addColorStop(0, 'rgba(' + gold + ',' + al + ')'); g.addColorStop(1, 'rgba(' + gold + ',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-wd * 0.15, 0); ctx.lineTo(wd * 0.15, 0); ctx.lineTo(wd, D2); ctx.lineTo(-wd, D2); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    const g = ctx.createRadialGradient(ox, y, 0, ox, y, w * 0.6); g.addColorStop(0, 'rgba(' + gold + ',' + 0.22 * inA + ')'); g.addColorStop(1, 'rgba(' + gold + ',0)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h * 0.5);
+  } else if(k === 'stars8'){
+    const P = reelParts(); ctx.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 26; i++){ const p = P[i + 30], side = p.x < 0.5 ? p.x * 0.44 : 0.56 + (p.x - 0.5) * 0.88, px = x + side * w + 10 * u * Math.sin(t * 0.8 + p.ph);
+      const py = y + ((p.y - t * 0.03 * p.sp) % 1 + 1) % 1 * h, sz = (6 + 10 * p.z) * u, tw = 0.55 + 0.45 * Math.sin(t * 1.7 * p.sp + p.ph);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(t * 0.3 * p.sp + p.ph); ctx.fillStyle = 'rgba(' + gold + ',' + 0.75 * tw * inA + ')'; islStarPath(ctx, 0, 0, sz, 0.5); ctx.fill(); ctx.restore(); }
+  }
+  ctx.restore();
+}
+
 /* ---- one frame of the card (photo camera + text entrance + scene effect) ---- */
 function reelCard(cv, ratio, size){
   const keep = { regions:C.regions, pmax:C.pmax, textFs:C.textFs, lr:C.logoReserve, bcy:C.blockCy };
   const [W, H] = RATIOS[ratio], r = RS.recipe;
   Object.assign(REEL, { on:true, k:0, wk:0, fxDone:false, W, H, u:Math.min(W, H) / 1080, sc:size / Math.max(W, H), pre:null });
   REEL.cam = r ? RX.cam[r.cam].f(ease(RS.t / RS.dur), RS.t * r.spd, r.dir) : null;
+  if(C.isrc === 'anim' && !REEL.counting) abgTick(RS.t + 3);
   try{ renderTo(cv, { ratio, size }); } finally {
     REEL.hit = { regions:C.regions, blockCy:C.blockCy, W, H, ratio };
     REEL.on = false; C.regions = keep.regions; C.pmax = keep.pmax; C.textFs = keep.textFs; C.logoReserve = keep.lr; C.blockCy = keep.bcy; }
 }
-function reelCount(){ const c = document.createElement('canvas'), t = RS.t; RS.t = 1e4; reelCard(c, reelCardRatio(), 160); RS.nLines = Math.max(1, REEL.k); RS.nWords = Math.max(1, REEL.wk); RS.t = t; }
+function reelCount(){
+  const c = document.createElement('canvas'), t = RS.t; RS.t = 1e4;
+  REEL.meta = []; REEL.wmap = []; REEL.wcount = []; REEL.cur = 0; REEL.counting = true;
+  try{ reelCard(c, reelCardRatio(), 360); } finally { REEL.counting = false; }
+  RS.nLines = Math.max(1, REEL.k); RS.nWords = Math.max(1, REEL.wk); RS.t = t; reelSchedule(); }
 function reelCardRatio(){ return RS.layout === 'fill' ? RS.ratio : D().ratio; }
 function reelFramed(){ return RS.layout === 'frame'; }
 function grainPat(ctx){
@@ -4231,6 +4759,7 @@ function reelCompose(ctx, OW, OH){
     fxBox = b;
   }
   if(r && !REEL.fxDone) reelFx(ctx, fxBox.x, fxBox.y, fxBox.w, fxBox.h, Math.min(fxBox.w, fxBox.h) / 1080, 0.8);
+  if(r && r.isl && r.isl !== 'none' && MODE === 'islamic') reelIsl(ctx, fxBox.x, fxBox.y, fxBox.w, fxBox.h);
   if(r){
     const g = r.grade; ctx.globalCompositeOperation = 'soft-light';
     if(g === 'warm'){ ctx.fillStyle = 'rgba(255,160,70,0.28)'; ctx.fillRect(0, 0, OW, OH); }
@@ -4309,6 +4838,66 @@ async function reelSynth(kind, dur, seed){
     const n2 = loopNoise(), hp = filt('highpass', 2800), g2 = ctx.createGain(); n2.connect(hp); hp.connect(g2); g2.connect(master);
     g.gain.setValueAtTime(0.1, 0); g2.gain.setValueAtTime(0.01, 0);
     for(let t = 0; t < dur + 8;){ const per = 5 + q() * 3; g.gain.linearRampToValueAtTime(0.55, t + per * 0.45); g2.gain.linearRampToValueAtTime(0.07, t + per * 0.5); g.gain.linearRampToValueAtTime(0.08, t + per); g2.gain.linearRampToValueAtTime(0.008, t + per); t += per; }
+  } else if(kind === 'serene' || kind === 'hum' || kind === 'ney' || kind === 'dua'){
+    /* calm, spiritual sound made by the app: a warm drone on a maqam-like scale, a soft "aah" choir pad,
+       a humming voice-like melody (nasheed style) or a breathy reed-flute — every reel gets its own melody */
+    const SCALES = [[0, 1, 4, 5, 7, 8, 10], [0, 2, 3, 5, 7, 8, 10], [0, 2, 3, 5, 7, 8, 11], [0, 2, 4, 5, 7, 9, 10]];
+    const sc = SCALES[Math.floor(q() * SCALES.length)], root = 45 + Math.floor(q() * 6);
+    const deg = (i) => { const o = Math.floor(i / 7), k = ((i % 7) + 7) % 7; return root + 12 * o + sc[k]; };
+    const rv = ctx.createConvolver(), RL = Math.round(sr * 4.2), ib = ctx.createBuffer(2, RL, sr);
+    for(let c = 0; c < 2; c++){ const d = ib.getChannelData(c); for(let i = 0; i < RL; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / RL, 3.2); } rv.buffer = ib;
+    const bus = filt('lowpass', kind === 'dua' ? 1400 : 3600), dry = gainN(0.6), wet = gainN(kind === 'ney' ? 0.65 : 0.55);
+    bus.connect(dry); dry.connect(master); bus.connect(rv); rv.connect(wet); wet.connect(master);
+    /* drone: root + fifth, slowly breathing */
+    [[root - 12, 0.11, 'sine'], [root - 5, 0.05, 'sine'], [root, 0.035, 'triangle']].forEach(([m, v, ty], i) => {
+      const o = ctx.createOscillator(); o.type = ty; o.frequency.value = mtof(m); o.detune.value = (i - 1) * 4;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(v, 2.5);
+      for(let t = 2.5; t < dur; t += 4 + q() * 3) g.gain.linearRampToValueAtTime(v * (0.7 + q() * 0.5), t);
+      o.connect(g); g.connect(bus); o.start(0); o.stop(dur + 0.5); });
+    /* vowel formants make a sawtooth sound like a soft voice */
+    const voice = (dest, vowel) => { const F = { aa:[[750, 6, 1], [1150, 8, 0.5], [2800, 10, 0.18]], oo:[[320, 5, 1], [800, 7, 0.35], [2300, 10, 0.08]], mm:[[260, 4, 1], [900, 6, 0.12]] }[vowel];
+      const inG = gainN(1); F.forEach(([f, Q, v]) => { const b = filt('bandpass', f, Q), g = gainN(v); inG.connect(b); b.connect(g); g.connect(dest); }); return inG; };
+    if(kind === 'serene'){
+      const prog = [0, 3, 4, 0, 5, 3, 1, 0], cl = Math.max(4.5, Math.min(7, dur / 6));
+      for(let i = 0, t = 0.6; t < dur; i++, t += cl){
+        const dg = prog[i % prog.length]; [dg, dg + 2, dg + 4].forEach((x, k) => {
+          const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(deg(x)); o.detune.value = (k - 1) * 5;
+          const lfo = ctx.createOscillator(), lg = gainN(3); lfo.frequency.value = 4.6 + q(); lfo.connect(lg); lg.connect(o.detune);
+          const v = voice(bus, 'aa'), g = ctx.createGain(), pk = 0.028 * (k ? 0.7 : 1);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + 2.2); g.gain.setValueAtTime(pk, t + cl - 0.4); g.gain.linearRampToValueAtTime(0, t + cl + 2.2);
+          o.connect(g); g.connect(v); o.start(t); o.stop(t + cl + 2.3); lfo.start(t); lfo.stop(t + cl + 2.3); });
+      }
+      for(let t = 2 + q() * 2; t < dur - 1.5; t += 2.6 + q() * 3.4){ /* a few soft bell notes, high and far */
+        const o = ctx.createOscillator(), g = ctx.createGain(), p = pan(q() * 1.2 - 0.6); o.type = 'sine'; o.frequency.value = mtof(deg(7 + Math.floor(q() * 7)) + 12);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 3.2); o.connect(g); g.connect(p); p.connect(bus); o.start(t); o.stop(t + 3.3); }
+    } else if(kind === 'hum' || kind === 'ney'){
+      const ney = kind === 'ney', o = ctx.createOscillator(), g = ctx.createGain(); o.type = ney ? 'triangle' : 'sawtooth';
+      const vib = ctx.createOscillator(), vg = gainN(ney ? 14 : 18); vib.frequency.value = ney ? 5.2 : 5.6; vib.connect(vg); vg.connect(o.detune);
+      const dest = ney ? (() => { const lp = filt('lowpass', 2600), hp = filt('highpass', 180); lp.connect(hp); hp.connect(bus); return lp; })() : voice(bus, q() < 0.5 ? 'mm' : 'oo');
+      o.connect(g); g.connect(dest); g.gain.setValueAtTime(0, 0);
+      const base = ney ? 10 : 7; let cur = base + Math.floor(q() * 3), t = 1.2 + q();
+      o.frequency.setValueAtTime(mtof(deg(cur)), 0);
+      const breath = ney ? (() => { const n = loopNoise(), bp = filt('bandpass', mtof(deg(cur)), 8), bg = ctx.createGain(); bg.gain.value = 0; n.connect(bp); bp.connect(bg); bg.connect(dest); return { bp, bg }; })() : null;
+      while(t < dur - 1.2){
+        const phrase = 3 + Math.floor(q() * 4);
+        for(let i = 0; i < phrase && t < dur - 1.2; i++){
+          const step = [-2, -1, -1, 1, 1, 2, 0][Math.floor(q() * 7)]; cur = Math.max(base - 3, Math.min(base + 6, cur + step));
+          const f = mtof(deg(cur)), len = (i === phrase - 1 ? 1.6 : 0.55) + q() * (ney ? 1.3 : 1.0), lvl = ney ? 0.11 : 0.06;
+          o.frequency.setTargetAtTime(f, t, 0.06); g.gain.setTargetAtTime(lvl, t, 0.12); g.gain.setTargetAtTime(lvl * 0.8, t + len * 0.6, 0.3);
+          if(breath){ breath.bp.frequency.setTargetAtTime(f, t, 0.05); breath.bg.gain.setTargetAtTime(0.06, t, 0.1); breath.bg.gain.setTargetAtTime(0.03, t + len * 0.5, 0.3); }
+          t += len;
+        }
+        g.gain.setTargetAtTime(0, t, 0.35); if(breath) breath.bg.gain.setTargetAtTime(0, t, 0.3);
+        t += 1.0 + q() * 1.6; cur = base + Math.floor(q() * 4);
+      }
+      g.gain.setTargetAtTime(0, dur - 1, 0.3);
+      o.start(0); o.stop(dur + 0.5); vib.start(0); vib.stop(dur + 0.5);
+    } else {
+      const n = loopNoise(), bp = filt('bandpass', 380, 0.6), g = ctx.createGain(); n.connect(bp); bp.connect(g); g.connect(bus);
+      g.gain.setValueAtTime(0.05, 0); for(let t = 2; t < dur + 2; t += 2){ g.gain.linearRampToValueAtTime(0.03 + q() * 0.07, t); bp.frequency.linearRampToValueAtTime(240 + q() * 300, t); }
+      for(let t = 3 + q() * 3; t < dur - 2; t += 6 + q() * 5){ const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = 'sine'; o.frequency.value = mtof(deg(7 + Math.floor(q() * 5)));
+        gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.03, t + 0.02); gg.gain.exponentialRampToValueAtTime(0.0005, t + 4); o.connect(gg); gg.connect(bus); o.start(t); o.stop(t + 4.1); }
+    }
   } else if(kind === 'own' && RS.ownBuf){
     const s = ctx.createBufferSource(); s.buffer = RS.ownBuf; s.loop = RS.ownBuf.duration < dur + RS.ownOff; s.connect(master); s.start(0, Math.min(RS.ownOff, Math.max(0, RS.ownBuf.duration - 1)));
   } else return null;
@@ -4359,31 +4948,40 @@ function reelRefresh(restart){
   RS.bg = null; reelCount();
   if(restart){ RS.t = 0; RS.t0 = performance.now(); if(RS.playing) reelPlayAudio(0); }
   else if(!RS.playing) RS.t = Math.min(RS.t, RS.dur);
-  if(!RS.playing){ if(restart) RS.t = Math.min(RS.dur * 0.75, 0.55 + reelTimes().stg * RS.nLines + 1.2); reelDraw(); }
-  reelAudio();
+  if(!RS.playing){ if(restart) RS.t = Math.min(RS.dur * 0.8, (RS.readEnd || 2) + 0.6); reelDraw(); }
+  reelAudio(); reelDurInfo();
 }
 
 /* ================= UI ================= */
+const RG_LBL = { cam:'gCam', txt:'gTxt', txtH:'gTxtH', txtA:'gTxtA', txtR:'gTxtR', fx:'gFx', isl:'gIsl', grade:'gGrade', intro:'gIntro' };
+function reelDurInfo(){ const el = $('rvDurInfo'); if(!el) return; const sec = v => (LANG === 'bn' ? bnNum(v) + ' সেকেন্ড' : v + ' s');
+  el.textContent = (RS.durPref === 'auto' ? t('rDurAutoNow') : t('rDurFixedNow')).replace('{s}', sec(RS.dur)).replace('{a}', sec(RS.autoDur || RS.dur)); }
+function reelArChanged(){ if(!RS.open) return; RS.bg = null; reelUi(); reelRefresh(!RS.playing ? true : false); }
 function reelChip(label, on, data){ return '<button type="button" class="chip' + (on ? ' on' : '') + '" ' + data + '>' + label + '</button>'; }
 function reelUi(){
   const r = RS.recipe; if(!r) return;
   $('rvMode').textContent = MODE === 'islamic' ? '🕌 ' + t('mIslamic') : '🌸 ' + t('mGeneral');
-  const ic = { cam:'🎥', txt:'✍️', fx:'✨', grade:'🎨', intro:'🎬' };
-  $('rvTags').innerHTML = RGROUPS.map(g => '<span class="rtag' + (RS.fixed[g] ? ' fix' : '') + '">' + ic[g] + ' ' + L(RX[g][r[g]].n) + '</span>').join('');
+  const ic = { cam:'🎥', txt:'✍️', txtH:'🔠', txtA:'🕋', txtR:'📚', fx:'✨', isl:'🌙', grade:'🎨', intro:'🎬' };
+  $('rvTags').innerHTML = reelGroups().filter(g => g !== 'txtA' || (MODE === 'islamic' && arShow() && norm(F().arabic))).map(g => '<span class="rtag' + (RS.fixed[g] ? ' fix' : '') + '">' + ic[g] + ' ' + L(RX[g][r[g]].n) + '</span>').join('');
   const used = reelHist().indexOf(reelKey(r)) >= 0;
   $('rvNew').textContent = used ? t('rUsed') : t('rNew'); $('rvNew').className = used ? 'rused' : 'rnew';
   $('rvCode').textContent = '#' + r.seed.toString(36).toUpperCase().slice(-5);
   document.querySelectorAll('#rvRatio [data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === RS.ratio));
   document.querySelectorAll('#rvLayout [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === RS.layout));
-  document.querySelectorAll('#rvDur [data-d]').forEach(b => b.classList.toggle('on', +b.dataset.d === RS.dur));
-  const snd = reelSound();
-  $('rvSound').innerHTML = [['silent', 'sSilent'], ['pad', 'sPad'], ['nature', 'sNature'], ['rain', 'sRain'], ['waves', 'sWaves'], ['own', 'sOwn']].map(([k, l]) => reelChip(t(l), snd === k, 'data-s="' + k + '"')).join('');
+  document.querySelectorAll('#rvDur [data-d]').forEach(b => b.classList.toggle('on', b.dataset.d === String(RS.durPref)));
+  document.querySelectorAll('#rvPace [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === RS.pace));
+  document.querySelectorAll('#rvFps [data-f]').forEach(b => b.classList.toggle('on', +b.dataset.f === RS.fps));
+  if($('rvAr')) $('rvAr').checked = arShow();
+  reelDurInfo();
+  const snd = reelSound(), SND = MODE === 'islamic' ? [['serene', 'sSerene'], ['hum', 'sHum'], ['ney', 'sNey'], ['dua', 'sDua'], ['nature', 'sNature'], ['rain', 'sRain'], ['waves', 'sWaves'], ['pad', 'sPad'], ['silent', 'sSilent'], ['own', 'sOwn']]
+    : [['pad', 'sPad'], ['serene', 'sSerene'], ['nature', 'sNature'], ['rain', 'sRain'], ['waves', 'sWaves'], ['silent', 'sSilent'], ['own', 'sOwn']];
+  $('rvSound').innerHTML = SND.map(([k, l]) => reelChip(t(l), snd === k, 'data-s="' + k + '"')).join('');
   $('rvOwnBox').classList.toggle('hidden', snd !== 'own'); $('rvVolBox').classList.toggle('hidden', snd === 'silent');
   $('rvOwnName').textContent = RS.ownName || ''; $('rvOwnOff').value = RS.ownOff; $('rvOwnOffV').textContent = RS.ownOff;
   if(RS.ownBuf) $('rvOwnOff').max = Math.max(0, Math.floor(RS.ownBuf.duration - 2));
   $('rvVol').value = RS.vol;
-  $('rvSoundNote').textContent = t(snd === 'silent' ? 'nSilent' : snd === 'own' ? 'nOwn' : 'nSynth');
-  $('rvManualBox').innerHTML = RGROUPS.map(g => '<div class="fld"><span>' + t({ cam:'gCam', txt:'gTxt', fx:'gFx', grade:'gGrade', intro:'gIntro' }[g]) + '</span><div class="qchips">' +
+  $('rvSoundNote').textContent = t(snd === 'silent' ? 'nSilent' : snd === 'own' ? 'nOwn' : 'nSynth') + (['serene', 'hum', 'ney', 'dua'].includes(snd) ? ' ' + t('nIsl') : '');
+  $('rvManualBox').innerHTML = reelGroups().map(g => '<div class="fld"><span>' + t(RG_LBL[g]) + '</span><div class="qchips">' +
     reelChip(t('rAuto'), !RS.fixed[g], 'data-g="' + g + '" data-v=""') + reelPool(g).map(k => reelChip(L(RX[g][k].n), RS.fixed[g] === k, 'data-g="' + g + '" data-v="' + k + '"')).join('') + '</div></div>').join('');
 }
 function reelOpen(){
@@ -4397,19 +4995,48 @@ function reelClose(fromPop){
   if(!RS.open || RS.exporting) { if(fromPop && RS.exporting) try{ history.pushState({ reel:1 }, ''); }catch(e){} return; }
   RS.open = false; reelPlay(false); $('reelSheet').classList.add('hidden'); document.documentElement.classList.remove('reel-open');
   if(!fromPop && history.state && history.state.reel) try{ history.back(); }catch(e){}
-  render();
+  render(); abgLoop();
 }
 function reelBusy(on, txt){ $('rvBusy').classList.toggle('hidden', !on); if(txt != null) $('rvBusyTxt').textContent = txt; if(on) $('rvBusyBar').style.width = '0%'; }
 function reelProgress(p, txt){ $('rvBusyBar').style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%'; if(txt) $('rvBusySub').textContent = txt; }
 function reelName(ext){ return 'reel - ' + fileName(ext).replace(/ - [\dx]+\.\w+$/, '') + ' - ' + RS.ratio.replace(':', 'x') + '.' + ext; }
 
-/* ================= export (fast, frame-exact MP4 via WebCodecs; real-time recording as fallback) ================= */
+/* ================= export (fast, frame-exact MP4 via WebCodecs; real-time recording as fallback) =================
+   Keeps going with the screen off / app in the background: frames are drawn on our own clock (no animation-frame
+   waits, no throttled timers), a near-silent media track keeps the page "playing" so the phone does not freeze it,
+   a screen wake-lock + web lock are held, and the progress shows in the tab title / media notification. */
+const yieldBg = () => new Promise(r => { const ch = new MessageChannel(); ch.port1.onmessage = () => { ch.port1.close(); r(); }; ch.port2.postMessage(0); });
+const KEEP = { el:null, url:'', lock:null, wake:null, title:'', onVis:null, release:null };
+function keepAwakeWav(){
+  const sr = 8000, n = sr * 2, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s2) => { for(let i = 0; i < s2.length; i++) v.setUint8(o + i, s2.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for(let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round((Math.random() * 2 - 1) * 6), true); /* about −75 dB: not heard, but the page counts as playing */
+  return URL.createObjectURL(new Blob([b], { type:'audio/wav' }));
+}
+function keepAwakeStart(){
+  try{ if(!KEEP.url) KEEP.url = keepAwakeWav(); const a = KEEP.el || (KEEP.el = new Audio()); a.src = KEEP.url; a.loop = true; a.volume = 1; a.setAttribute('playsinline', ''); const p = a.play(); if(p && p.catch) p.catch(() => {}); }catch(e){}
+  try{ if('mediaSession' in navigator && window.MediaMetadata){ navigator.mediaSession.metadata = new MediaMetadata({ title:t('rWorking'), artist:'TF Post Maker' }); navigator.mediaSession.playbackState = 'playing'; } }catch(e){}
+  const wake = async () => { try{ if(navigator.wakeLock && !document.hidden && (!KEEP.wake || KEEP.wake.released)) KEEP.wake = await navigator.wakeLock.request('screen'); }catch(e){} };
+  wake(); KEEP.onVis = () => { wake(); if(KEEP.el && KEEP.el.paused) try{ KEEP.el.play().catch(() => {}); }catch(e){} }; document.addEventListener('visibilitychange', KEEP.onVis);
+  try{ if(navigator.locks) navigator.locks.request('tf-reel-export', () => new Promise(r => { KEEP.release = r; })).catch(() => {}); }catch(e){}
+  KEEP.title = document.title;
+}
+function keepAwakeProgress(p){ const pc = Math.round(p * 100) + '%'; try{ document.title = pc + ' · ' + t('rWorking'); }catch(e){}
+  try{ if(navigator.mediaSession && navigator.mediaSession.metadata) navigator.mediaSession.metadata.title = pc + ' · ' + t('rWorking'); }catch(e){} }
+function keepAwakeStop(){
+  try{ if(KEEP.el){ KEEP.el.pause(); KEEP.el.removeAttribute('src'); KEEP.el.load(); } }catch(e){}
+  try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } }catch(e){}
+  try{ if(KEEP.wake) KEEP.wake.release(); }catch(e){} KEEP.wake = null;
+  if(KEEP.onVis) document.removeEventListener('visibilitychange', KEEP.onVis); KEEP.onVis = null;
+  if(KEEP.release){ KEEP.release(); KEEP.release = null; }
+  if(KEEP.title) try{ document.title = KEEP.title; }catch(e){}
+}
 async function reelExport(){
   if(RS.exporting) return;
   if(C.tainted){ toast(t('tTaint')); return; }
   if(!pubOk()) return;
-  reelPlay(false); RS.exporting = true; RS.cancel = false; reelBusy(true, t('rWorking')); reelProgress(0, t('rKeep'));
-  let lock = null; try{ if(navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); }catch(e){}
+  keepAwakeStart(); /* must start inside the tap, before anything is awaited */
+  reelPlay(false); RS.exporting = true; RS.cancel = false; reelBusy(true, t('rWorking')); reelProgress(0, t('rKeepBg'));
   let res = null, note = '';
   try{
     await ensureFonts(); reelCount();
@@ -4417,7 +5044,8 @@ async function reelExport(){
     if(!res && !RS.cancel){ reelProgress(0, t('rSlow')); res = await reelExportRec(); }
     if(res && res.noAudio) note = t('rNoAudio');
   }catch(e){ console.error(e); toast(t('rFail') + (e && e.message || e)); res = null; }
-  try{ if(lock) lock.release(); }catch(e){}
+  keepAwakeStop();
+  if(res && res.blob && document.hidden) try{ navigator.vibrate && navigator.vibrate([120, 80, 120]); }catch(e){}
   RS.exporting = false; reelBusy(false);
   if(RS.cancel){ toast(t('rCancelled')); RS.t = 0; reelDraw(); return; }
   if(!res || !res.blob) return;
@@ -4432,10 +5060,10 @@ async function reelExport(){
 async function reelExportFast(){
   if(!window.VideoEncoder || !window.VideoFrame) return null;
   let MUX; try{ MUX = await import('./mp4-muxer.mjs'); }catch(e){ try{ MUX = await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/+esm'); }catch(e2){ console.warn(e2); return null; } }
-  const [W, H] = EXDIM[RS.ratio], fps = 30, N = Math.round(RS.dur * fps);
+  const [W, H] = EXDIM[RS.ratio], fps = RS.fps === 60 ? 60 : 30, N = Math.round(RS.dur * fps);
   let vc = null;
-  for(const c of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.640032']){
-    const cfg = { codec:c, width:W, height:H, bitrate:8e6, framerate:fps, avc:{ format:'avc' } };
+  for(const c of fps === 60 ? ['avc1.64002a', 'avc1.4d002a', 'avc1.640032', 'avc1.42e02a'] : ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.640032']){
+    const cfg = { codec:c, width:W, height:H, bitrate:fps === 60 ? 12e6 : 8e6, framerate:fps, avc:{ format:'avc' } };
     try{ if((await VideoEncoder.isConfigSupported(cfg)).supported){ vc = cfg; break; } }catch(e){} }
   if(!vc) return null;
   let ac = null, buf = null, noAudio = false;
@@ -4463,8 +5091,8 @@ async function reelExportFast(){
     if(err) throw err; if(RS.cancel){ try{ ve.close(); }catch(e){} return null; }
     RS.t = i / fps; reelCompose(ctx, W, H);
     const f = new VideoFrame(cv, { timestamp:Math.round(i * 1e6 / fps), duration:Math.round(1e6 / fps) }); ve.encode(f, { keyFrame:i % (fps * 2) === 0 }); f.close();
-    while(ve.encodeQueueSize > 3) await new Promise(r => setTimeout(r, 4));
-    if(i % 3 === 0){ reelProgress(i / N, t('rFrameOf').replace('{a}', bnN(i + 1)).replace('{b}', bnN(N))); await new Promise(r => setTimeout(r, 0)); }
+    while(ve.encodeQueueSize > 3) await yieldBg();
+    if(i % 3 === 0){ reelProgress(i / N, t('rFrameOf').replace('{a}', bnN(i + 1)).replace('{b}', bnN(N))); if(i % 15 === 0) keepAwakeProgress(i / N); await yieldBg(); }
   }
   await ve.flush(); ve.close(); if(err) throw err; muxer.finalize(); RS.bg = null;
   return { blob:new Blob([muxer.target.buffer], { type:'video/mp4' }), ext:'mp4', info:W + '×' + H + ' · ' + fps + 'fps · MP4' + (ac ? ' + ' + (ac.mux === 'aac' ? 'AAC' : 'Opus') : ''), noAudio };
@@ -4485,7 +5113,8 @@ async function reelExportRec(){
   const done = new Promise(r => rec.onstop = r);
   rec.start(250); if(src) src.start();
   const t0 = performance.now();
-  await new Promise(res => { const step = () => { if(RS.cancel){ res(); return; } RS.t = (performance.now() - t0) / 1000; if(RS.t >= RS.dur){ res(); return; } reelCompose(ctx, W, H); reelProgress(RS.t / RS.dur); requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  await new Promise(res => { const next = f => document.hidden ? setTimeout(f, 33) : requestAnimationFrame(f);
+    const step = () => { if(RS.cancel){ res(); return; } RS.t = (performance.now() - t0) / 1000; if(RS.t >= RS.dur){ res(); return; } reelCompose(ctx, W, H); reelProgress(RS.t / RS.dur); keepAwakeProgress(RS.t / RS.dur); next(step); }; next(step); });
   rec.stop(); try{ if(src) src.stop(); }catch(e){} await done; stream.getTracks().forEach(tr => tr.stop());
   if(RS.cancel) return null;
   const type = (rec.mimeType || mime || 'video/webm').split(';')[0], ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
@@ -4536,7 +5165,10 @@ function reelWire(){
   $('rvCancel').addEventListener('click', () => { RS.cancel = true; });
   $('rvRatio').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if(!b) return; RS.ratio = b.dataset.r; reelSavePrefs(); reelUi(); reelRefresh(true); });
   $('rvLayout').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(!b) return; RS.layout = b.dataset.l; reelSavePrefs(); reelUi(); reelRefresh(true); });
-  $('rvDur').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(!b) return; RS.dur = +b.dataset.d; reelSavePrefs(); reelUi(); reelRefresh(true); });
+  $('rvDur').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(!b) return; RS.durPref = b.dataset.d === 'auto' ? 'auto' : +b.dataset.d; reelSavePrefs(); reelRefresh(true); reelUi(); });
+  $('rvPace').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(!b) return; RS.pace = b.dataset.p; reelSavePrefs(); reelRefresh(true); reelUi(); });
+  $('rvFps').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if(!b) return; RS.fps = +b.dataset.f === 60 ? 60 : 30; reelSavePrefs(); reelUi(); });
+  $('rvAr').addEventListener('change', e => setArShow(e.target.checked));
   $('rvSound').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if(!b) return; RS.sound = b.dataset.s; reelSavePrefs(); reelUi();
     if(RS.sound === 'own' && !RS.ownBuf) $('rvOwnFile').click(); else if(RS.playing){ RS.t0 = performance.now() - RS.t * 1000; reelPlayAudio(RS.t); } else reelAudio(); });
   $('rvOwnPick').addEventListener('click', () => $('rvOwnFile').click());
@@ -4549,7 +5181,7 @@ function reelWire(){
   $('rvVol').addEventListener('change', reelSavePrefs);
   $('rvManualBox').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if(!b) return; const g = b.dataset.g, v = b.dataset.v;
     if(v) RS.fixed[g] = v; else delete RS.fixed[g];
-    reelSavePrefs(); if(v){ RS.recipe[g] = v; if(g === 'fx') RS.parts = null; reelUi(); reelRefresh(true); } else reelUi(); if(!RS.playing) reelPlay(true); });
+    reelSavePrefs(); if(v){ RS.recipe[g] = v; if(g === 'fx') RS.parts = null; reelRefresh(true); reelUi(); } else reelUi(); if(!RS.playing) reelPlay(true); });
   $('rvShare').addEventListener('click', reelShare);
   $('rvSave').addEventListener('click', () => { if(RS.blob) download(RS.blob, RS.name); toast(t('tDl')); });
   $('rvAnother').addEventListener('click', () => { $('rvDone').classList.add('hidden'); try{ $('rvVideo').pause(); }catch(e){} reelRoll(); reelPlay(true); });
