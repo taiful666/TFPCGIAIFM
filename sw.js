@@ -1,5 +1,5 @@
 /* TF Post Maker — service worker (offline + fast start) */
-const VERSION = 'tfpm-v22';
+const VERSION = 'tfpm-v23';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './mp4-muxer.mjs', './native-bridge.js'];
 const RUNTIME = 'tfpc-runtime';
 
