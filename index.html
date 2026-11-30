@@ -695,6 +695,54 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
   .rleft .rpos .btn{min-height:32px!important;padding:4px 10px!important;font-size:12px!important;opacity:.85}
 }
 </style>
+<style id="v5">
+/* ===================== v5 — clean: no hint text, small buttons, one fixed-size card (nothing jumps while scrolling) ===================== */
+p.note,.hint,.keyhint,.sect>h4>small,.v3pagehead,.newrow,#installBanner{display:none!important}
+.btn{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn.big{min-height:40px;padding:8px 16px;font-size:14px}
+.sect{padding:12px!important;margin-bottom:10px!important}
+.sect>h4{font-size:14px!important;margin:0 0 10px!important;min-height:0!important}
+.fld{margin-bottom:8px}.fld>span:first-child{font-size:12px;color:var(--muted)}
+.s5row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.s5row>input,.s5row>select{flex:1 1 0;min-width:0;height:44px;margin:0;line-height:1.35;padding-top:0;padding-bottom:0}
+.s5row.pick>select{flex:1 1 auto;min-width:0}.s5row.pick>input{flex:0 0 78px}
+.s5row .btn,.s5row .chk{flex:0 0 auto;margin:0!important}
+.s5row .sp{flex:1}
+.s5row.tbar{flex-wrap:nowrap}.s5row.tbar b{font-size:14px}
+.s5st{display:block;color:var(--muted);font-size:12px;margin:-2px 0 8px}.s5st:empty{display:none}
+.s5v{flex:1 1 auto;font-size:13px;color:var(--muted);white-space:nowrap}.s5v b{color:var(--text)}
+.s5sp{flex:1;display:flex;align-items:center;gap:6px;min-width:120px}.s5sp input{flex:1;min-width:0}.s5sp b{font-size:12.5px;min-width:40px}
+.s5more>summary{font-size:13px;color:var(--accent);cursor:pointer;padding:6px 0;list-style:none}.s5more>summary::-webkit-details-marker{display:none}
+.vlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.vrow{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.vrow.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}.vrow.on::before{content:'✓ '}
+.btn.danger{color:var(--danger)!important;border-color:var(--danger)!important}
+#cardTextSect #f-text{width:100%;min-height:118px;box-sizing:border-box}
+#moreFields{margin-top:8px}#moreFields>input,#moreFields>textarea{width:100%;box-sizing:border-box;margin-bottom:8px}
+#moreFieldsBtn.on{background:var(--accent-soft)!important;color:var(--accent)}
+#genSeg{margin-bottom:10px!important}
+.chk.hidden,.hidden>.chk{display:none!important}
+.s5row.pick{flex-wrap:nowrap}.s5row.pick>select{flex:1 1 0}
+.s5row .btn.sm,.s5row .btn{padding:6px 10px;min-height:36px}
+.s5row .chk{min-height:36px!important}
+/* no extra titles / field labels where the control already says what it is */
+#gen-quick .fld>span:first-child,#gen-story .fld>span:first-child,#gen-quick .qgen>h4,#gen-story .qgen>h4,#p-caption .sect>h4,#p-caption .fld>span:first-child,#monoSect{display:none!important}
+#p-caption .row{gap:6px}
+@media (max-width:900px){
+  #stepbar{display:none!important}
+  .app{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+  #toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+  #pasteBar,#newBar{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+  /* one size for the card, always — no shrinking/growing while scrolling */
+  .stage #cv,html.compact .stage #cv{max-height:24vh!important;transition:none!important}
+  html.compact .v2top{display:flex!important}
+  .v2top{margin:0 0 6px!important}
+  .v2top .seg.mode button{padding:5px 8px!important;font-size:13px!important;min-height:32px!important}
+  .stagebar{padding-top:6px!important}
+  .stagebar .btn{min-height:40px!important}
+  #bnav button{min-height:52px;font-size:11px}#bnav button i{padding:3px 12px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -805,64 +853,33 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
         <p class="note"><span data-i18n="stNote"></span> <button type="button" class="btn sm" id="stClear" data-i18n="qgClear" style="margin-left:4px"></button></p>
       </div>
       </div>
-      <div class="sect hidden" id="src-hadith">
-        <h4><span data-i18n="hTitle"></span><small>fawazahmed0/hadith-api</small></h4>
-        <div class="row">
-          <label class="fld"><span data-i18n="hBook"></span><select id="hBook"></select></label>
-          <label class="fld" style="flex:0 0 120px"><span data-i18n="hNum"></span><input type="number" id="hNum" min="1" step="1"></label>
-        </div>
-        <div class="row hbtns" style="margin-bottom:8px">
-          <button type="button" class="btn primary" id="hTodayBtn" data-i18n="hToday"></button>
-          <button type="button" class="btn" id="hRandBtn" data-i18n="hRandom"></button>
-          <button type="button" class="btn" id="hGetBtn" data-i18n="hGet"></button>
-          <button type="button" class="btn" id="hPrevBtn">◀</button>
-          <button type="button" class="btn" id="hNextBtn">▶</button>
-        </div>
-        <div class="fld"><span data-i18n="hViewLbl"></span><div class="seg full" id="hView"><button type="button" data-hv="core" data-i18n="hViewCore"></button><button type="button" data-hv="full" data-i18n="hViewFull"></button></div></div>
-        <div class="chkrow">
-          <label class="chk"><input type="checkbox" id="hArabic" checked> <span data-i18n="arShowLbl"></span></label>
-          <label class="chk"><input type="checkbox" id="hLesson" checked> <span data-i18n="hLessonLbl"></span></label>
-          <label class="chk"><input type="checkbox" id="hSahih" checked> <span data-i18n="hOnlySahih"></span></label>
-          <label class="chk"><input type="checkbox" id="hGrade" checked> <span data-i18n="hShowGrade"></span></label>
-        </div>
-        <span class="status hidden" id="hStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="loading"></span></span>
+      <div class="sect hidden s5" id="src-hadith">
+        <div class="s5row pick"><select id="hBook"></select><input type="number" id="hNum" min="1" step="1" inputmode="numeric" data-i18n-ph="hNum"><button type="button" class="btn sm primary" id="hGetBtn" data-i18n="hGet"></button></div>
+        <div class="s5row"><button type="button" class="btn sm" id="hTodayBtn" data-i18n="todayS"></button><button type="button" class="btn sm" id="hRandBtn">🎲</button><button type="button" class="btn sm" id="hPrevBtn">◀</button><button type="button" class="btn sm" id="hNextBtn">▶</button>
+          <label class="chk"><input type="checkbox" id="hArabic" checked> <span data-i18n="arShowLbl"></span></label><label class="chk"><input type="checkbox" id="hFullChk"> <span data-i18n="fullS"></span></label></div>
+        <div class="hidden"><div class="seg full" id="hView"><button type="button" data-hv="core" data-i18n="hViewCore"></button><button type="button" data-hv="full" data-i18n="hViewFull"></button></div>
+          <label class="chk"><input type="checkbox" id="hLesson"> <span data-i18n="hLessonLbl"></span></label><label class="chk"><input type="checkbox" id="hSahih" checked> <span data-i18n="hOnlySahih"></span></label><label class="chk"><input type="checkbox" id="hGrade" checked> <span data-i18n="hShowGrade"></span></label></div>
+        <span class="status hidden" id="hStatus"><span class="spin"></span><span data-i18n="loading"></span></span>
         <div class="meta hidden" id="hMeta"></div>
-        <div class="row hidden" id="hTools" style="margin-top:8px">
-          <button type="button" class="btn sm" id="hCoreBtn" data-i18n="hCoreBtn"></button>
-          <button type="button" class="btn sm" id="hFullBtn" data-i18n="hFull"></button>
-          <button type="button" class="btn sm" id="hLessonBtn" data-i18n="hLessonBtn"></button>
-          <button type="button" class="btn sm" id="hMatnBtn" data-i18n="hMatn"></button>
-        </div>
-        <p class="note" data-i18n="hCoreNote"></p>
+        <div class="hidden" id="hTools"><button type="button" id="hCoreBtn"></button><button type="button" id="hFullBtn"></button><button type="button" id="hLessonBtn"></button><button type="button" id="hMatnBtn"></button></div>
       </div>
-      <div class="sect hidden" id="src-ayah">
-        <h4><span data-i18n="aTitle"></span><small>api.alquran.cloud</small></h4>
-        <div class="row">
-          <label class="fld"><span data-i18n="aRef"></span><input type="text" id="aRefIn" placeholder="2:255"></label>
-          <label class="fld"><span data-i18n="aTrans"></span><select id="aTransSel"><option value="bn.bengali">মুহিউদ্দীন খান (bn.bengali)</option><option value="bn.hoque">জহুরুল হক (bn.hoque)</option></select></label>
-        </div>
-        <div class="row hbtns" style="margin-bottom:8px">
-          <button type="button" class="btn primary" id="aTodayBtn" data-i18n="aToday"></button>
-          <button type="button" class="btn" id="aRandBtn" data-i18n="hRandom"></button>
-          <button type="button" class="btn" id="aGetBtn" data-i18n="hGet"></button>
-          <button type="button" class="btn" id="aNextBtn">▶</button>
-        </div>
-        <div class="chkrow"><label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="arShowLbl"></span></label><button type="button" class="btn sm" id="aLessonBtn" data-i18n="hLessonBtn"></button></div>
-        <span class="status hidden" id="aStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="loading"></span></span>
+      <div class="sect hidden s5" id="src-ayah">
+        <div class="s5row pick"><input type="text" id="aRefIn" placeholder="2:255" inputmode="numeric"><select id="aTransSel"><option value="bn.bengali">মুহিউদ্দীন খান (bn.bengali)</option><option value="bn.hoque">জহুরুল হক (bn.hoque)</option></select><button type="button" class="btn sm primary" id="aGetBtn" data-i18n="hGet"></button></div>
+        <div class="s5row"><button type="button" class="btn sm" id="aTodayBtn" data-i18n="todayS"></button><button type="button" class="btn sm" id="aRandBtn">🎲</button><button type="button" class="btn sm" id="aNextBtn">▶</button>
+          <label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="arShowLbl"></span></label><button type="button" class="hidden" id="aLessonBtn"></button></div>
+        <span class="status hidden" id="aStatus"><span class="spin"></span><span data-i18n="loading"></span></span>
         <div class="meta hidden" id="aMeta"></div>
       </div>
-      <div class="sect" id="cardTextSect">
-        <h4><span data-i18n="cardText"></span><span class="row" style="gap:6px"><button type="button" class="btn sm" id="smartPasteBtn" data-i18n="smartPaste"></button><button type="button" class="btn sm hidden" id="clearTextBtn" data-i18n="clear"></button></span></h4>
-        <label class="fld"><span data-i18n="fHeading"></span><input type="text" id="f-heading" data-f="heading"></label>
-        <label class="fld isl-only"><span data-i18n="fArabic"></span><textarea id="f-arabic" data-f="arabic" class="ar" rows="2" dir="rtl"></textarea></label>
-        <label class="fld"><span data-i18n="fText"></span><textarea id="f-text" data-f="text" rows="5"></textarea><small data-i18n="hlHint"></small></label>
+      <div class="sect s5" id="cardTextSect">
+        <div class="s5row tbar"><b data-i18n="textS"></b><span class="sp"></span><button type="button" class="btn sm" id="aiCopyBtn" data-i18n="aiCopyS"></button><button type="button" class="btn sm" id="smartPasteBtn" data-i18n="pasteS"></button><button type="button" class="btn sm hidden" id="clearTextBtn" data-i18n="clear"></button><button type="button" class="btn sm" id="moreFieldsBtn" aria-label="more">⋯</button></div>
+        <textarea id="f-text" data-f="text" rows="5" data-i18n-ph="fTextPh"></textarea>
+        <div id="moreFields" class="hidden">
+          <input type="text" id="f-heading" data-f="heading" data-i18n-ph="fHeadingPh">
+          <textarea id="f-arabic" data-f="arabic" class="ar isl-only" rows="2" dir="rtl" data-i18n-ph="fArabicPh"></textarea>
+          <div class="s5row"><input type="text" id="f-ref" data-f="ref" data-i18n-ph="fRefPh"><input type="text" id="f-note" data-f="note" data-i18n-ph="fNotePh"></div>
         <div class="v3hl"><span data-v3t="hlLbl"></span><button type="button" class="chip" id="hlSelBtn" data-i18n="hlSel"></button><button type="button" class="chip" id="hlAutoBtn" data-i18n="hlAuto"></button><button type="button" class="chip" id="hlClearBtn" data-i18n="hlClear"></button></div>
-        <div class="grid2">
-          <label class="fld"><span data-i18n="fRef"></span><input type="text" id="f-ref" data-f="ref"></label>
-          <label class="fld"><span data-i18n="fNote"></span><input type="text" id="f-note" data-f="note"></label>
-        </div>
-        <div class="warn hidden" id="sacredWarn" data-i18n="sacredWarn"></div>
-        <div class="v3tools" id="src-tools">
+          <div class="warn hidden" id="sacredWarn" data-i18n="sacredWarn"></div>
+          <div class="v3tools" id="src-tools">
           <div class="v3toolhead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><b data-v3t="aiTools"></b><button type="button" class="btn sm" id="undoTextBtn" data-i18n="undoText"></button></div>
           <div class="keyhint warn hidden" data-keyhint><span data-i18n="needKey"></span> <button type="button" class="btn sm" data-goto="settings" data-i18n="openSettings"></button></div>
           <div class="qchips">
@@ -873,6 +890,7 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
             <button type="button" class="chip" data-tool="heading" data-i18n="toolHeading"></button>
           </div>
           <span class="status hidden" id="toolStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="aiWorking"></span></span>
+        </div>
         </div>
       </div>
     </div>
@@ -1032,67 +1050,43 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
 
     <!-- SETTINGS (opened from the menu) -->
     <div class="pane hidden" id="p-settings">
-      <div class="v3pagehead"><b data-v2t="settings"></b></div>
-      <div class="sect" id="verSect"><h4><span data-i18n="verTitle"></span></h4>
-        <div class="verbox"><div><small data-i18n="verWeb"></small><b id="verWebV"></b></div><div><small data-i18n="verApp"></small><b id="verAppV"></b></div></div>
-        <p class="note" id="verState" style="margin:8px 0"></p>
-        <div class="row"><button type="button" class="btn primary" id="verCheck" data-i18n="verCheck"></button><a class="btn" id="verApk" href="https://github.com/taiful666/TFPCGIAIFM/releases/download/android-latest/TF-Post-Maker.apk" target="_blank" rel="noopener" data-i18n="verApk"></a></div>
-        <p class="note" data-i18n="verNote"></p>
+      <div class="sect s5" id="verSect"><h4>ভার্সন</h4>
+        <div class="s5row"><span class="s5v">v<b id="verWebV"></b> · <span data-i18n="verAppS"></span> <b id="verAppV"></b></span><button type="button" class="btn sm" id="verCheck" data-i18n="verCheck"></button><a class="btn sm" id="verApk" href="https://github.com/taiful666/TFPCGIAIFM/releases/download/android-latest/TF-Post-Maker.apk" target="_blank" rel="noopener" data-i18n="verApk"></a></div>
+        <small class="s5st" id="verState"></small>
       </div>
-      <div class="sect" id="voiceSect"><h4><span data-i18n="vcTitle"></span><small>Cartesia AI</small></h4>
-        <label class="fld"><span data-i18n="vcKey"></span><span class="row" style="gap:6px;flex-wrap:nowrap"><input type="password" id="vcKey" placeholder="sk_car_..." autocomplete="off" spellcheck="false" autocapitalize="off" style="flex:1;min-width:0"><button type="button" class="btn" id="vcKeyShow" aria-label="show">👁️</button></span></label>
-        <div class="grid2">
-          <label class="fld"><span data-i18n="vcModel"></span><select id="vcModel"><option value="sonic-3">sonic-3</option><option value="sonic-3.5">sonic-3.5</option><option value="sonic-3.6">sonic-3.6</option><option value="sonic-latest">sonic-latest</option></select></label>
-          <label class="fld"><span><span data-i18n="vcSpeed"></span>: <b id="vcSpeedV"></b></span><input type="range" id="vcSpeed" min="0.7" max="1.3" step="0.05"></label>
-        </div>
-        <div class="vchead"><b class="vclh" data-i18n="vcList"></b><button type="button" class="btn sm primary" id="vcFetch" data-i18n="vcFetch"></button></div>
-        <small class="note" id="vcState" style="display:block;margin:0 0 8px"></small>
-        <div class="lib" id="vcList"></div>
-        <div class="vcadd"><input type="text" id="vcName" data-i18n-ph="vcNamePh"><input type="text" id="vcId" placeholder="Voice ID" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" id="vcAdd" data-i18n="vcAddBtn"></button></div>
-        <div class="row" style="margin-top:8px"><button type="button" class="btn" id="vcTest" data-i18n="vcTest"></button><span class="status hidden" id="vcStatus"><span class="spin"></span><span data-i18n="loading"></span></span></div>
-        <p class="note" data-i18n="vcNote"></p>
-      </div>
-      <div class="sect"><h4><span data-i18n="appLook"></span></h4>
-        <div class="row"><button type="button" class="btn" id="langBtn2"></button><button type="button" class="btn" id="themeBtn2"></button><button type="button" class="btn primary install-ui" id="installBtn3" data-i18n="installHow"></button></div>
-      </div>
-      <div class="sect" id="claudeSect" style="border:2px solid var(--accent)"><h4><span data-i18n="cTitle"></span></h4>
-        <p class="note" style="margin:0 0 8px" data-i18n="cIntro"></p>
-        <label class="fld"><span>Claude API key</span><span class="row" style="gap:6px"><input type="password" id="cKey" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" style="flex:1"><button type="button" class="btn" id="showCKeyBtn">👁️</button></span></label>
-        <label class="fld"><span data-i18n="cModel"></span><select id="cModelSel"><option value="claude-sonnet-5-5" data-i18n="cmSonnet"></option><option value="claude-opus-5-5" data-i18n="cmOpus"></option><option value="claude-haiku-5-5" data-i18n="cmHaiku"></option></select></label>
-        <label class="chk hidden" style="margin-bottom:8px"><input type="checkbox" id="cUse" checked> <span data-i18n="cUse"></span></label>
-        <div class="row"><button type="button" class="btn primary" id="saveCKeyBtn" data-i18n="save"></button><button type="button" class="btn" id="testCKeyBtn" data-i18n="test"></button><button type="button" class="btn" id="rmCKeyBtn" data-i18n="remove"></button><span class="status" id="cKeyState"></span></div>
-        <div class="okbox" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="cSpent" style="flex:1 1 200px"></span><button type="button" class="btn sm" id="cSpentReset" data-i18n="cSpentReset"></button></div>
-        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;font-size:13px" data-i18n="cHowT"></summary>
-          <ol class="steps" style="font-size:13px;margin-top:6px"><li data-i18n="cH1"></li><li data-i18n="cH2"></li><li data-i18n="cH3"></li><li data-i18n="cH4"></li><li data-i18n="cH5"></li></ol>
-          <p class="note" data-i18n="cCost"></p>
+      <div class="sect s5" id="voiceSect"><h4>Cartesia</h4>
+        <div class="s5row"><input type="password" id="vcKey" placeholder="Cartesia API key" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="btn sm" id="vcKeyShow" aria-label="show">👁</button><button type="button" class="btn sm primary" id="vcSave" data-i18n="save"></button></div>
+        <div class="s5row"><select id="vcModel"><option value="sonic-3">sonic-3</option><option value="sonic-3.5">sonic-3.5</option><option value="sonic-3.6">sonic-3.6</option><option value="sonic-latest">sonic-latest</option></select><span class="s5sp"><input type="range" id="vcSpeed" min="0.7" max="1.3" step="0.05"><b id="vcSpeedV"></b></span></div>
+        <div class="s5row"><button type="button" class="btn sm" id="vcFetch" data-i18n="vcFetch"></button><button type="button" class="btn sm" id="vcTest" data-i18n="vcTest"></button><span class="status hidden" id="vcStatus"><span class="spin"></span></span></div>
+        <small class="s5st" id="vcState"></small>
+        <div class="vlist" id="vcList"></div>
+        <details class="s5more"><summary data-i18n="vcManual"></summary>
+          <div class="s5row"><input type="text" id="vcName" data-i18n-ph="vcNamePh"><input type="text" id="vcId" placeholder="Voice ID" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" id="vcAdd" data-i18n="vcAddBtn"></button></div>
         </details>
-        <div class="warn" data-i18n="cSec"></div>
       </div>
-      <div class="sect"><h4><span data-i18n="setAi"></span></h4>
-        <label class="fld"><span>Google Gemini API key</span><span class="row" style="gap:6px"><input type="password" id="gKey" placeholder="AIza..." autocomplete="off" spellcheck="false" style="flex:1"><button type="button" class="btn" id="showKeyBtn">👁️</button></span></label>
-        <div class="grid2">
-          <label class="fld"><span data-i18n="setTextModel"></span><input type="text" id="gModel" placeholder="gemini-3.8-flash" spellcheck="false"></label>
-          <label class="fld"><span data-i18n="setImgModel"></span><input type="text" id="iModel" placeholder="gemini-3.1-flash-image-preview" spellcheck="false"></label>
-        </div>
-        <div class="row"><button type="button" class="btn primary" id="saveKeyBtn" data-i18n="save"></button><button type="button" class="btn" id="testKeyBtn" data-i18n="test"></button><button type="button" class="btn" id="rmKeyBtn" data-i18n="remove"></button><span class="status" id="keyState"></span></div>
-        <div class="warn" data-i18n="keySec"></div>
+      <div class="sect s5" id="claudeSect"><h4>Claude</h4>
+        <div class="s5row"><input type="password" id="cKey" placeholder="Claude API key (sk-ant-…)" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" id="showCKeyBtn">👁</button></div>
+        <div class="s5row"><select id="cModelSel"><option value="claude-sonnet-5-5" data-i18n="cmSonnet"></option><option value="claude-opus-5-5" data-i18n="cmOpus"></option><option value="claude-haiku-5-5" data-i18n="cmHaiku"></option></select></div>
+        <label class="chk hidden"><input type="checkbox" id="cUse" checked> <span data-i18n="cUse"></span></label>
+        <div class="s5row"><button type="button" class="btn sm primary" id="saveCKeyBtn" data-i18n="save"></button><button type="button" class="btn sm" id="testCKeyBtn" data-i18n="test"></button><button type="button" class="btn sm" id="rmCKeyBtn" data-i18n="remove"></button><span class="status" id="cKeyState"></span></div>
+        <div class="hidden"><span id="cSpent"></span><button type="button" id="cSpentReset"></button></div>
       </div>
-      <div class="sect"><h4><span data-i18n="setData"></span></h4>
-        <p class="note" data-i18n="setDataNote"></p>
-        <div class="row" style="margin-top:8px"><button type="button" class="btn primary" id="fullBackupBtn" data-i18n="fullBackup"></button><button type="button" class="btn" id="fullRestoreBtn" data-i18n="fullRestore"></button><input type="file" id="fullFile" class="hidden" accept="application/json,.json"></div>
-        <p class="note" data-i18n="fullNote"></p>
+      <div class="sect s5"><h4>Gemini</h4>
+        <div class="s5row"><input type="password" id="gKey" placeholder="Gemini API key (AIza…)" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" id="showKeyBtn">👁</button></div>
+        <div class="s5row"><input type="text" id="gModel" placeholder="gemini-3.8-flash" spellcheck="false"><input type="text" id="iModel" placeholder="gemini-3.1-flash-image-preview" spellcheck="false"></div>
+        <div class="s5row"><button type="button" class="btn sm primary" id="saveKeyBtn" data-i18n="save"></button><button type="button" class="btn sm" id="testKeyBtn" data-i18n="test"></button><button type="button" class="btn sm" id="rmKeyBtn" data-i18n="remove"></button><span class="status" id="keyState"></span></div>
       </div>
-      <div class="sect" style="border:2px solid var(--accent)"><h4><span data-i18n="memTitle"></span></h4>
-        <p class="note" style="margin-top:0" data-i18n="memNote"></p>
-        <div class="okbox" id="memCount"></div>
-        <div class="row"><button type="button" class="btn primary" id="memSaveBtn" data-i18n="memSave"></button><button type="button" class="btn" id="memDriveBtn" data-i18n="memDrive"></button><button type="button" class="btn" id="memLoadBtn" data-i18n="memLoad"></button><input type="file" id="memFile" class="hidden" accept="application/json,.json"></div>
-        <p class="note" data-i18n="memTip"></p>
+      <div class="sect s5"><h4 data-i18n="appLookS"></h4>
+        <div class="s5row"><button type="button" class="btn sm" id="langBtn2"></button><button type="button" class="btn sm" id="themeBtn2"></button><button type="button" class="btn sm install-ui" id="installBtn3" data-i18n="installHow"></button></div>
       </div>
-      <div class="sect" style="border-color:var(--warn-line)"><h4><span data-i18n="resetTitle"></span></h4>
-        <p class="okbox" style="margin-top:0" data-i18n="memReset"></p>
-        <div class="row"><button type="button" class="btn sm" id="hdrResetBtn" style="color:var(--danger);border-color:var(--danger)">⟲ <span data-i18n="allReset"></span></button><button type="button" class="btn sm" id="resetAllBtn" data-i18n="resetAll"></button><button type="button" class="btn sm" id="masterResetBtn" data-i18n="masterReset" style="color:var(--danger);border-color:var(--danger)"></button></div>
-        <label class="chk" style="margin-top:8px"><input type="checkbox" id="keepLib" checked> <span data-i18n="keepLib"></span></label>
-        <p class="note" data-i18n="resetNote"></p>
+      <div class="sect s5"><h4 data-i18n="setDataS"></h4>
+        <div class="s5row"><button type="button" class="btn sm" id="fullBackupBtn" data-i18n="fullBackupS"></button><button type="button" class="btn sm" id="fullRestoreBtn" data-i18n="fullRestoreS"></button><input type="file" id="fullFile" class="hidden" accept="application/json,.json"></div>
+        <small class="s5st" id="memCount"></small>
+        <div class="s5row"><button type="button" class="btn sm" id="memSaveBtn" data-i18n="memSaveS"></button><button type="button" class="btn sm" id="memDriveBtn" data-i18n="memDriveS"></button><button type="button" class="btn sm" id="memLoadBtn" data-i18n="memLoadS"></button><input type="file" id="memFile" class="hidden" accept="application/json,.json"></div>
+      </div>
+      <div class="sect s5"><h4 data-i18n="resetS"></h4>
+        <div class="s5row"><button type="button" class="btn sm danger" id="hdrResetBtn" data-i18n="allReset"></button><button type="button" class="btn sm" id="resetAllBtn" data-i18n="resetAll"></button><button type="button" class="btn sm danger" id="masterResetBtn" data-i18n="masterResetS"></button></div>
+        <label class="chk"><input type="checkbox" id="keepLib" checked> <span data-i18n="keepLibS"></span></label>
       </div>
     </div>
   </section>
@@ -1218,7 +1212,7 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
   <button type="button" class="v2item install-ui" id="v2Install"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></span><span data-v2t="install"></span></button>
 </div></div>
 <div id="stepbar" role="navigation" aria-label="steps"><button type="button" class="sbtn" id="stepPrev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="stPrevS"></span></button><div class="sinfo"><small id="stepNum"></small><b id="stepName"></b><span class="sdots" id="stepDots"></span></div><button type="button" class="sbtn next" id="stepNext"><span data-i18n="stNextS"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
-<nav id="bnav" role="tablist"><button type="button" data-nav="text"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span data-i18n="nvHome"></span></button><button type="button" data-nav="design"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg></i><span data-i18n="nvDesign"></span></button><button type="button" data-nav="motion"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></i><span data-i18n="nvMotion"></span></button><button type="button" data-nav="library"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></i><span data-i18n="nvLib"></span></button><button type="button" data-nav="settings"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><span data-i18n="nvSet"></span></button></nav>
+<nav id="bnav" role="tablist"><button type="button" data-nav="text"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span data-i18n="nvHome"></span></button><button type="button" data-nav="design"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg></i><span data-i18n="nvDesign"></span></button><button type="button" data-nav="caption"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i><span data-i18n="nvCap"></span></button><button type="button" data-nav="motion"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></i><span data-i18n="nvMotion"></span></button><button type="button" data-nav="library"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></i><span data-i18n="nvLib"></span></button><button type="button" data-nav="settings"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><span data-i18n="nvSet"></span></button></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -2781,7 +2775,7 @@ function hadithShow(view){
   else { f.text = f.full.text; f.arabic = f.full.arFull && f.full.arFull.length < 420 ? f.full.arFull : (f.full.arabic || ''); }
   syncFields(); saveSoon(); render();
 }
-function hViewUi(){ const v = hView(); document.querySelectorAll('#hView [data-hv]').forEach(b => b.classList.toggle('on', b.dataset.hv === v)); }
+function hViewUi(){ const v = hView(); document.querySelectorAll('#hView [data-hv]').forEach(b => b.classList.toggle('on', b.dataset.hv === v)); const c = document.getElementById('hFullChk'); if(c) c.checked = v === 'full'; }
 /* the lesson: one short line in our own words (clearly marked "শিক্ষা") — this is the page's own effort, the hadith itself stays verbatim */
 async function hadithLesson(auto){
   const f = F(); if(!f.full || !['hadith', 'ayah'].includes(f.origin)){ if(!auto) toast(t('tEmpty')); return; }
@@ -2908,24 +2902,63 @@ async function aiTool(kind){
   finally{ busy('toolStatus', false); syncFields(); }
 }
 function undoText(){ const s = C.undo.pop(); if(!s){ toast(t('tNothingPrev')); return; } Object.assign(F(), JSON.parse(s)); syncFields(); saveSoon(); render(); }
-async function smartPaste(){
-  let s = '';
-  try{ s = await navigator.clipboard.readText(); }catch(e){ toast(t('tPasteDenied')); $('f-text').focus(); return; }
-  if(!norm(s)){ toast(t('tEmpty')); return; }
-  const lines = s.replace(/\r/g, '').split('\n').map(x => x.trim()).filter(Boolean);
+/* turns pasted text into card fields. Understands the labelled answer that "📋 AI prompt" asks Gemini / ChatGPT for
+   (শিরোনাম: / আরবি: / মূল কথা: / রেফারেন্স: / শেষ লাইন:), otherwise splits Arabic, heading, text and reference by itself */
+const PASTE_KEYS = { heading:/^(শিরোনাম|হেডিং|heading|title)\s*[:：]/i, arabic:/^(আরবি|arabic)\s*[:：]/i, text:/^(মূল\s*কথা|মূল\s*লেখা|লেখা|text|main)\s*[:：]/i, ref:/^(রেফারেন্স|সূত্র|reference|ref)\s*[:：]/i, note:/^(শেষ\s*লাইন|শিক্ষা|note|lesson)\s*[:：]/i };
+function parsePasted(raw){
+  const s = String(raw || '').replace(/\r/g, '').replace(/^```\w*\n?|```$/gm, '').replace(/\*\*(.+?)\*\*/g, '*$1*').trim(); if(!s) return null;
+  const lab = l => l.trim().replace(/^[-•>#\s]+/, '').replace(/^\*{1,2}([^*\n]{1,24}?)[:：]\*{0,2}\s*/, '$1: ').replace(/^\*{1,2}([^*\n]{1,24}?)\*{1,2}\s*[:：]\s*/, '$1: ');
+  const lines = s.split('\n').map(lab);
+  if(lines.some(l => Object.values(PASTE_KEYS).some(re => re.test(l)))){
+    const o = { heading:'', arabic:'', text:'', ref:'', note:'' }; let cur = null;
+    lines.forEach(l => { let hit = null;
+      for(const k in PASTE_KEYS){ if(PASTE_KEYS[k].test(l)){ hit = k; break; } }
+      if(hit){ cur = hit; const v = l.replace(PASTE_KEYS[hit], '').trim(); if(v) o[cur] += (o[cur] ? '\n' : '') + v; }
+      else if(cur && l) o[cur] += (o[cur] ? '\n' : '') + l; });
+    Object.keys(o).forEach(k => { o[k] = o[k].replace(/^["“]|["”]$/g, '').trim(); if(/^(নেই|none|n\/a|-)$/i.test(o[k])) o[k] = ''; });
+    return o;
+  }
+  const ls = lines.map(x => x.trim()).filter(Boolean);
   const isAr = l => (l.match(/[؀-ۿ]/g) || []).length > l.length * 0.5;
-  const refRe = /(বুখার[িী]|মুসলিম|তিরমি[যজ]ী|আবু\s*দাউদ|নাসা[ঈই]|ইবনে?\s*মাজাহ|মিশকাত|রিয়াদুস|সূরা|আয়াত|হাদিস\s*(নং|নম্বর|:)|^[—–-]\s?)/;
-  const o = { heading: '', arabic: '', text: '', ref: '' }; const body = [];
-  lines.forEach((l, i) => {
-    if(isAr(l)) o.arabic += (o.arabic ? ' ' : '') + l;
-    else if(i === lines.length - 1 && lines.length > 1 && l.length < 90 && refRe.test(l)) o.ref = l.replace(/^[—–-]\s*/, '');
-    else body.push(l);
-  });
+  const refRe = /(বুখার[িী]|মুসলিম|তিরমি[যজ]ী|আবু\s*দাউদ|নাসা[ঈই]|ইবনে?\s*মাজাহ|মিশকাত|রিয়াদুস|সূরা|আয়াত|হাদিস\s*(নং|নম্বর|:))/;
+  const o = { heading:'', arabic:'', text:'', ref:'' }, body = [];
+  ls.forEach((l, i) => { if(isAr(l)) o.arabic += (o.arabic ? ' ' : '') + l;
+    else if(i === ls.length - 1 && ls.length > 1 && l.length < 90 && refRe.test(l)) o.ref = l.replace(/^[—–-]\s*/, '');
+    else body.push(l); });
   if(body.length >= 3 && body[0].length < 32 && !/[।.!?]$/.test(body[0])) o.heading = body.shift();
   o.text = body.join('\n');
-  const sacred = /বুখার|মুসলিম|তিরমি|দাউদ|নাসা|মাজাহ|সূরা|আয়াত|হাদিস/.test(o.ref);
-  if(MODE === 'general') { o.text = (o.arabic ? o.arabic + '\n' : '') + o.text; o.arabic = ''; }
-  setFields(Object.assign(o, sacred ? { full: { text: o.text, arabic: o.arabic, ref: o.ref } } : {}), sacred ? 'sacred' : 'manual');
+  return o;
+}
+function applyPasted(o){
+  if(!o) return false;
+  const f = F(), keep = (k, v) => v || '';
+  if(!norm(o.text) && !norm(o.arabic)) return false;
+  if(MODE === 'general'){ o.text = (o.arabic ? o.arabic + '\n' : '') + o.text; o.arabic = ''; }
+  const labelled = 'note' in o;
+  const keepSrc = f.origin === 'hadith' || f.origin === 'ayah';
+  const out = { srcId:keepSrc ? f.srcId : '', heading:o.heading || (labelled ? f.heading : ''), arabic:o.arabic || (labelled ? f.arabic : ''), text:o.text, ref:o.ref || (labelled ? f.ref : ''), note:o.note || '' };
+  const sacred = /বুখার|মুসলিম|তিরমি|দাউদ|নাসা|মাজাহ|সূরা|আয়াত|হাদিস/.test(out.ref);
+  setFields(Object.assign(out, sacred ? { full: f.full || { text:out.text, arabic:out.arabic, ref:out.ref } } : {}), sacred ? (f.origin === 'hadith' || f.origin === 'ayah' ? f.origin : 'sacred') : 'manual');
+  return true;
+}
+async function smartPaste(){
+  let s = '';
+  try{ s = await navigator.clipboard.readText(); }catch(e){ toast(t('pasteHere')); $('f-text').focus(); return; }
+  if(!norm(s)){ toast(t('tEmpty')); return; }
+  if(applyPasted(parsePasted(s))) toast(t('pastedOk'));
+}
+/* 📋 one tap: copies the hadith / ayah with a ready instruction — paste it in Gemini or ChatGPT, copy the answer, tap 📥 */
+async function aiCopyPrompt(){
+  const f = F(), src = f.full || {}, body = norm(src.text || f.text), ar = norm(src.arabic || f.arabic), ref = norm(src.ref || f.ref);
+  if(!body){ toast(t('tEmpty')); return; }
+  const kind = f.origin === 'ayah' || /সূরা|আয়াত/.test(ref) ? 'কুরআনের আয়াত' : f.origin === 'hadith' || /হাদিস|বুখার|মুসলিম/.test(ref) ? 'হাদিস' : 'লেখা';
+  const p = 'নিচের ' + kind + ' থেকে একটা ফেসবুক ফটো-কার্ডের লেখা বানিয়ে দাও।\n' +
+    '- "মূল কথা": মানুষের মনে দাগ কাটে এমন ২–৪ লাইনের সারকথা, সহজ সুন্দর বাংলায়। অর্থ একটুও বদলাবে না, নিজের থেকে কিছু যোগ করবে না' + (kind === 'লেখা' ? '' : ' (হাদিস/আয়াতের বাণী হুবহু অর্থে থাকবে)') + '। সবচেয়ে গুরুত্বপূর্ণ ১–২টা শব্দ *তারকা* দিয়ে ঘিরে দাও।\n' +
+    '- "শিরোনাম": ২–৪ শব্দের ছোট লাইন (যেমন: আজকের হাদিস)।\n- "শেষ লাইন": এক লাইনের শিক্ষা/আহ্বান — না লাগলে "নেই"।\n' +
+    '- শুধু নিচের ফরম্যাটে উত্তর দাও, আর কিছু লিখবে না:\n\nশিরোনাম: …\nআরবি: ' + (ar ? '(নিচের আরবি হুবহু)' : 'নেই') + '\nমূল কথা: …\nরেফারেন্স: ' + (ref || '…') + '\nশেষ লাইন: …\n\n———\n' +
+    (ar ? 'আরবি: ' + ar + '\n' : '') + kind + ': ' + body + (ref ? '\nরেফারেন্স: ' + ref : '');
+  try{ await navigator.clipboard.writeText(p); }catch(e){ const ta = document.createElement('textarea'); ta.value = p; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e2){} ta.remove(); }
+  toast(t('aiCopied'));
 }
 
 /* ================= captions ================= */
@@ -4072,6 +4105,12 @@ function init(){
   document.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { const f = F(); f[el.dataset.f] = el.value; if(!norm(f.text) && !norm(f.arabic)){ f.origin = 'manual'; f.full = null; syncFields(); } saveSoon(); render(); }));
   $('clearTextBtn').addEventListener('click', () => setFields({}, 'manual'));
   $('smartPasteBtn').addEventListener('click', smartPaste);
+  $('aiCopyBtn').addEventListener('click', aiCopyPrompt);
+  $('moreFieldsBtn').addEventListener('click', () => { const m = $('moreFields'); m.classList.toggle('hidden'); $('moreFieldsBtn').classList.toggle('on', !m.classList.contains('hidden')); });
+  /* pasting a labelled AI answer (or hadith + Arabic + reference) straight into the box sorts it into place by itself */
+  $('f-text').addEventListener('paste', e => { const tx = (e.clipboardData || window.clipboardData).getData('text'); const o = parsePasted(tx);
+    if(o && ('note' in o || norm(o.arabic) || norm(o.ref) || norm(o.heading))){ e.preventDefault(); if(applyPasted(o)) toast(t('pastedOk')); } });
+  $('hFullChk').addEventListener('change', e => { const v = e.target.checked ? 'full' : 'core'; store.set('h_view', v); hViewUi(); if(F().origin === 'hadith' && F().full) hadithShow(v); });
   $('saveLibBtn').addEventListener('click', addToLib);
   // hadith / ayah
   $('hTodayBtn').addEventListener('click', () => getHadith('today'));
@@ -5459,7 +5498,7 @@ function stepGo(i){
 }
 function bnavUi(){
   const cur = RS.open ? 'motion' : S.tab, si = STEPS.indexOf(cur); if(si >= 0) STEP = si;
-  document.querySelectorAll('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (cur === 'caption' ? 'text' : cur)));
+  document.querySelectorAll('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === cur));
   if(!$('stepNum')) return;
   $('stepNum').textContent = t('stepOf').replace('{a}', bnN(STEP + 1)).replace('{b}', bnN(STEPS.length));
   $('stepName').textContent = t('stp' + (STEP + 1));
@@ -5477,7 +5516,7 @@ function bnavWire(){
   $('stepNext').addEventListener('click', () => stepGo(STEP + 1));
   let compact = false;
   const onScroll = () => { if(!matchMedia('(max-width:900px)').matches){ if(compact){ compact = false; document.documentElement.classList.remove('compact'); } return; }
-    const y = window.scrollY; if(!compact && y > 170){ compact = true; document.documentElement.classList.add('compact'); } else if(compact && y < 30){ compact = false; document.documentElement.classList.remove('compact'); } };
+    /* the card keeps one size — changing it while scrolling made the whole screen jump */ };
   window.addEventListener('scroll', onScroll, { passive:true });
   bnavUi();
 }
@@ -5511,7 +5550,7 @@ Object.assign(T.bn, { vcTitle:'🎙️ ভয়েস (লেখা থেক�
   verTitle:'ℹ️ অ্যাপ ভার্সন ও আপডেট', verWeb:'অ্যাপের (পেজ) ভার্সন', verApp:'অ্যান্ড্রয়েড অ্যাপ বিল্ড', verCheck:'🔄 আপডেট আছে কিনা দেখুন', verApk:'⬇ সর্বশেষ APK',
   verNote:'পেজের আপডেট প্রতিবার অ্যাপ খুললেই নিজে থেকে আসে। নতুন অ্যান্ড্রয়েড বিল্ড এলে অ্যাপের ভেতরেই জানাবে ও পুরোনোটার উপর বসে যাবে (একই সিগনেচার কী) — আপনার কাজ থেকে যাবে।',
   verLatest:'✓ আপনি সর্বশেষ ভার্সনে আছেন', verNew:'নতুন বিল্ড এসেছে: {v}', verOffline:'দেখা গেল না — ইন্টারনেট আছে তো?', verWebOnly:'ব্রাউজারে চলছে — পেজ সবসময় সর্বশেষ।' });
-const WEB_VER = '2.2 (v21)';
+const WEB_VER = '2.3';
 const VC = { key:store.get('vc_key', ''), model:store.get('vc_model', 'sonic-3'), speed:+store.get('vc_speed', 1) || 1, voices:store.get('vc_voices', []), sel:store.get('vc_sel', '') };
 const VC_BUF = new Map();
 function vcSave(){ store.set('vc_key', VC.key); store.set('vc_model', VC.model); store.set('vc_speed', VC.speed); store.set('vc_voices', VC.voices); store.set('vc_sel', VC.sel); }
@@ -5571,7 +5610,7 @@ async function vcFetchVoices(quiet){
     const keep = new Map(VC.voices.map(v => [v.id, v]));
     mine.forEach(v => keep.set(v.id, Object.assign({}, keep.get(v.id) || {}, { id:v.id, name:(keep.get(v.id) || {}).name || v.name || 'Voice', mine:1 })));
     pub.forEach(v => { if(!keep.has(v.id)) keep.set(v.id, { id:v.id, name:v.name || 'Voice', pub:1 }); });
-    VC.voices = Array.from(keep.values()).sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0));
+    VC.voices = Array.from(keep.values()).filter(v => v.mine || v.pub ? mine.some(x => x.id === v.id) || pub.some(x => x.id === v.id) : true).sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0));
     if(!VC.sel || !VC.voices.some(v => v.id === VC.sel)) VC.sel = (VC.voices.find(v => v.mine) || VC.voices[0] || {}).id || '';
     vcSave(); vcListUi(); reelVoiceUi();
     if(!mine.length && !pub.length){ say(t('vcGotNone'), false); return false; }
@@ -5666,14 +5705,13 @@ function reelVoiceUi(){
   $('rvVoiceStat').textContent = !RS.voiceOn ? '' : RS.vBusy ? t('rvMaking') : reelVoiceReady() ? t('rvVReady') : t('rvVNone');
 }
 const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+/* voice list: just names — tap one and it is chosen and saved (✓) */
 function vcListUi(){
   const box = $('vcList'); if(!box) return; box.innerHTML = ''; const cur = vcCur();
-  if(!VC.voices.length){ const p2 = document.createElement('p'); p2.className = 'note'; p2.textContent = t('vcEmpty'); box.appendChild(p2); return; }
-  VC.voices.forEach(v => { const r = document.createElement('div'); r.className = 'vci' + (cur && cur.id === v.id ? ' on' : '');
-    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = (cur && cur.id === v.id ? '✓ ' : '') + v.name; if(v.mine || v.pub){ const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = v.mine ? t('vcMine') : t('vcPub'); b.appendChild(tg); } const sm = document.createElement('small'); sm.textContent = v.id; d.append(b, sm);
-    const use = document.createElement('button'); use.type = 'button'; use.className = 'btn sm'; use.textContent = t('vcUse'); use.addEventListener('click', () => { VC.sel = v.id; vcSave(); vcListUi(); reelVoiceUi(); });
-    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm'; del.textContent = '🗑'; del.title = t('vcDel'); del.addEventListener('click', () => { if(!confirm(t('vcDel') + ': ' + v.name + '?')) return; VC.voices = VC.voices.filter(x => x.id !== v.id); if(VC.sel === v.id) VC.sel = (VC.voices[0] || {}).id || ''; vcSave(); vcListUi(); reelVoiceUi(); });
-    r.append(d, use, del); box.appendChild(r); });
+  VC.voices.forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vrow' + (cur && cur.id === v.id ? ' on' : '');
+    b.textContent = v.name; b.title = v.id;
+    b.addEventListener('click', () => { VC.sel = v.id; vcSave(); vcListUi(); reelVoiceUi(); toast('✓ ' + v.name); });
+    box.appendChild(b); });
 }
 let VC_PLAY = null;
 function voiceWire(){
@@ -5682,6 +5720,7 @@ function voiceWire(){
   const keyIn = () => { const k = vcCleanKey($('vcKey').value); if(k === VC.key) return; VC.key = k; vcSave(); VC_BUF.clear(); reelVoiceUi(); const st = $('vcState'); if(st && k){ st.textContent = t('vcKeySaved'); st.style.color = 'var(--ok)'; } };
   $('vcKey').addEventListener('input', keyIn); $('vcKey').addEventListener('change', keyIn);
   $('vcKey').addEventListener('paste', () => setTimeout(() => { keyIn(); if(VC.key && !VC.voices.length) vcFetchVoices(true); }, 50));
+  $('vcSave').addEventListener('click', () => { keyIn(); if(!VC.key){ toast(t('vcNoKey')); $('vcKey').focus(); return; } vcSave(); toast(t('vcKeySaved')); vcFetchVoices(true); });
   $('vcKeyShow').addEventListener('click', () => { const k = $('vcKey'); k.type = k.type === 'password' ? 'text' : 'password'; });
   $('vcFetch').addEventListener('click', () => vcFetchVoices(false));
   if(VC.key && !VC.voices.length) setTimeout(() => vcFetchVoices(true), 1500);
@@ -5728,6 +5767,22 @@ async function verUi(force){
 }
 function verWire(){ $('verCheck').addEventListener('click', () => verUi(true)); verUi(false); }
 
+
+/* ================= v5 — short, plain labels: one small button = one job ================= */
+Object.assign(T.bn, { verAppS:'বিল্ড', verCheck:'🔄 আপডেট', verApk:'⬇ APK', verWebOnly:'ব্রাউজারে চলছে', verLatest:'✓ সর্বশেষ', vcFetch:'📥 ভয়েস তালিকা', vcTest:'▶ শুনুন', vcManual:'+ ID দিয়ে যোগ',
+  vcKeySaved:'✓ কী সেভ হয়েছে', vcGot:'✓ {a}টি নিজের + {b}টি বাংলা ভয়েস', appLookS:'ভাষা ও থিম', setDataS:'ব্যাকআপ', fullBackupS:'💾 ব্যাকআপ', fullRestoreS:'↩ ফিরিয়ে আনুন',
+  memSaveS:'🧠 মেমোরি সেভ', memDriveS:'Drive/WhatsApp', memLoadS:'মেমোরি আনুন', resetS:'রিসেট', masterResetS:'মাস্টার রিসেট', keepLibS:'লাইব্রেরি ও কী রাখুন', installHow:'📲 ইনস্টল',
+  nvCap:'ক্যাপশন', hNum:'নম্বর', todayS:'📅 আজ', fullS:'পুরো', textS:'লেখা', aiCopyS:'📋 AI', pasteS:'📥 পেস্ট',
+  fTextPh:'মূল লেখা — *শব্দ* দিলে হাইলাইট', fHeadingPh:'শিরোনাম', fArabicPh:'আরবি', fRefPh:'রেফারেন্স', fNotePh:'শেষ লাইন',
+  pasteHere:'লেখার ঘরে চেপে ধরে Paste করুন — নিজে থেকেই সাজিয়ে বসবে', pastedOk:'✓ সাজিয়ে বসানো হয়েছে',
+  aiCopied:'📋 কপি হয়েছে — Gemini/ChatGPT-এ পেস্ট করুন, উত্তর কপি করে এসে 📥 চাপুন' });
+Object.assign(T.en, { verAppS:'build', verCheck:'🔄 Update', verApk:'⬇ APK', verWebOnly:'In browser', verLatest:'✓ Latest', vcFetch:'📥 Voice list', vcTest:'▶ Listen', vcManual:'+ Add by ID',
+  vcKeySaved:'✓ Key saved', vcGot:'✓ {a} own + {b} Bangla voices', appLookS:'Language & theme', setDataS:'Backup', fullBackupS:'💾 Backup', fullRestoreS:'↩ Restore',
+  memSaveS:'🧠 Save memory', memDriveS:'Drive/WhatsApp', memLoadS:'Load memory', resetS:'Reset', masterResetS:'Master reset', keepLibS:'Keep library & keys', installHow:'📲 Install',
+  nvCap:'Caption', hNum:'No.', todayS:'📅 Today', fullS:'Full', textS:'Text', aiCopyS:'📋 AI', pasteS:'📥 Paste',
+  fTextPh:'Main text — *word* = highlight', fHeadingPh:'Heading', fArabicPh:'Arabic', fRefPh:'Reference', fNotePh:'Last line',
+  pasteHere:'Long-press the text box → Paste — it sorts itself', pastedOk:'✓ Sorted into place',
+  aiCopied:'📋 Copied — paste in Gemini/ChatGPT, copy the answer, then tap 📥' });
 window.TFPC = { mem: MEM, reel: { RS, RX, compose: reelCompose, count: reelCount, synth: reelSynth }, state: C, F: () => F(), D: () => D(), B: () => B(), renderTo, setMode, showTab };
 const startApp = () => { if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); };
 MEM.load().then(startApp, startApp);
@@ -5921,13 +5976,7 @@ MEM.load().then(startApp, startApp);
   (window.visualViewport || window).addEventListener('resize', onResize);
   /* step bar: hide while scrolling down through the controls, back as soon as you scroll up */
   let lastY = window.scrollY, acc = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY, dy = y - lastY; lastY = y;
-    if(!phone() || kbd){ root.classList.remove('scrolldown'); return; }
-    acc = (acc > 0) === (dy > 0) ? acc + dy : dy;
-    if(y < 80 || acc < -24) root.classList.remove('scrolldown');
-    else if(acc > 36) root.classList.add('scrolldown');
-  }, { passive:true });
+
 })();
 </script>
 </body>
