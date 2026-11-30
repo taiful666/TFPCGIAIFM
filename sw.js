@@ -1,10 +1,11 @@
 /* TF Post Maker — service worker (offline + fast start) */
-const VERSION = 'tfpm-v17';
+const VERSION = 'tfpm-v18';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './mp4-muxer.mjs'];
 const RUNTIME = 'tfpc-runtime';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  /* 'reload' skips the phone's HTTP cache, so a new version never stores an old page */
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== RUNTIME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -12,11 +13,11 @@ self.addEventListener('activate', e => {
 
 async function notifyUpdate(){ const list = await self.clients.matchAll({ type: 'window' }); list.forEach(c => c.postMessage({ type: 'UPDATED' })); }
 
-/* app page: open instantly from cache, refresh the copy in the background */
+/* app page: when online take the newest page (waits at most 3 s), otherwise open the saved copy — so updates show at once */
 async function appShell(req){
   const cache = await caches.open(VERSION);
   const cached = await cache.match('./index.html');
-  const net = fetch(req, { cache: 'no-cache' }).then(async res => {
+  const net = fetch(req, { cache: 'no-store' }).then(async res => {
     if(res && res.ok && res.type === 'basic'){
       const old = cached && (cached.headers.get('etag') || cached.headers.get('last-modified'));
       const neu = res.headers.get('etag') || res.headers.get('last-modified');
@@ -25,7 +26,8 @@ async function appShell(req){
     }
     return res;
   }).catch(() => null);
-  return cached || (await net) || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+  const quick = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 3000))]);
+  return (quick && quick.ok ? quick : null) || cached || (await net) || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
 }
 async function cacheFirst(req){
   const cache = await caches.open(RUNTIME); const hit = await cache.match(req); if(hit) return hit;
