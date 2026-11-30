@@ -3,7 +3,7 @@
 <head>
 <script src="native-bridge.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" id="themeColor" content="#f4f5f7">
 <meta name="description" content="TF Post Maker — make Islamic &amp; motivational quote posts, story posts, captions and reels for Facebook in one tap">
 <meta name="mobile-web-app-capable" content="yes">
@@ -224,10 +224,17 @@ html.in-app .install-ui,html.in-app #installBanner{display:none!important}
 }
 .verbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}.verbox>div{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.verbox small{color:var(--muted);font-size:12px}.verbox b{font-size:17px}
 .vclh{display:block;margin:12px 0 6px;font-size:13.5px}
+.vchead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px}.vchead .vclh{margin:0}
+.vci .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:10.5px;font-weight:600;vertical-align:middle}
 .vcadd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:6px;margin-top:8px}.vcadd input{min-width:0}
 .vci{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--surface)}
 .vci.on{border-color:var(--accent);background:var(--accent-soft)}.vci div{flex:1;min-width:0}.vci b{display:block;font-size:14px}.vci small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vci .btn{min-height:38px}
+.rscenes{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rscenes::-webkit-scrollbar{display:none}
+.rscene{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:12px;background:var(--surface-2);cursor:pointer;font:inherit;color:inherit}
+.rscene canvas,.rscene i{width:54px;height:96px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--surface)}
+.rscene span{font-size:10.5px;line-height:1.2;text-align:center;min-height:26px;overflow:hidden}
+.rscene.on{border-color:var(--accent);background:var(--accent-soft)}
 .abggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .abgi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:12px;background:var(--surface2,rgba(0,0,0,.04));cursor:pointer;font:inherit;color:inherit}
 .abgi canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block}
@@ -650,6 +657,44 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
   #v3export .v2sbox{max-width:620px}
 }
 </style>
+<style id="v4">
+/* ===================== v4 — phone first: one-line toggle chips, a smaller card while working, keyboard-safe ===================== */
+/* on/off options are small chips that sit side by side (tap = on, tap again = off) instead of one tall row each */
+.chk{display:inline-flex!important;width:auto!important;max-width:100%;min-height:36px!important;align-items:center;gap:4px!important;padding:5px 9px 5px 5px!important;margin:0 4px 6px 0!important;
+  border:1px solid var(--line)!important;border-radius:999px!important;background:var(--surface)!important;font-size:13px!important;line-height:1.2;color:var(--text);white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;vertical-align:middle;transition:background .12s,border-color .12s}
+.chk input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px!important;height:16px!important;margin:0!important;flex:none;border-radius:50%;border:1.5px solid var(--faint);background:transparent center/11px 11px no-repeat;cursor:pointer;transition:background-color .12s,border-color .12s}
+.chk input[type=checkbox]:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.chk:has(input:checked){border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent);font-weight:600}
+.chk input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chkrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 8px}
+.chkrow .chk{margin:0!important}
+.chkrow .btn{min-height:36px!important;padding:5px 12px!important;border-radius:999px!important;font-size:13px!important;flex:0 0 auto!important}
+@media (max-width:900px){
+  /* the card stays visible but takes less room, so the controls under it can breathe */
+  .stage #cv{max-height:30vh}
+  html.compact .stage #cv{max-height:17vh!important}
+  html.compact .v2top{display:none}
+  .stagebar{gap:6px!important;padding-top:8px!important}
+  .stagebar .btn{min-height:44px!important;flex-direction:row!important;font-size:0!important;gap:0!important;padding:6px!important}
+  .stagebar #v3ExportBtn{font-size:14px!important;gap:6px!important}
+  /* the step bar slides away while you scroll down and comes back when you scroll up */
+  #stepbar{transition:transform .22s ease,opacity .22s ease}
+  html.scrolldown #stepbar{transform:translateY(140%);opacity:0;pointer-events:none}
+  /* keyboard open: nothing sticky or fixed may cover the box you are typing in */
+  html[data-tab="settings"] #stepbar,html[data-tab="library"] #stepbar{display:none!important}
+  html.kbd #bnav,html.kbd #stepbar,html.kbd #pasteBar,html.kbd #newBar{display:none!important}
+  html.kbd .stage{position:relative!important;top:auto!important}
+  html.kbd .app{padding-bottom:24px!important}
+  html.kbd #toast{bottom:16px!important}
+  #toast{max-width:calc(100vw - 32px)}
+  /* reel studio: the video preview leaves room for the controls; "reset position" sits on the preview instead of taking a row */
+  .rleft #rvCv{max-height:40vh!important}
+  .rleft .rstage{padding:8px}
+  .rleft .rpos{position:absolute;right:8px;bottom:12px;margin:0;padding:0;background:none;border:0;z-index:2}
+  .rleft .rpos small{display:none}
+  .rleft .rpos .btn{min-height:32px!important;padding:4px 10px!important;font-size:12px!important;opacity:.85}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -774,7 +819,7 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <button type="button" class="btn" id="hNextBtn">▶</button>
         </div>
         <div class="fld"><span data-i18n="hViewLbl"></span><div class="seg full" id="hView"><button type="button" data-hv="core" data-i18n="hViewCore"></button><button type="button" data-hv="full" data-i18n="hViewFull"></button></div></div>
-        <div class="row">
+        <div class="chkrow">
           <label class="chk"><input type="checkbox" id="hArabic" checked> <span data-i18n="arShowLbl"></span></label>
           <label class="chk"><input type="checkbox" id="hLesson" checked> <span data-i18n="hLessonLbl"></span></label>
           <label class="chk"><input type="checkbox" id="hSahih" checked> <span data-i18n="hOnlySahih"></span></label>
@@ -802,7 +847,7 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
           <button type="button" class="btn" id="aGetBtn" data-i18n="hGet"></button>
           <button type="button" class="btn" id="aNextBtn">▶</button>
         </div>
-        <div class="row" style="align-items:center"><label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="arShowLbl"></span></label><button type="button" class="btn sm" id="aLessonBtn" data-i18n="hLessonBtn"></button></div>
+        <div class="chkrow"><label class="chk"><input type="checkbox" id="aArabic" checked> <span data-i18n="arShowLbl"></span></label><button type="button" class="btn sm" id="aLessonBtn" data-i18n="hLessonBtn"></button></div>
         <span class="status hidden" id="aStatus" style="margin-top:8px"><span class="spin"></span><span data-i18n="loading"></span></span>
         <div class="meta hidden" id="aMeta"></div>
       </div>
@@ -995,12 +1040,13 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
         <p class="note" data-i18n="verNote"></p>
       </div>
       <div class="sect" id="voiceSect"><h4><span data-i18n="vcTitle"></span><small>Cartesia AI</small></h4>
-        <label class="fld"><span data-i18n="vcKey"></span><input type="password" id="vcKey" placeholder="sk_car_..." autocomplete="off"></label>
+        <label class="fld"><span data-i18n="vcKey"></span><span class="row" style="gap:6px;flex-wrap:nowrap"><input type="password" id="vcKey" placeholder="sk_car_..." autocomplete="off" spellcheck="false" autocapitalize="off" style="flex:1;min-width:0"><button type="button" class="btn" id="vcKeyShow" aria-label="show">👁️</button></span></label>
         <div class="grid2">
           <label class="fld"><span data-i18n="vcModel"></span><select id="vcModel"><option value="sonic-3">sonic-3</option><option value="sonic-3.5">sonic-3.5</option><option value="sonic-3.6">sonic-3.6</option><option value="sonic-latest">sonic-latest</option></select></label>
           <label class="fld"><span><span data-i18n="vcSpeed"></span>: <b id="vcSpeedV"></b></span><input type="range" id="vcSpeed" min="0.7" max="1.3" step="0.05"></label>
         </div>
-        <b class="vclh" data-i18n="vcList"></b>
+        <div class="vchead"><b class="vclh" data-i18n="vcList"></b><button type="button" class="btn sm primary" id="vcFetch" data-i18n="vcFetch"></button></div>
+        <small class="note" id="vcState" style="display:block;margin:0 0 8px"></small>
         <div class="lib" id="vcList"></div>
         <div class="vcadd"><input type="text" id="vcName" data-i18n-ph="vcNamePh"><input type="text" id="vcId" placeholder="Voice ID" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" id="vcAdd" data-i18n="vcAddBtn"></button></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn" id="vcTest" data-i18n="vcTest"></button><span class="status hidden" id="vcStatus"><span class="spin"></span><span data-i18n="loading"></span></span></div>
@@ -1099,7 +1145,8 @@ details:not(.sect)>summary{font-size:14px!important;color:var(--muted)}
       <div class="sect">
         <h4 data-i18n="rSize"></h4>
         <div class="seg full" id="rvRatio"><button type="button" data-r="9:16">📱 9:16</button><button type="button" data-r="4:5">4:5</button><button type="button" data-r="1:1">1:1</button><button type="button" data-r="16:9">16:9</button></div>
-        <div class="seg full" id="rvLayout" style="margin-top:8px"><button type="button" data-l="fill" data-i18n="rFill"></button><button type="button" data-l="frame" data-i18n="rFrame"></button></div>
+        <div class="seg full" id="rvLayout" style="margin-top:8px"><button type="button" data-l="scene" data-i18n="rScene"></button><button type="button" data-l="fill" data-i18n="rFill"></button><button type="button" data-l="frame" data-i18n="rFrame"></button></div>
+        <div id="rvSceneBox" class="hidden"><small class="note" data-i18n="rSceneNote" style="display:block;margin:8px 0 6px"></small><div class="rscenes" id="rvScenes"></div></div>
         <h4 style="margin-top:14px" data-i18n="rLen"></h4>
         <div class="seg full" id="rvDur"><button type="button" data-d="auto" data-i18n="rDurAuto"></button><button type="button" data-d="10">10s</button><button type="button" data-d="15">15s</button><button type="button" data-d="30">30s</button><button type="button" data-d="60">60s</button></div>
         <small class="note" id="rvDurInfo" style="display:block;margin-top:6px"></small>
@@ -1255,7 +1302,7 @@ const T = {
   cardText:'Card text',smartPaste:'📋 Smart paste',clear:'Clear',saveLib:'⭐ Save',fHeading:'Heading (small top line)',fArabic:'Arabic text (optional)',fText:'Main text',hlHint:'Highlight: select words and press ⭐ below, or put * around them (e.g. *patience*). Enter = new line.',fRef:'Reference / author',fNote:'Extra line (optional)',
   sacredWarn:'This text came from a hadith/Quran source. Edit only to fix layout — do not change its meaning. The full text and reference are kept for the caption.',
   sHadith:'📖 Hadith',sAyah:'🕋 Quran ayah',sAi:'✨ AI writer',sTools:'🛠️ AI text tools',
-  hTitle:'Collect a hadith',hBook:'Book',hNum:'Number',hToday:'📅 Today’s hadith',hRandom:'🎲 Random',hGet:'Get',hWithArabic:'Include Arabic',hOnlySahih:'Only Sahih/Hasan (where graded)',hShowGrade:'Show grade in reference',
+  hTitle:'Collect a hadith',hBook:'Book',hNum:'Number',hToday:'📅 Today’s hadith',hRandom:'🎲 Random',hGet:'Get',hWithArabic:'Include Arabic',hOnlySahih:'Sahih/Hasan only',hShowGrade:'Show grade',
   hMatn:'🔎 Key statement only (verbatim, AI)',hFull:'↺ Full text',loading:'Loading…',
   aTitle:'Collect a Quran ayah',aRef:'Surah:Ayah',aTrans:'Bengali translation',aToday:'📅 Today’s ayah',
   aiTitle:'🤖 Tell the AI what to write',aiType:'Type',aiLen:'Length',lenShort:'Short',lenMed:'Medium',lenLong:'Long',aiTopic:'What do you want to post today?',aiTopicPh:'e.g. Today I want a post about patience in hard times, for young people…',aiGen:'✨ 3 card-text options',aiWorking:'AI is working…',
@@ -1365,7 +1412,7 @@ const T = {
   cardText:'কার্ডের লেখা',smartPaste:'📋 স্মার্ট পেস্ট',clear:'মুছুন',saveLib:'⭐ সংরক্ষণ',fHeading:'শিরোনাম (উপরের ছোট লাইন)',fArabic:'আরবি লেখা (ঐচ্ছিক)',fText:'মূল লেখা',hlHint:'হাইলাইট: শব্দ সিলেক্ট করে নিচের ⭐ চাপুন, অথবা দুই পাশে * দিন (যেমন *ধৈর্য*)। নতুন লাইন = Enter।',fRef:'রেফারেন্স / লেখক',fNote:'অতিরিক্ত লাইন (ঐচ্ছিক)',
   sacredWarn:'এই লেখাটি হাদিস/কুরআনের উৎস থেকে এসেছে। শুধু সাজানোর প্রয়োজনে সম্পাদনা করুন — অর্থ পরিবর্তন করবেন না। পূর্ণ লেখা ও রেফারেন্স ক্যাপশনের জন্য সংরক্ষিত আছে।',
   sHadith:'📖 হাদিস',sAyah:'🕋 কুরআনের আয়াত',sAi:'✨ AI লেখক',sTools:'🛠️ AI টুলস',
-  hTitle:'হাদিস সংগ্রহ',hBook:'গ্রন্থ',hNum:'নম্বর',hToday:'📅 আজকের হাদিস',hRandom:'🎲 র‍্যান্ডম',hGet:'আনুন',hWithArabic:'আরবি সহ',hOnlySahih:'শুধু সহিহ/হাসান (যেখানে মান দেওয়া আছে)',hShowGrade:'রেফারেন্সে মান দেখান',
+  hTitle:'হাদিস সংগ্রহ',hBook:'গ্রন্থ',hNum:'নম্বর',hToday:'📅 আজকের হাদিস',hRandom:'🎲 র‍্যান্ডম',hGet:'আনুন',hWithArabic:'আরবি সহ',hOnlySahih:'সহিহ/হাসান',hShowGrade:'মান দেখান',
   hMatn:'🔎 শুধু মূল বক্তব্য (হুবহু, AI)',hFull:'↺ পূর্ণ লেখা',loading:'আনা হচ্ছে…',
   aTitle:'কুরআনের আয়াত সংগ্রহ',aRef:'সূরা:আয়াত',aTrans:'বাংলা অনুবাদ',aToday:'📅 আজকের আয়াত',
   aiTitle:'🤖 AI-কে বলুন কী লিখতে হবে',aiType:'ধরন',aiLen:'দৈর্ঘ্য',lenShort:'ছোট',lenMed:'মাঝারি',lenLong:'বড়',aiTopic:'আজকে কী নিয়ে পোস্ট দিতে চান?',aiTopicPh:'যেমন: কঠিন সময়ে ধৈর্য ধরা নিয়ে তরুণদের জন্য একটি পোস্ট লিখো…',aiGen:'✨ কার্ডের ৩টি বিকল্প লেখা',aiWorking:'AI কাজ করছে…',
@@ -1671,7 +1718,7 @@ function drawItem0(ctx, it, bx, y, RA, align){
   if(it.bg){ ctx.save(); if(RA){ RA.line(ctx, RA.k, bx + it.w / 2, y + it.h / 2, { k: it.k, bg: true, x: bx, w: it.w, h: it.h }); RA.word(ctx, RA.wk); } ctx.fillStyle = it.bg; rr(ctx, bx, y, it.w, it.h, it.radius != null ? it.radius : it.fs * 0.2); ctx.fill(); ctx.restore(); }
   ctx.font = fontStr(it.fs, it.weight, it.fam);
   const innerW = it.w - 2 * it.padX, inX = bx + it.padX;
-  const shadowOn = () => { if(it.shadow){ ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = it.fs * 0.2; ctx.shadowOffsetY = it.fs * 0.04; } };
+  const shadowOn = () => { if(it.shadow){ ctx.shadowColor = it.shadowCol || 'rgba(0,0,0,.55)'; ctx.shadowBlur = it.fs * 0.2; ctx.shadowOffsetY = it.fs * 0.04; } };
   const shadowOff = () => { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; };
   it.lay.lines.forEach((ln, i) => {
     const lx = align === 'center' ? inX + (innerW - ln.w) / 2 : align === 'right' ? inX + innerW - ln.w : inX;
@@ -1721,10 +1768,60 @@ function drawStack(ctx, st, x, y, w, align){
   st.items.forEach(it => {
     if(isFree(it)){ const p = posOf(it.k), W = C.W, H = C.H;
       const bx = clamp(p.x * W - it.w / 2, -it.w * 0.3, W - it.w * 0.7), by = clamp(p.y * H - it.h / 2, -it.h * 0.3, H - it.h * 0.7);
-      drawItem(ctx, it, bx, by, it.w, it.align || align); return; }
-    cy += it.gapB; drawItem(ctx, it, x, cy, w, it.align || align); cy += it.h;
+      autoInk(ctx, it, bx, by, it.w); drawItem(ctx, it, bx, by, it.w, it.align || align); return; }
+    cy += it.gapB; autoInk(ctx, it, x, cy, w); drawItem(ctx, it, x, cy, w, it.align || align); cy += it.h;
   });
   return cy;
+}
+/* ================= 👁 auto contrast — every line is checked against what is really drawn behind it =================
+   A colour that would not read (dark on dark, light on light — e.g. a light palette on a night template, or a dark scene in a reel)
+   is moved lighter or darker until it reads clearly; the shadow follows the ink (dark ink gets a soft light halo, never a muddy dark one). */
+function parseCol(c){ c = String(c || '').trim(); let m;
+  if(c[0] === '#'){ const q = hexRgb(c); return [q[0], q[1], q[2], 1]; }
+  if((m = c.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+)(%?))?/i))) return [+m[1], +m[2], +m[3], m[4] == null ? 1 : m[5] ? +m[4] / 100 : +m[4]];
+  return null; }
+const linC = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const relL = c => 0.2126 * linC(c[0]) + 0.7152 * linC(c[1]) + 0.0722 * linC(c[2]);
+const cRatio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const toHex = c => '#' + c.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+function inkSample(ctx, x, y, w, h){
+  if(C.tainted && hasImg()) return null;
+  try{
+    const m = ctx.getTransform(), cw = ctx.canvas.width, ch = ctx.canvas.height;
+    let X = Math.round(x * m.a + m.e), Y = Math.round(y * m.d + m.f), W = Math.round(w * m.a), H = Math.round(h * m.d);
+    if(X < 0){ W += X; X = 0; } if(Y < 0){ H += Y; Y = 0; } W = Math.min(W, cw - X); H = Math.min(H, ch - Y); if(W < 3 || H < 3) return null;
+    const d = ctx.getImageData(X, Y, W, H).data, step = Math.max(1, Math.floor(Math.sqrt(W * H / 2500)));
+    let n = 0, r = 0, g = 0, b = 0; const Ls = [];
+    for(let yy = 0; yy < H; yy += step) for(let xx = 0; xx < W; xx += step){ const i = (yy * W + xx) * 4; if(d[i + 3] < 128) continue; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; Ls.push(relL([d[i], d[i + 1], d[i + 2]])); }
+    if(n < 8) return null;
+    Ls.sort((a, b2) => a - b2);
+    return { rgb:[r / n, g / n, b / n], L:relL([r / n, g / n, b / n]), lo:Ls[Math.floor(n * 0.12)], hi:Ls[Math.floor(n * 0.88)] };
+  }catch(e){ return null; }
+}
+/* move one colour until it reads on that background: keeps its hue where it can, plain white / near-black as the last step */
+function inkFix(col, bg, minOk, want){
+  const c = parseCol(col); if(!c) return col;
+  const eff = c[3] >= 1 ? c : [c[0] * c[3] + bg.rgb[0] * (1 - c[3]), c[1] * c[3] + bg.rgb[1] * (1 - c[3]), c[2] * c[3] + bg.rgb[2] * (1 - c[3])];
+  const light = cRatio(1, bg.L) >= cRatio(0, bg.L), worst = light ? bg.hi : bg.lo;
+  const ok = L => cRatio(L, bg.L) >= want && cRatio(L, worst) >= Math.min(want, 2.2);
+  if(cRatio(relL(eff), bg.L) >= minOk && cRatio(relL(eff), worst) >= 1.8) return col;
+  const hex = toHex(c), a = Math.max(c[3], 0.92), out = h => a >= 1 ? h : hexA(h, a);
+  for(const p of [0.7, 0.85, 0.93]){ const h = shade(hex, light ? p : -p); if(ok(relL(hexRgb(h)))) return out(h); }
+  return out(light ? '#ffffff' : '#141414');
+}
+const INK = { cache:new Map() };
+function autoInk(ctx, it, x, y, w){
+  if(!it || it.bg || it.type === 'pill' || it.type === 'bar' || !(it.h > 0) || !(w > 0)) return;
+  let bg = null, key = '';
+  if(REEL.on){ key = [it.k || it.type, RS.layout, RS.ratio, RS.scene || '', D().template, Math.floor((RS.t || 0) / 2)].join('|'); bg = INK.cache.get(key); }
+  if(!bg){ bg = inkSample(ctx, x, y, w, it.h); if(!bg) return; if(key){ if(INK.cache.size > 80) INK.cache.clear(); INK.cache.set(key, bg); } }
+  const small = it.k === 'ref' || it.k === 'note' || (it.size || 0) < 32 * (C.W ? Math.min(C.W, C.H) / 1080 : 1);
+  if(it.type === 'orn'){ it.color = inkFix(it.color, bg, 1.6, 2.4); return; }
+  it.color = inkFix(it.color, bg, small ? 3.2 : 3, 4.5);
+  if(it.hl && (it.hlMode || 'color') !== 'box') it.hl = inkFix(it.hl, bg, 2.4, 3.2);
+  const ink = parseCol(it.color), dark = ink && relL(ink) < 0.25;
+  if(dark){ it.shadowCol = 'rgba(255,255,255,.4)'; }
+  else if(bg.hi > 0.3 || cRatio(bg.hi, bg.lo) > 3){ it.shadow = true; it.shadowCol = 'rgba(0,0,0,.6)'; }   /* light ink over a busy / bright patch gets a soft dark shadow */
 }
 /* standard content (heading, arabic, ornament, text, reference, note) */
 function contentStack(ctx, u, maxW, maxH, o){
@@ -1958,6 +2055,21 @@ function tOverlay(ctx, W, H, u, land){
   const st = contentStack(ctx, u, box.w, box.h * 0.75, { tc: d.tc, hl: d.hl, headStyle: 'pill', headBg: d.accent, headColor: '#fff', refColor: d.hl, refPrefix: '— ', shadow: true });
   place(ctx, st, box, d.align, 'bottom');
   drawBrand(ctx, pad + 130 * u, H - pad - fh - 38 * u, W - 2 * pad - 130 * u, 64 * u, hexA('#ffffff', 0.8), 24 * u, 'left');
+}
+/* ---- 🌄 reel scene: a full-screen moving scene, no card frame — the words float in the middle, clear on any scene ---- */
+function tScene(ctx, W, H, u, land){
+  const d = DZ, a = (d.overlay == null ? 40 : d.overlay) / 100;
+  if(hasImg()) drawPhoto(ctx, 0, 0, W, H); else { ctx.fillStyle = '#0d1626'; ctx.fillRect(0, 0, W, H); }
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(0,0,0,.34)'); g.addColorStop(0.22, 'rgba(0,0,0,.12)'); g.addColorStop(0.5, 'rgba(0,0,0,' + (0.18 + 0.25 * a) + ')'); g.addColorStop(0.8, 'rgba(0,0,0,.16)'); g.addColorStop(1, 'rgba(0,0,0,.5)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const rg = ctx.createRadialGradient(W / 2, H * 0.5, 0, W / 2, H * 0.5, Math.max(W, H) * 0.5); rg.addColorStop(0, 'rgba(0,0,0,' + (0.12 + 0.3 * a) + ')'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  const fh = brandH(u), pad = (land ? 220 : 90) * u, top = Math.max(150 * u, (C.logoReserve || 0) + 30 * u), bottom = 150 * u + fh;
+  const box = { x: pad, y: top, w: W - 2 * pad, h: H - top - bottom, u };
+  const st = contentStack(ctx, u, box.w, box.h * (land ? 0.92 : 0.8), { tc: d.tc, hl: d.hl, headColor: d.hl, ac: '#ffffff', orn: MODE === 'islamic', ornColor: d.hl, refColor: d.hl, shadow: true });
+  place(ctx, st, box, 'center', 'middle');
+  drawBrand(ctx, pad, H - 105 * u - fh * 0.5, W - 2 * pad, fh, 'rgba(255,255,255,.9)', 24 * u, 'center');
 }
 /* ---- Islamic ---- */
 function archPath(ctx, x, y, w, h, ah){
@@ -2204,7 +2316,7 @@ function tStory(ctx, W, H, u, land){
   place(ctx, st, box, d.align, 'bottom');
   drawBrand(ctx, pad, H - pad * 0.55 - fh, W - 2 * pad, fh, hexA('#ffffff', 0.85), 24 * u, d.align === 'center' ? 'center' : 'left');
 }
-const TPLF = { storyg:tStory, storyi:tStory, pbm:tPbMorning, pbc:tPbCard, pbh:tPbHorizon, soft:tSoft, cine:tCine, paper:tPaper, split:tSplit, bold:tBold, frame:tFrame, overlay:tOverlay, arch:tArch, gold:tGold, night:tNight, pattern:tPattern, photoi:tPhotoI, minimal:tMinimal };
+const TPLF = { storyg:tStory, storyi:tStory, pbm:tPbMorning, pbc:tPbCard, pbh:tPbHorizon, soft:tSoft, cine:tCine, paper:tPaper, split:tSplit, bold:tBold, frame:tFrame, overlay:tOverlay, arch:tArch, gold:tGold, night:tNight, pattern:tPattern, photoi:tPhotoI, minimal:tMinimal, scene:tScene };
 const RATIOS = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
 function drawLogo(ctx, W, H, u){
   const im = C.logos[MODE], b = B(); if(!im) return;
@@ -2217,7 +2329,7 @@ function drawLogo(ctx, W, H, u){
 /* render into any canvas; opts.tpl / opts.ratio / opts.size for thumbnails */
 function renderTo(cv, opts){
   opts = opts || {};
-  const d = opts.tpl ? Object.assign({}, D(), TPLS[opts.tpl].def, { template: opts.tpl, textY: 0, thumb: true, headFont: TPLS[opts.tpl].def.headFont || '', hlStyle: TPLS[opts.tpl].def.hlStyle || '', hlFont: '' }) : D();
+  const d = opts.design ? opts.design : opts.tpl ? Object.assign({}, D(), TPLS[opts.tpl].def, { template: opts.tpl, textY: 0, thumb: true, headFont: TPLS[opts.tpl].def.headFont || '', hlStyle: TPLS[opts.tpl].def.hlStyle || '', hlFont: '' }) : D();
   const [W, H] = RATIOS[opts.ratio || d.ratio] || RATIOS['1:1'];
   C.W = W; C.H = H; C.rk = RATIOS[opts.ratio || d.ratio] ? (opts.ratio || d.ratio) : '1:1';
   const sc = opts.size ? opts.size / Math.max(W, H) : 1;
@@ -3024,13 +3136,13 @@ function renderLib(){
 }
 
 /* ================= 📚 used hadith & ayah — everything already posted, with date (from the never-repeat memory) ================= */
-Object.assign(T.en, { hViewLbl:'On the card', hViewCore:'📝 Summary (core words)', hViewFull:'📜 Full hadith', arShowLbl:'Show Arabic (small, above the Bangla)',
-  hLessonLbl:'💡 Add the lesson (AI)', hCoreBtn:'📝 Summary', hLessonBtn:'💡 Write the lesson (AI)', lessonPrefix:'Lesson: ',
+Object.assign(T.en, { hViewLbl:'On the card', hViewCore:'📝 Summary (core words)', hViewFull:'📜 Full hadith', arShowLbl:'Arabic',
+  hLessonLbl:'Lesson', hCoreBtn:'📝 Summary', hLessonBtn:'💡 Write the lesson (AI)', lessonPrefix:'Lesson: ',
   hCoreNote:'Summary drops the chain of narrators and the book cross-references and keeps only the core words (verbatim from the translation); “…” marks a cut. The full hadith with reference goes to the caption. The “Lesson” line is your page’s own words — that is your original effort for monetization.',
   usedTitle:'📚 Used hadith & ayah', usedAll:'All', usedH:'Hadith', usedA:'Ayah', usedCopy:'📋 Copy list', usedDl:'⬇ Download list (TXT)', usedEmpty:'No hadith or ayah has been posted yet.',
   usedNote:'Every hadith / ayah you saved as a picture, shared or made into a reel is listed here with its date — the app will not bring them again by itself. Sources: hadith — fawazahmed0/hadith-api (Bangla translation); Quran — api.alquran.cloud.', usedQuran:'Quran', usedCopied:'List copied' });
-Object.assign(T.bn, { hViewLbl:'কার্ডে কী দেখাবে', hViewCore:'📝 সারসংক্ষেপ (মূল কথা)', hViewFull:'📜 পুরো হাদিস', arShowLbl:'আরবি দেখান (ছোট করে, বাংলার উপরে)',
-  hLessonLbl:'💡 শিক্ষা যোগ করুন (AI)', hCoreBtn:'📝 সারসংক্ষেপ', hLessonBtn:'💡 শিক্ষা লিখুন (AI)', lessonPrefix:'শিক্ষা: ',
+Object.assign(T.bn, { hViewLbl:'কার্ডে কী দেখাবে', hViewCore:'📝 সারসংক্ষেপ (মূল কথা)', hViewFull:'📜 পুরো হাদিস', arShowLbl:'আরবি',
+  hLessonLbl:'শিক্ষা', hCoreBtn:'📝 সারসংক্ষেপ', hLessonBtn:'💡 শিক্ষা লিখুন (AI)', lessonPrefix:'শিক্ষা: ',
   hCoreNote:'সারসংক্ষেপে বর্ণনাকারীদের ধারা ও অন্য গ্রন্থের তালিকা বাদ দিয়ে শুধু মূল কথা (অনুবাদ থেকে হুবহু) কার্ডে বসে; কাটা হলে শেষে “…” থাকে। পুরো হাদিস রেফারেন্সসহ ক্যাপশনে যায়। “শিক্ষা” লাইনটা আপনার পেজের নিজের কথা — মনিটাইজেশনে এটাই আপনার নিজস্ব কাজ।',
   usedTitle:'📚 ব্যবহৃত হাদিস ও আয়াত', usedAll:'সব', usedH:'হাদিস', usedA:'আয়াত', usedCopy:'📋 তালিকা কপি', usedDl:'⬇ তালিকা ডাউনলোড (TXT)', usedEmpty:'এখনো কোনো হাদিস বা আয়াত পোস্ট করা হয়নি।',
   usedNote:'যে হাদিস/আয়াত দিয়ে ছবি সেভ, শেয়ার বা রিল বানানো হয়েছে, সেগুলো তারিখসহ এখানে থাকে — অ্যাপ এগুলো আর নিজে থেকে আনে না। উৎস: হাদিস — fawazahmed0/hadith-api (বাংলা অনুবাদ); কুরআন — api.alquran.cloud।', usedQuran:'কুরআন', usedCopied:'তালিকা কপি হয়েছে' });
@@ -4357,7 +4469,9 @@ function abgDraw2(k, t){
   }
 }
 function abgTick(t){ if(C.isrc !== 'anim') return; const k = abgKey(); abgPaint(k, t); AB.key = k; }
-function abgPaint(k, t){ abgDraw(k, t); abgDraw2(k, t); }
+/* the scenes were tuned so slowly that a 10-second reel looked like a still photo — time now runs 4× faster */
+const ABG_SPD = 4;
+function abgPaint(k, t){ abgDraw(k, t * ABG_SPD); abgDraw2(k, t * ABG_SPD); }
 /* live preview: the card keeps moving gently (about 20 fps), paused when the app is hidden or the reel studio is open */
 function abgLoop(){
   if(AB.raf) return;
@@ -4384,7 +4498,7 @@ function abgGridUi(){
 Object.assign(T.en, {
   reelBtn:'🎬 Reel', rTitle:'🎬 Reel Studio', rStyle:'This reel’s style', rRoll:'🎲 New style', rNew:'✓ new — never used', rUsed:'used before',
   rUniq:'Every reel gets a new camera move, text animation, effect and tone — and its own particle layout and music. The same video is never made twice.',
-  rSize:'📐 Video size', rFill:'Full screen', rFrame:'Card in middle', rLen:'⏱️ Length', rSound:'🎵 Sound', rVol:'Volume',
+  rSize:'📐 Video size', rScene:'🌄 Scene', rFill:'🃏 Full card', rFrame:'🖼 Card in middle', rSceneNote:'A gently moving scene fills the screen; the words come in one after another. 🎲 = a new scene for every reel.', rLen:'⏱️ Length', rSound:'🎵 Sound', rVol:'Volume',
   sSilent:'🔇 No sound', sPad:'🎹 Soft music', sNature:'🍃 Breeze & birds', sRain:'🌧️ Rain', sWaves:'🌊 Waves', sOwn:'📁 My file',
   nSilent:'Add music later inside Facebook (Reels → 🎵 music). That music is licensed, so it is the safest for monetization.',
   nSynth:'This sound is created by the app itself, new each time — no copyright problem.',
@@ -4401,7 +4515,7 @@ Object.assign(T.en, {
 Object.assign(T.bn, {
   reelBtn:'🎬 রিল', rTitle:'🎬 রিল স্টুডিও', rStyle:'এই রিলের স্টাইল', rRoll:'🎲 নতুন স্টাইল', rNew:'✓ নতুন — আগে ব্যবহার হয়নি', rUsed:'আগে ব্যবহৃত',
   rUniq:'প্রতিটা রিলে ক্যামেরার নড়াচড়া, লেখা আসার ধরন, ইফেক্ট ও রঙ নতুন হয় — কণার বিন্যাস ও মিউজিকও আলাদা। একই ভিডিও কখনো দুবার তৈরি হয় না।',
-  rSize:'📐 ভিডিওর মাপ', rFill:'পুরো স্ক্রিন জুড়ে', rFrame:'কার্ড মাঝখানে', rLen:'⏱️ দৈর্ঘ্য', rSound:'🎵 শব্দ', rVol:'ভলিউম',
+  rSize:'📐 ভিডিওর মাপ', rScene:'🌄 দৃশ্য', rFill:'🃏 পুরো কার্ড', rSceneNote:'পুরো স্ক্রিনে হালকা চলমান দৃশ্য, তার ওপর লেখাগুলো একটার পর একটা আসবে। 🎲 = প্রতিটা রিলে নতুন দৃশ্য।', rFrame:'কার্ড মাঝখানে', rLen:'⏱️ দৈর্ঘ্য', rSound:'🎵 শব্দ', rVol:'ভলিউম',
   sSilent:'🔇 শব্দ ছাড়া', sPad:'🎹 নরম সুর', sNature:'🍃 বাতাস ও পাখি', sRain:'🌧️ বৃষ্টি', sWaves:'🌊 ঢেউ', sOwn:'📁 নিজের ফাইল',
   nSilent:'পরে Facebook-এ রিল আপলোডের সময় 🎵 থেকে মিউজিক যোগ করুন — ওটা লাইসেন্স করা, তাই মনিটাইজেশনের জন্য সবচেয়ে নিরাপদ।',
   nSynth:'এই শব্দটা অ্যাপ নিজেই তৈরি করে, প্রতিবার নতুন — কোনো কপিরাইট সমস্যা নেই।',
@@ -4513,11 +4627,13 @@ const RGROUPS = ['cam', 'txt', 'txtH', 'txtA', 'txtR', 'fx', 'isl', 'grade', 'in
 const RG_TXT = ['txt', 'txtH', 'txtA', 'txtR'];
 const RS = Object.assign({ open:false, playing:false, t:0, t0:0, raf:0, recipe:null, nLines:1, nWords:1, audio:null, audioKey:'', audioJob:null,
   actx:null, src:null, gain:null, ownBuf:null, ownName:'', exporting:false, cancel:false, blob:null, url:'', name:'', cv:null, cardCv:null, bg:null, shadow:null, grain:null, parts:null, partsKey:'' },
-  { dur:10, durPref:'auto', pace:'mid', fps:30, voiceOn:false, vvol:100, duck:65, ratio:'9:16', layout:'fill', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
+  { dur:10, durPref:'auto', pace:'mid', fps:30, voiceOn:false, vvol:100, duck:65, ratio:'9:16', layout:'scene', scene:'auto', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
+if(!store.get('reel_scene_v1', false)){ RS.layout = 'scene'; RS.scene = 'auto'; store.set('reel_scene_v1', true); }
+if(!['scene', 'fill', 'frame'].includes(RS.layout)) RS.layout = 'scene';
 RS.fixed = RS.fixed || {}; if(RS.durPref !== 'auto') RS.durPref = +RS.durPref || 'auto'; RS.fps = RS.fps === 60 ? 60 : 30;
 const PACE = { slow:2.0, mid:2.6, fast:3.3 };
 const EXDIM = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
-function reelSavePrefs(){ store.set('reel_prefs', { voiceOn:RS.voiceOn, vvol:RS.vvol, duck:RS.duck, durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
+function reelSavePrefs(){ store.set('reel_prefs', { voiceOn:RS.voiceOn, vvol:RS.vvol, duck:RS.duck, durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, scene:RS.scene, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
 function reelSound(){ return RS.sound || (MODE === 'islamic' ? 'serene' : 'pad'); }
 function reelKey(r){ return [r.cam, r.txt, r.txtH, r.txtA, r.txtR, r.fx, r.isl, r.grade, r.intro].join('|'); }
 function reelHist(){ return store.get('reel_hist_' + MODE, []); }
@@ -4543,7 +4659,8 @@ function reelRoll(){
   RGROUPS.forEach(g => { if(!RX[g][best[g]]) best[g] = reelPool(g)[0]; });
   const q = rng(best.seed);
   best.dir = q() < 0.5 ? -1 : 1; best.spd = 0.82 + q() * 0.36; best.vig = 0.22 + q() * 0.22; best.grain = 0.025 + q() * 0.04; best.tone = q();
-  RS.recipe = best; RS.parts = null;
+  const sc = reelScenes().filter(k => !prev || k !== prev.scene); best.scene = sc[Math.floor(Math.random() * sc.length)] || reelScenes()[0];
+  RS.recipe = best; RS.parts = null; INK.cache.clear();
   reelUi(); reelRefresh(true);
 }
 function reelMarkUsed(){ if(!RS.recipe) return; const h = reelHist().filter(k => k !== reelKey(RS.recipe)); h.unshift(reelKey(RS.recipe)); store.set('reel_hist_' + MODE, h.slice(0, 20000)); }
@@ -4788,6 +4905,16 @@ function reelCard(cv, ratio, size){
   const [W, H] = RATIOS[ratio], r = RS.recipe;
   Object.assign(REEL, { on:true, k:0, wk:0, fxDone:false, W, H, u:Math.min(W, H) / 1080, sc:size / Math.max(W, H), pre:null });
   REEL.cam = r ? RX.cam[r.cam].f(ease(RS.t / RS.dur), RS.t * r.spd, r.dir) : null;
+  if(RS.layout === 'scene'){
+    const keepImg = { isrc:C.isrc, img:C.img, panX:C.panX, panY:C.panY, zoom:C.zoom, tainted:C.tainted }, b = B(), keepB = { pos:b.logoPos, dx:b.logoDX, dy:b.logoDY };
+    C.isrc = 'anim'; C.img = REEL.counting ? reelSceneCv() : reelScenePaint(reelSceneKey(), RS.t + ((r && r.seed) || 0) % 97); C.panX = C.panY = 0; C.zoom = 100; C.tainted = false;
+    b.logoPos = 'tc'; b.logoDX = 0; b.logoDY = 0.035;   /* logo always top-centre, clear of the edge */
+    try{ renderTo(cv, { ratio, size, design:reelSceneDesign() }); } finally {
+      Object.assign(C, keepImg); b.logoPos = keepB.pos; b.logoDX = keepB.dx; b.logoDY = keepB.dy;
+      REEL.hit = { regions:C.regions, blockCy:C.blockCy, W, H, ratio };
+      REEL.on = false; C.regions = keep.regions; C.pmax = keep.pmax; C.textFs = keep.textFs; C.logoReserve = keep.lr; C.blockCy = keep.bcy; }
+    return;
+  }
   if(C.isrc === 'anim' && !REEL.counting) abgTick(RS.t + 3);
   try{ renderTo(cv, { ratio, size }); } finally {
     REEL.hit = { regions:C.regions, blockCy:C.blockCy, W, H, ratio };
@@ -4798,7 +4925,21 @@ function reelCount(){
   REEL.meta = []; REEL.wmap = []; REEL.wcount = []; REEL.cur = 0; REEL.counting = true;
   try{ reelCard(c, reelCardRatio(), 360); } finally { REEL.counting = false; }
   RS.nLines = Math.max(1, REEL.k); RS.nWords = Math.max(1, REEL.wk); RS.t = t; reelSchedule(); }
-function reelCardRatio(){ return RS.layout === 'fill' ? RS.ratio : D().ratio; }
+function reelCardRatio(){ return RS.layout === 'frame' ? D().ratio : RS.ratio; }
+const SCENES_ISL = ['nightMosque', 'noorSky', 'moonSea', 'lanterns', 'dawnMist', 'lake', 'leaves', 'mihrab', 'desert', 'fireflies', 'milkyWay', 'lightFall', 'rain', 'goldGeo', 'maroon'];
+const SCENES_GEN = ['dawnMist', 'lake', 'leaves', 'noorSky', 'fireflies', 'rain', 'desert', 'lightFall'];
+function reelScenes(){ return (MODE === 'islamic' ? SCENES_ISL : SCENES_GEN).filter(k => ABG[k]); }
+function reelSceneKey(){ const L2 = reelScenes(); if(RS.scene && RS.scene !== 'auto' && L2.includes(RS.scene)) return RS.scene; const r = RS.recipe; return r && L2.includes(r.scene) ? r.scene : L2[0]; }
+const SCN = { cv:null };
+function reelSceneCv(){ if(!SCN.cv){ const c = document.createElement('canvas'); c.width = 720; c.height = 1280;
+  Object.defineProperty(c, 'naturalWidth', { get(){ return this.width; } }); Object.defineProperty(c, 'naturalHeight', { get(){ return this.height; } }); SCN.cv = c; } return SCN.cv; }
+/* paint one moment of a scene into its own canvas (the card's moving background keeps its own) */
+function reelScenePaint(k, t, cv){ const keep = AB.cv; AB.cv = cv || reelSceneCv(); try{ abgPaint(k, t); } finally { AB.cv = keep; } return cv || reelSceneCv(); }
+/* the card's own words, fonts and sizes — but white text with gold highlight, which reads on every scene */
+function reelSceneDesign(){
+  const d = D(), gold = MODE === 'islamic' ? '#f3d27a' : '#ffd166';
+  return Object.assign({}, d, { template:'scene', tc:'#ffffff', hl:gold, hlStyle:d.hlStyle === 'box' || d.hlStyle === 'marker' ? 'color' : (d.hlStyle || 'color'), hcol:'', acol:'', rcol:'', ncol:'', bcol:'', overlay:40, align:'center' });
+}
 function reelFramed(){ return RS.layout === 'frame'; }
 function grainPat(ctx){
   if(!RS.grain){ const g = document.createElement('canvas'); g.width = g.height = 160; const gx = g.getContext('2d'), id = gx.createImageData(160, 160);
@@ -4833,8 +4974,8 @@ function reelCompose(ctx, OW, OH){
   if(!reelFramed()){
     reelCard(RS.cardCv, RS.ratio, Math.max(OW, OH));
     RS.map = { x:0, y:0, s:OW / REEL.hit.W, hit:REEL.hit };
-    if(!hasImg() && r){ const c = RX.cam[r.cam].f(ease(t / d), t * r.spd, r.dir), s = 1 + (c.s - 1) * 0.5 + 0.012;
-      ctx.save(); ctx.translate(OW / 2 + c.x * OW * 0.4, OH / 2 + c.y * OH * 0.4); if(c.r) ctx.rotate(c.r * 0.5); ctx.scale(s, s); ctx.drawImage(RS.cardCv, -OW / 2, -OH / 2, OW, OH); ctx.restore(); }
+    if(RS.layout !== 'scene' && !hasImg() && r){ const c = RX.cam[r.cam].f(ease(t / d), t * r.spd, r.dir), s = 1 + (c.s - 1) * 0.12 + 0.003;
+      ctx.save(); ctx.translate(OW / 2 + c.x * OW * 0.06, OH / 2 + c.y * OH * 0.06); if(c.r) ctx.rotate(c.r * 0.15); ctx.scale(s, s); ctx.drawImage(RS.cardCv, -OW / 2, -OH / 2, OW, OH); ctx.restore(); }
     else ctx.drawImage(RS.cardCv, 0, 0, OW, OH);
   } else {
     reelPrep(OW, OH); const b = RS.box, bz = 1.06 + 0.08 * ease(t / d);
@@ -5063,6 +5204,7 @@ function reelUi(){
   $('rvCode').textContent = '#' + r.seed.toString(36).toUpperCase().slice(-5);
   document.querySelectorAll('#rvRatio [data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === RS.ratio));
   document.querySelectorAll('#rvLayout [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === RS.layout));
+  reelScenesUi();
   document.querySelectorAll('#rvDur [data-d]').forEach(b => b.classList.toggle('on', b.dataset.d === String(RS.durPref)));
   document.querySelectorAll('#rvPace [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === RS.pace));
   document.querySelectorAll('#rvFps [data-f]').forEach(b => b.classList.toggle('on', +b.dataset.f === RS.fps));
@@ -5078,6 +5220,17 @@ function reelUi(){
   $('rvSoundNote').textContent = t(snd === 'silent' ? 'nSilent' : snd === 'own' ? 'nOwn' : 'nSynth') + (['serene', 'hum', 'ney', 'dua'].includes(snd) ? ' ' + t('nIsl') : '');
   $('rvManualBox').innerHTML = reelGroups().map(g => '<div class="fld"><span>' + t(RG_LBL[g]) + '</span><div class="qchips">' +
     reelChip(t('rAuto'), !RS.fixed[g], 'data-g="' + g + '" data-v=""') + reelPool(g).map(k => reelChip(L(RX[g][k].n), RS.fixed[g] === k, 'data-g="' + g + '" data-v="' + k + '"')).join('') + '</div></div>').join('');
+}
+function reelScenesUi(){
+  const box = $('rvSceneBox'); if(!box) return; box.classList.toggle('hidden', RS.layout !== 'scene'); if(RS.layout !== 'scene') return;
+  const list = ['auto'].concat(reelScenes()), cur = RS.scene && list.includes(RS.scene) ? RS.scene : 'auto', strip = $('rvScenes');
+  if(strip.dataset.mode !== MODE){ strip.dataset.mode = MODE; strip.innerHTML = '';
+    list.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rscene'; b.dataset.sc = k;
+      if(k === 'auto'){ const i = document.createElement('i'); i.textContent = '🎲'; b.appendChild(i); }
+      else { const c = document.createElement('canvas'); c.width = 54; c.height = 96; b.appendChild(c); const tmp = document.createElement('canvas'); tmp.width = 720; tmp.height = 1280;
+        Object.defineProperty(tmp, 'naturalWidth', { get(){ return 720; } }); reelScenePaint(k, 9, tmp); c.getContext('2d').drawImage(tmp, 0, 0, 54, 96); }
+      const sp = document.createElement('span'); b.appendChild(sp); strip.appendChild(b); }); }
+  strip.querySelectorAll('.rscene').forEach(b => { const k = b.dataset.sc; b.classList.toggle('on', k === cur); b.querySelector('span').textContent = k === 'auto' ? t('rAuto') : L(ABG[k].n); });
 }
 function reelOpen(){
   if(RS.open) return;
@@ -5265,7 +5418,8 @@ function reelWire(){
   $('rvMake').addEventListener('click', reelExport);
   $('rvCancel').addEventListener('click', () => { RS.cancel = true; });
   $('rvRatio').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if(!b) return; RS.ratio = b.dataset.r; reelSavePrefs(); reelUi(); reelRefresh(true); });
-  $('rvLayout').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(!b) return; RS.layout = b.dataset.l; reelSavePrefs(); reelUi(); reelRefresh(true); });
+  $('rvLayout').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(!b) return; RS.layout = b.dataset.l; RS.bg = null; INK.cache.clear(); reelSavePrefs(); reelUi(); reelRefresh(true); });
+  $('rvScenes').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if(!b) return; RS.scene = b.dataset.sc; if(RS.scene === 'auto' && RS.recipe){ const sc = reelScenes(); RS.recipe.scene = sc[Math.floor(Math.random() * sc.length)]; } INK.cache.clear(); reelSavePrefs(); reelScenesUi(); reelRefresh(true); if(!RS.playing) reelPlay(true); });
   $('rvDur').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(!b) return; RS.durPref = b.dataset.d === 'auto' ? 'auto' : +b.dataset.d; reelSavePrefs(); reelRefresh(true); reelUi(); });
   $('rvPace').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(!b) return; RS.pace = b.dataset.p; reelSavePrefs(); reelRefresh(true); reelUi(); });
   $('rvFps').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if(!b) return; RS.fps = +b.dataset.f === 60 ? 60 : 30; reelSavePrefs(); reelUi(); });
@@ -5332,6 +5486,10 @@ function bnavWire(){
 Object.assign(T.en, { vcTitle:'🎙️ Voice (text-to-speech)', vcKey:'Cartesia API key', vcModel:'Model', vcSpeed:'Speed', vcList:'Saved voices', vcNamePh:'Name (e.g. My voice)', vcAddBtn:'+ Add',
   vcTest:'▶ Test the selected voice', vcUse:'Use', vcDel:'Delete', vcEmpty:'No voice saved yet — add a name and the Voice ID from play.cartesia.ai (Voices → your voice → copy ID).',
   vcNote:'The key stays only on this phone. Add as many voices as you like (e.g. your cloned voice); the one marked ✓ is used in reels.', vcAdded:'Voice saved', vcNeed:'Add the Cartesia API key and a voice in Settings first',
+  vcFetch:'📥 Get my voice list', vcNoKey:'Write the Cartesia API key above first', vcNoVoice:'No voice chosen — tap “📥 Get my voice list” in Settings and pick one',
+  vcBadKey:'The Cartesia key is wrong or expired — copy it again from play.cartesia.ai → API Keys', vcFetching:'Getting your voices…',
+  vcGot:'✓ {a} of your own voices + {b} Bangla voices saved. Tap “Use” to choose.', vcGotNone:'No voices found on this account — make / clone a voice at play.cartesia.ai, then tap again.',
+  vcNet:'Could not reach Cartesia — check the internet', vcMine:'mine', vcPub:'Bangla', vcKeySaved:'✓ key saved',
   vcFail:'Voice could not be made: ', vcCors:'This browser blocked the voice request — use the Android app (it works there).',
   rvVoiceT:'🎙️ Voice-over', rvVoiceOn:'Read the card aloud (Cartesia voice)', rvVVol:'Voice volume', rvDuck:'Music goes down while the voice speaks',
   rvVoiceGen:'🔄 Make the voice again', rvVoiceSet:'⚙ Voices', rvVoiceNote:'Heading, text, reference and lesson are read one after another; each line appears when it is spoken, and the length follows the voice.',
@@ -5342,6 +5500,10 @@ Object.assign(T.en, { vcTitle:'🎙️ Voice (text-to-speech)', vcKey:'Cartesia 
 Object.assign(T.bn, { vcTitle:'🎙️ ভয়েস (লেখা থেকে কণ্ঠ)', vcKey:'Cartesia API কী', vcModel:'মডেল', vcSpeed:'গতি', vcList:'সেভ করা ভয়েস', vcNamePh:'নাম (যেমন: আমার কণ্ঠ)', vcAddBtn:'+ যোগ',
   vcTest:'▶ বাছাই করা ভয়েস শুনুন', vcUse:'ব্যবহার', vcDel:'মুছুন', vcEmpty:'এখনো কোনো ভয়েস সেভ হয়নি — নাম আর play.cartesia.ai থেকে Voice ID (Voices → আপনার ভয়েস → ID কপি) দিয়ে যোগ করুন।',
   vcNote:'কী শুধু এই ফোনেই থাকে। যত খুশি ভয়েস যোগ করুন (যেমন নিজের ক্লোন করা কণ্ঠ); ✓ চিহ্ন দেওয়াটা রিলে ব্যবহার হবে।', vcAdded:'ভয়েস সেভ হয়েছে', vcNeed:'আগে সেটিংসে Cartesia API কী ও একটি ভয়েস যোগ করুন',
+  vcFetch:'📥 ভয়েস তালিকা আনুন', vcNoKey:'আগে উপরে Cartesia API কী লিখুন', vcNoVoice:'কোনো ভয়েস বাছা নেই — সেটিংসে “📥 ভয়েস তালিকা আনুন” চাপুন, তারপর একটা বেছে নিন',
+  vcBadKey:'Cartesia কী ভুল বা মেয়াদ শেষ — play.cartesia.ai → API Keys থেকে আবার কপি করুন', vcFetching:'ভয়েসের তালিকা আনা হচ্ছে…',
+  vcGot:'✓ নিজের {a}টি ভয়েস + {b}টি বাংলা ভয়েস সেভ হয়েছে। “ব্যবহার” চেপে বেছে নিন।', vcGotNone:'এই অ্যাকাউন্টে কোনো ভয়েস পাওয়া যায়নি — play.cartesia.ai-তে ভয়েস বানিয়ে / ক্লোন করে আবার চাপুন।',
+  vcNet:'Cartesia-তে পৌঁছানো যায়নি — ইন্টারনেট দেখুন', vcMine:'নিজের', vcPub:'বাংলা', vcKeySaved:'✓ কী সেভ হয়েছে',
   vcFail:'ভয়েস তৈরি হয়নি: ', vcCors:'এই ব্রাউজার ভয়েসের অনুরোধ আটকে দিয়েছে — অ্যান্ড্রয়েড অ্যাপ থেকে ব্যবহার করুন (সেখানে কাজ করে)।',
   rvVoiceT:'🎙️ ভয়েস ওভার', rvVoiceOn:'কার্ডের লেখা কণ্ঠে পড়ে শোনাও (Cartesia)', rvVVol:'ভয়েসের ভলিউম', rvDuck:'ভয়েস চলার সময় মিউজিক কতটা কমবে',
   rvVoiceGen:'🔄 ভয়েস আবার তৈরি', rvVoiceSet:'⚙ ভয়েস তালিকা', rvVoiceNote:'শিরোনাম, মূল লেখা, রেফারেন্স ও শিক্ষা একটার পর একটা পড়া হয়; যে লাইন পড়া হচ্ছে ঠিক তখনই সেটা পর্দায় আসে, আর ভিডিওর দৈর্ঘ্য ভয়েস অনুযায়ী হয়।',
@@ -5349,34 +5511,78 @@ Object.assign(T.bn, { vcTitle:'🎙️ ভয়েস (লেখা থেক�
   verTitle:'ℹ️ অ্যাপ ভার্সন ও আপডেট', verWeb:'অ্যাপের (পেজ) ভার্সন', verApp:'অ্যান্ড্রয়েড অ্যাপ বিল্ড', verCheck:'🔄 আপডেট আছে কিনা দেখুন', verApk:'⬇ সর্বশেষ APK',
   verNote:'পেজের আপডেট প্রতিবার অ্যাপ খুললেই নিজে থেকে আসে। নতুন অ্যান্ড্রয়েড বিল্ড এলে অ্যাপের ভেতরেই জানাবে ও পুরোনোটার উপর বসে যাবে (একই সিগনেচার কী) — আপনার কাজ থেকে যাবে।',
   verLatest:'✓ আপনি সর্বশেষ ভার্সনে আছেন', verNew:'নতুন বিল্ড এসেছে: {v}', verOffline:'দেখা গেল না — ইন্টারনেট আছে তো?', verWebOnly:'ব্রাউজারে চলছে — পেজ সবসময় সর্বশেষ।' });
-const WEB_VER = '2.1 (v20)';
+const WEB_VER = '2.2 (v21)';
 const VC = { key:store.get('vc_key', ''), model:store.get('vc_model', 'sonic-3'), speed:+store.get('vc_speed', 1) || 1, voices:store.get('vc_voices', []), sel:store.get('vc_sel', '') };
 const VC_BUF = new Map();
 function vcSave(){ store.set('vc_key', VC.key); store.set('vc_model', VC.model); store.set('vc_speed', VC.speed); store.set('vc_voices', VC.voices); store.set('vc_sel', VC.sel); }
 function vcCur(){ return VC.voices.find(v => v.id === VC.sel) || VC.voices[0] || null; }
 const b64ToAb = b => { const s2 = atob(b), u = new Uint8Array(s2.length); for(let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u.buffer; };
+/* the key exactly as Cartesia wants it: no spaces / line breaks / quotes / "Bearer " that come along when it is pasted */
+const vcCleanKey = k => String(k || '').replace(/^\s*(bearer|authorization:?)\s+/i, '').replace(/[\s"'`]+/g, '');
+VC.key = vcCleanKey(VC.key);
+/* one call to the Cartesia API — through the Android app's native HTTP when available (no browser blocking), else fetch */
+async function cartesiaReq(path, method, body, binary){
+  if(!VC.key) throw friendly(t('vcNoKey'));
+  const C2 = window.Capacitor, NH = C2 && C2.isNativePlatform && C2.isNativePlatform() && C2.Plugins && C2.Plugins.CapacitorHttp;
+  for(const ver of ['2026-08-14', '2025-04-16']){
+    const headers = { 'Authorization':'Bearer ' + VC.key, 'X-API-Key':VC.key, 'Cartesia-Version':ver };
+    if(body) headers['Content-Type'] = 'application/json';
+    let status = 0, data = null, msg = '';
+    try{
+      if(NH){
+        const r = await NH.request({ url:'https://api.cartesia.ai' + path, method, headers, data:body || undefined, responseType:binary ? 'arraybuffer' : 'json', connectTimeout:30000, readTimeout:90000 });
+        status = r.status;
+        if(status >= 200 && status < 300) data = binary ? (typeof r.data === 'string' ? b64ToAb(r.data) : r.data) : (typeof r.data === 'string' ? JSON.parse(r.data || '{}') : r.data);
+        else msg = typeof r.data === 'string' ? r.data : JSON.stringify(r.data || '');
+      } else {
+        const r = await fetch('https://api.cartesia.ai' + path, { method, headers, body:body ? JSON.stringify(body) : undefined });
+        status = r.status;
+        if(r.ok) data = binary ? await r.arrayBuffer() : await r.json(); else msg = await r.text().catch(() => '');
+      }
+    }catch(e){ if(e && e.friendly) throw e; throw friendly(NH ? t('vcNet') : t('vcCors')); }
+    if(data) return data;
+    if(status === 400 && /version/i.test(msg)) continue;
+    if(status === 401 || status === 403) throw friendly(t('vcBadKey'));
+    let m = msg; try{ const j = JSON.parse(msg); m = j.message || j.error || j.detail || msg; }catch(e){}
+    const e = new Error('Cartesia ' + status + ': ' + String(m).slice(0, 160)); e.status = status; throw e;
+  }
+  throw new Error('Cartesia: version');
+}
 async function cartesiaBytes(text, voiceId){
   const body = { model_id:VC.model, transcript:text, voice:{ mode:'id', id:voiceId }, output_format:{ container:'wav', encoding:'pcm_s16le', sample_rate:44100 }, language:'bn' };
   if(VC.speed && Math.abs(VC.speed - 1) > 0.01) body.generation_config = { speed:VC.speed };
-  const C2 = window.Capacitor, NH = C2 && C2.isNativePlatform && C2.isNativePlatform() && C2.Plugins && C2.Plugins.CapacitorHttp;
-  for(const ver of ['2026-08-14', '2025-04-16']){
-    const headers = { 'Authorization':'Bearer ' + VC.key, 'X-API-Key':VC.key, 'Cartesia-Version':ver, 'Content-Type':'application/json' };
-    let status = 0, ab = null, msg = '';
-    if(NH){
-      const r = await NH.request({ url:'https://api.cartesia.ai/tts/bytes', method:'POST', headers, data:body, responseType:'arraybuffer', connectTimeout:30000, readTimeout:90000 });
-      status = r.status; if(status === 200) ab = typeof r.data === 'string' ? b64ToAb(r.data) : r.data; else msg = typeof r.data === 'string' ? r.data : JSON.stringify(r.data || '');
-    } else {
-      let r; try{ r = await fetch('https://api.cartesia.ai/tts/bytes', { method:'POST', headers, body:JSON.stringify(body) }); }catch(e){ throw friendly(t('vcCors')); }
-      status = r.status; if(r.ok) ab = await r.arrayBuffer(); else msg = await r.text().catch(() => '');
-    }
-    if(ab) return ab;
-    if(status === 400 && /version/i.test(msg)) continue;
-    const e = new Error('HTTP ' + status + ' ' + String(msg).slice(0, 160)); e.status = status; throw e;
-  }
-  throw new Error('version');
+  try{ return await cartesiaReq('/tts/bytes', 'POST', body, true); }
+  catch(e){ if(e.status === 400 && body.generation_config && /generation_config|speed/i.test(e.message)){ delete body.generation_config; return cartesiaReq('/tts/bytes', 'POST', body, true); } throw e; }
+}
+/* 📥 bring every voice of this account (and the Bangla voices from Cartesia's library) and keep them in the list */
+async function vcFetchVoices(quiet){
+  const st = $('vcState'), say = (m, ok) => { if(st){ st.textContent = m; st.style.color = ok === false ? 'var(--danger)' : ok ? 'var(--ok)' : ''; } };
+  const k = $('vcKey') ? vcCleanKey($('vcKey').value) : VC.key; if(k && k !== VC.key){ VC.key = k; vcSave(); }
+  if(!VC.key){ say(t('vcNoKey'), false); if(!quiet) toast(t('vcNoKey')); if($('vcKey')) $('vcKey').focus(); return false; }
+  say(t('vcFetching')); const btn = $('vcFetch'); if(btn) btn.disabled = true;
+  try{
+    const page = async q => { const out = []; let after = '';
+      for(let i = 0; i < 6; i++){ const j = await cartesiaReq('/voices?limit=100' + q + (after ? '&starting_after=' + encodeURIComponent(after) : ''), 'GET');
+        const arr = Array.isArray(j) ? j : (j && j.data) || []; out.push(...arr);
+        if(Array.isArray(j) || !j.has_more || !arr.length) break; after = arr[arr.length - 1].id; }
+      return out; };
+    const mine = (await page('&is_owner=true')).filter(v => v && v.id);
+    let pub = []; try{ pub = (await page('')).filter(v => v && v.id && !v.is_owner && /^bn/i.test(v.language || '')); }catch(e){}
+    const keep = new Map(VC.voices.map(v => [v.id, v]));
+    mine.forEach(v => keep.set(v.id, Object.assign({}, keep.get(v.id) || {}, { id:v.id, name:(keep.get(v.id) || {}).name || v.name || 'Voice', mine:1 })));
+    pub.forEach(v => { if(!keep.has(v.id)) keep.set(v.id, { id:v.id, name:v.name || 'Voice', pub:1 }); });
+    VC.voices = Array.from(keep.values()).sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0));
+    if(!VC.sel || !VC.voices.some(v => v.id === VC.sel)) VC.sel = (VC.voices.find(v => v.mine) || VC.voices[0] || {}).id || '';
+    vcSave(); vcListUi(); reelVoiceUi();
+    if(!mine.length && !pub.length){ say(t('vcGotNone'), false); return false; }
+    say(t('vcGot').replace('{a}', bnN(mine.length)).replace('{b}', bnN(pub.length)), true); if(!quiet) toast(t('vcGot').replace('{a}', bnN(mine.length)).replace('{b}', bnN(pub.length)));
+    return true;
+  }catch(e){ console.warn(e); say('✖ ' + aiErr(e), false); if(!quiet) toast(aiErr(e)); return false; }
+  finally{ if(btn) btn.disabled = false; }
 }
 async function vcSpeak(text){
-  const v = vcCur(); if(!VC.key || !v) throw friendly(t('vcNeed'));
+  if(!VC.key) throw friendly(t('vcNoKey'));
+  const v = vcCur(); if(!v) throw friendly(t('vcNoVoice'));
   const key = [v.id, VC.model, VC.speed, text].join('|'); if(VC_BUF.has(key)) return VC_BUF.get(key);
   const ab = await cartesiaBytes(text, v.id);
   const buf = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(ab);
@@ -5397,7 +5603,7 @@ function reelVoiceWanted(){ return !!(RS.voiceOn && VC.key && vcCur()); }
 function reelVoiceReady(){ return !!(reelVoiceWanted() && RS.voice && RS.voice.key === reelVoiceKey() && RS.voice.segs.length); }
 let VC_JOB = null;
 async function reelVoiceMake(force){
-  if(!reelVoiceWanted()){ if(force) toast(t('vcNeed')); return false; }
+  if(!reelVoiceWanted()){ if(force && RS.voiceOn) toast(!VC.key ? t('vcNoKey') : t('vcNoVoice')); return false; }
   const key = reelVoiceKey(); if(RS.voice && RS.voice.key === key) return true;
   if(VC_JOB && VC_JOB.key === key) return VC_JOB.p;
   const job = { key }; VC_JOB = job;
@@ -5464,7 +5670,7 @@ function vcListUi(){
   const box = $('vcList'); if(!box) return; box.innerHTML = ''; const cur = vcCur();
   if(!VC.voices.length){ const p2 = document.createElement('p'); p2.className = 'note'; p2.textContent = t('vcEmpty'); box.appendChild(p2); return; }
   VC.voices.forEach(v => { const r = document.createElement('div'); r.className = 'vci' + (cur && cur.id === v.id ? ' on' : '');
-    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = (cur && cur.id === v.id ? '✓ ' : '') + v.name; const sm = document.createElement('small'); sm.textContent = v.id; d.append(b, sm);
+    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = (cur && cur.id === v.id ? '✓ ' : '') + v.name; if(v.mine || v.pub){ const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = v.mine ? t('vcMine') : t('vcPub'); b.appendChild(tg); } const sm = document.createElement('small'); sm.textContent = v.id; d.append(b, sm);
     const use = document.createElement('button'); use.type = 'button'; use.className = 'btn sm'; use.textContent = t('vcUse'); use.addEventListener('click', () => { VC.sel = v.id; vcSave(); vcListUi(); reelVoiceUi(); });
     const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm'; del.textContent = '🗑'; del.title = t('vcDel'); del.addEventListener('click', () => { if(!confirm(t('vcDel') + ': ' + v.name + '?')) return; VC.voices = VC.voices.filter(x => x.id !== v.id); if(VC.sel === v.id) VC.sel = (VC.voices[0] || {}).id || ''; vcSave(); vcListUi(); reelVoiceUi(); });
     r.append(d, use, del); box.appendChild(r); });
@@ -5472,7 +5678,13 @@ function vcListUi(){
 let VC_PLAY = null;
 function voiceWire(){
   $('vcKey').value = VC.key; $('vcModel').value = VC.model; $('vcSpeed').value = VC.speed; $('vcSpeedV').textContent = VC.speed.toFixed(2) + '×';
-  $('vcKey').addEventListener('change', e => { VC.key = e.target.value.trim(); vcSave(); reelVoiceUi(); });
+  /* the key is kept the moment it is typed or pasted — no need to leave the box first */
+  const keyIn = () => { const k = vcCleanKey($('vcKey').value); if(k === VC.key) return; VC.key = k; vcSave(); VC_BUF.clear(); reelVoiceUi(); const st = $('vcState'); if(st && k){ st.textContent = t('vcKeySaved'); st.style.color = 'var(--ok)'; } };
+  $('vcKey').addEventListener('input', keyIn); $('vcKey').addEventListener('change', keyIn);
+  $('vcKey').addEventListener('paste', () => setTimeout(() => { keyIn(); if(VC.key && !VC.voices.length) vcFetchVoices(true); }, 50));
+  $('vcKeyShow').addEventListener('click', () => { const k = $('vcKey'); k.type = k.type === 'password' ? 'text' : 'password'; });
+  $('vcFetch').addEventListener('click', () => vcFetchVoices(false));
+  if(VC.key && !VC.voices.length) setTimeout(() => vcFetchVoices(true), 1500);
   $('vcModel').addEventListener('change', e => { VC.model = e.target.value; vcSave(); });
   $('vcSpeed').addEventListener('input', e => { VC.speed = +e.target.value; $('vcSpeedV').textContent = VC.speed.toFixed(2) + '×'; });
   $('vcSpeed').addEventListener('change', vcSave);
@@ -5480,15 +5692,16 @@ function voiceWire(){
     if(!id || id.length < 8){ $('vcId').focus(); return; }
     const ex = VC.voices.find(v => v.id === id); if(ex) ex.name = name || ex.name; else VC.voices.push({ name:name || ('Voice ' + (VC.voices.length + 1)), id });
     if(!VC.sel) VC.sel = id; vcSave(); $('vcName').value = ''; $('vcId').value = ''; vcListUi(); reelVoiceUi(); toast(t('vcAdded')); });
-  $('vcTest').addEventListener('click', async () => { busy('vcStatus', true);
-    try{ const buf = await vcSpeak('আসসালামু আলাইকুম। এটি আমার কণ্ঠের একটি পরীক্ষা।');
+  $('vcTest').addEventListener('click', async () => { keyIn(); busy('vcStatus', true);
+    try{ if(!VC.key) throw friendly(t('vcNoKey')); if(!vcCur()){ await vcFetchVoices(true); if(!vcCur()) throw friendly(t('vcNoVoice')); }
+      const buf = await vcSpeak('আসসালামু আলাইকুম। এটি আমার কণ্ঠের একটি পরীক্ষা।');
       if(VC_PLAY) try{ VC_PLAY.stop(); }catch(e){}
       if(!RS.actx) RS.actx = new (window.AudioContext || window.webkitAudioContext)(); await RS.actx.resume();
       const s2 = RS.actx.createBufferSource(); s2.buffer = buf; s2.connect(RS.actx.destination); s2.start(); VC_PLAY = s2; }
     catch(e){ toast(t('vcFail') + aiErr(e)); } finally{ busy('vcStatus', false); } });
   vcListUi();
   $('rvVoiceOn').addEventListener('change', e => { RS.voiceOn = e.target.checked; reelSavePrefs();
-    if(RS.voiceOn && !(VC.key && vcCur())){ toast(t('vcNeed')); }
+    if(RS.voiceOn && !(VC.key && vcCur())){ toast(!VC.key ? t('vcNoKey') : t('vcNoVoice')); }
     RS.audio = null; RS.audioKey = ''; reelVoiceUi();
     if(RS.voiceOn) reelVoiceMake(true); else { reelRefresh(true); reelUi(); } });
   $('rvVoiceList').addEventListener('click', e => { const b = e.target.closest('[data-vid]'); if(!b) return; VC.sel = b.dataset.vid; vcSave(); vcListUi(); reelVoiceUi(); reelVoiceMake(true); });
@@ -5677,6 +5890,44 @@ MEM.load().then(startApp, startApp);
     labels(); mirrorMono();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 0)); else setTimeout(start, 0);
+})();
+</script>
+<script id="v4js">
+/* ===== v4 phone behaviour: the keyboard never hides the box you type in; the step bar makes room while you scroll ===== */
+(function(){
+  const root = document.documentElement, phone = () => matchMedia('(max-width:900px)').matches;
+  const touch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+  const isTyping = el => !!el && (el.tagName === 'TEXTAREA' || el.isContentEditable || (el.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|file|color|reset|image)$/i.test(el.type || '')));
+  const vh = () => (window.visualViewport ? visualViewport.height : window.innerHeight);
+  let base = vh(), baseW = window.innerWidth, kbd = false, shrunkSeen = false;
+  function setKbd(on){
+    if(on === kbd) return; kbd = on; root.classList.toggle('kbd', on); if(on) root.classList.remove('scrolldown');
+  }
+  function reveal(){ const el = document.activeElement; if(kbd && isTyping(el)) try{ el.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){ el.scrollIntoView(); } }
+  function onResize(){
+    if(window.innerWidth !== baseW){ baseW = window.innerWidth; base = vh(); shrunkSeen = false; }   /* rotated: start again */
+    const h = vh();
+    if(!isTyping(document.activeElement)){ if(h > base) base = h; shrunkSeen = false; setKbd(false); return; }
+    if(h < base * 0.8){ shrunkSeen = true; setKbd(phone()); reveal(); }
+    else if(shrunkSeen && h >= base * 0.92){ shrunkSeen = false; setKbd(false); }   /* keyboard closed with the back button, box still focused */
+  }
+  document.addEventListener('focusin', e => {
+    if(!isTyping(e.target)) return;
+    /* on a phone a focused text box means the keyboard is coming — make room at once */
+    if(phone() && touch) setKbd(true);
+    setTimeout(reveal, 320); setTimeout(onResize, 400);
+  });
+  document.addEventListener('focusout', () => { setTimeout(() => { if(!isTyping(document.activeElement)){ shrunkSeen = false; setKbd(false); } }, 150); });
+  (window.visualViewport || window).addEventListener('resize', onResize);
+  /* step bar: hide while scrolling down through the controls, back as soon as you scroll up */
+  let lastY = window.scrollY, acc = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, dy = y - lastY; lastY = y;
+    if(!phone() || kbd){ root.classList.remove('scrolldown'); return; }
+    acc = (acc > 0) === (dy > 0) ? acc + dy : dy;
+    if(y < 80 || acc < -24) root.classList.remove('scrolldown');
+    else if(acc > 36) root.classList.add('scrolldown');
+  }, { passive:true });
 })();
 </script>
 </body>
