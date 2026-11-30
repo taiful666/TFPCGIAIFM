@@ -1,0 +1,25 @@
+{
+  "appId": "com.taiful.tfpostmaker",
+  "appName": "TF Post Maker",
+  "webDir": "www",
+  "server": {
+    "url": "https://taiful666.github.io/TFPCGIAIFM/",
+    "allowNavigation": ["taiful666.github.io"],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0f3d2e",
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#0f3d2e",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
+}
