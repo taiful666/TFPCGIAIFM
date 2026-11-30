@@ -943,11 +943,11 @@ p.note,.hint,.keyhint,.sect>h4>small,.v3pagehead,.newrow,#installBanner{display:
       <div id="des-image" class="hidden">
       <div class="sect"><h4><span data-i18n="bgImage"></span></h4>
         <div class="seg full" id="imgSrcSeg">
-          <button type="button" data-isrc="none" data-i18n="iNone"></button>
+          <button type="button" data-isrc="anim" data-i18n="iAnim"></button>
           <button type="button" data-isrc="upload" data-i18n="iUpload"></button>
           <button type="button" data-isrc="ai" data-i18n="iAi"></button>
           <button type="button" data-isrc="link" data-i18n="iLink"></button>
-          <button type="button" data-isrc="anim" data-i18n="iAnim"></button>
+          <button type="button" data-isrc="none" data-i18n="iNone"></button>
         </div>
         <div id="abgBox" class="hidden" style="margin-top:10px"><p class="note" data-i18n="abgNote" style="margin:0 0 8px"></p><div class="abggrid" id="abgGrid"></div></div>
         <input type="file" id="imgFile" class="hidden" accept="image/png,image/jpeg,image/webp,image/gif">
@@ -1133,22 +1133,23 @@ p.note,.hint,.keyhint,.sect>h4>small,.v3pagehead,.newrow,#installBanner{display:
       <div class="sect rstyle">
         <h4><span><span data-i18n="rStyle"></span><span class="rcode" id="rvCode"></span></span><small id="rvNew"></small></h4>
         <div class="rtags" id="rvTags"></div>
+        <div id="rvManualBox"></div>
         <button type="button" class="btn primary big" id="rvRoll" data-i18n="rRoll"></button>
         <p class="note" data-i18n="rUniq"></p>
       </div>
       <div class="sect">
-        <h4 data-i18n="rSize"></h4>
-        <div class="seg full" id="rvRatio"><button type="button" data-r="9:16">📱 9:16</button><button type="button" data-r="4:5">4:5</button><button type="button" data-r="1:1">1:1</button><button type="button" data-r="16:9">16:9</button></div>
-        <div class="seg full" id="rvLayout" style="margin-top:8px"><button type="button" data-l="scene" data-i18n="rScene"></button><button type="button" data-l="fill" data-i18n="rFill"></button><button type="button" data-l="frame" data-i18n="rFrame"></button></div>
-        <div id="rvSceneBox" class="hidden"><small class="note" data-i18n="rSceneNote" style="display:block;margin:8px 0 6px"></small><div class="rscenes" id="rvScenes"></div></div>
-        <h4 style="margin-top:14px" data-i18n="rLen"></h4>
-        <div class="seg full" id="rvDur"><button type="button" data-d="auto" data-i18n="rDurAuto"></button><button type="button" data-d="10">10s</button><button type="button" data-d="15">15s</button><button type="button" data-d="30">30s</button><button type="button" data-d="60">60s</button></div>
+        <h4 data-i18n="rSetT"></h4>
+        <div class="rgrid">
+          <div class="rcell"><small data-i18n="rSize"></small><div class="seg full" id="rvRatio"><button type="button" data-r="9:16">📱 9:16 (রিলস)</button><button type="button" data-r="4:5">4:5</button><button type="button" data-r="1:1">1:1</button><button type="button" data-r="16:9">16:9</button></div></div>
+          <div class="rcell"><small data-i18n="rLayoutL"></small><div class="seg full" id="rvLayout"><button type="button" data-l="scene" data-i18n="rScene"></button><button type="button" data-l="fill" data-i18n="rFill"></button><button type="button" data-l="frame" data-i18n="rFrame"></button></div></div>
+          <div class="rcell hidden" id="rvSceneBox"><small data-i18n="rSceneL"></small><div class="rscenes" id="rvScenes"></div></div>
+          <div class="rcell"><small data-i18n="rLen"></small><div class="seg full" id="rvDur"><button type="button" data-d="auto" data-i18n="rDurAuto"></button><button type="button" data-d="10">10s</button><button type="button" data-d="15">15s</button><button type="button" data-d="30">30s</button><button type="button" data-d="60" data-i18n="rD60"></button><button type="button" data-d="90" data-i18n="rD90"></button><button type="button" data-d="120" data-i18n="rD120"></button></div></div>
+          <div class="rcell"><small data-i18n="rPace"></small><div class="seg full" id="rvPace"><button type="button" data-p="slow" data-i18n="rPaceSlow"></button><button type="button" data-p="mid" data-i18n="rPaceMid"></button><button type="button" data-p="fast" data-i18n="rPaceFast"></button></div></div>
+          <div class="rcell"><small data-i18n="rFps"></small><div class="seg full" id="rvFps"><button type="button" data-f="30" data-i18n="rFps30"></button><button type="button" data-f="60" data-i18n="rFps60"></button></div></div>
+        </div>
         <small class="note" id="rvDurInfo" style="display:block;margin-top:6px"></small>
-        <h4 style="margin-top:12px" data-i18n="rPace"></h4>
-        <div class="seg full" id="rvPace"><button type="button" data-p="slow" data-i18n="rPaceSlow"></button><button type="button" data-p="mid" data-i18n="rPaceMid"></button><button type="button" data-p="fast" data-i18n="rPaceFast"></button></div>
-        <h4 style="margin-top:12px" data-i18n="rFps"></h4>
-        <div class="seg full" id="rvFps"><button type="button" data-f="30" data-i18n="rFps30"></button><button type="button" data-f="60" data-i18n="rFps60"></button></div>
-        <label class="chk isl-only" style="margin-top:12px"><input type="checkbox" id="rvAr"> <span data-i18n="arShowLbl"></span></label>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="rvSafe"> <span data-i18n="rSafe"></span></label>
+        <label class="chk isl-only" style="margin-top:8px"><input type="checkbox" id="rvAr"> <span data-i18n="arShowLbl"></span></label>
       </div>
       <div class="sect">
         <h4 data-i18n="rSound"></h4>
@@ -1172,7 +1173,6 @@ p.note,.hint,.keyhint,.sect>h4>small,.v3pagehead,.newrow,#installBanner{display:
         </div>
         <p class="note" data-i18n="rvVoiceNote"></p>
       </div>
-      <details class="sect"><summary data-i18n="rManual"></summary><div id="rvManualBox"></div></details>
       <p class="note" data-i18n="rTip" style="text-align:center"></p>
     </div>
   </div>
@@ -1823,6 +1823,7 @@ function contentStack(ctx, u, maxW, maxH, o){
   const hf = d.headFont && BFONTS[d.headFont], headFam = hf ? hf.fam : BODY, headW = hf ? hf.w : 600, headK = hf && hf.w < 600 ? 1.15 : 1;
   const hlF = d.hlFont && BFONTS[d.hlFont] && d.hlFont !== d.bfont ? { fam: BFONTS[d.hlFont].fam, w: BFONTS[d.hlFont].w, scale: BFONTS[d.hlFont].w < 600 ? 1.08 : 1 } : null;
   const ts = d.tSize / 100, as = d.aSize / 100, hs = (d.hSize || 100) / 100, rs = (d.rSize || 100) / 100, ns = (d.nSize || 100) / 100, hasAr = MODE === 'islamic' && arShow() && !!norm(f.arabic);
+  const szc = reelSafe(); if(szc) maxH = Math.min(maxH, C.H - szc.t - szc.b - (C.logoReserve ? C.logoReserve - szc.t : 0) - 40 * u);
   let textMax = maxH * (hasAr ? 0.6 : 0.72), st;
   for(let pass = 0; pass < 4; pass++){
     const items = [];
@@ -1843,6 +1844,7 @@ function contentStack(ctx, u, maxW, maxH, o){
 function place(ctx, st, box, align, valign){
   if(MODE === 'islamic' && valign === 'top') valign = 'middle'; /* Islamic cards: the text block always sits in the middle (with or without Arabic) */
   const rsv = C.logoReserve || 0; if(rsv && box.y < rsv && valign !== 'bottom'){ box = Object.assign({}, box, { h: box.h - (rsv - box.y), y: rsv }); }
+  const sz = reelSafe(); if(sz){ const top = Math.max(box.y, sz.t + (rsv ? 0 : 10 * (box.u || 1))), bot = Math.min(box.y + box.h, C.H - sz.b - 20 * (box.u || 1)); if(bot - top > C.H * 0.3) box = Object.assign({}, box, { y: top, h: bot - top }); }
   let tot = 0, first = true;
   st.items.forEach(it => { if(isFree(it)) return; tot += (first ? 0 : it.gapB) + it.h; first = false; });
   const lead = (st.items.find(it => !isFree(it)) || {}).gapB || 0;
@@ -1868,6 +1870,7 @@ function drawBrand(ctx, x, y, w, h, color, size, align){
   const tx = fitOne(ctx, s, w - 2 * px), tw = ctx.measureText(tx).width, bw = tw + 2 * px;
   let lx = align === 'left' ? x : align === 'right' ? x + w - bw : x + (w - bw) / 2;
   const bpz = posOf('brand'); if(bpz){ lx = clamp(bpz.x * C.W - bw / 2, -bw * 0.3, C.W - bw * 0.7); y = clamp(bpz.y * C.H - h / 2, -h * 0.3, C.H - h * 0.7); }
+  else { const sz = reelSafe(); if(sz){ if(y + h > C.H - sz.b) y = C.H - sz.b - h; if(y < sz.t) y = sz.t; } }
   if(pill){
     const m = String(color).match(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/), rgb = m ? [+m[1], +m[2], +m[3]] : hexRgb(color);
     const ph = Math.min(h, size * 1.9), py = y + (h - ph) / 2, light = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 > 0.55;
@@ -2312,12 +2315,15 @@ function tStory(ctx, W, H, u, land){
 }
 const TPLF = { storyg:tStory, storyi:tStory, pbm:tPbMorning, pbc:tPbCard, pbh:tPbHorizon, soft:tSoft, cine:tCine, paper:tPaper, split:tSplit, bold:tBold, frame:tFrame, overlay:tOverlay, arch:tArch, gold:tGold, night:tNight, pattern:tPattern, photoi:tPhotoI, minimal:tMinimal, scene:tScene };
 const RATIOS = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
+/* Facebook Reels cover the top (~10%) and bottom (~16%) of a 9:16 video with their own buttons and caption */
+function reelSafe(){ return typeof REEL !== 'undefined' && REEL.on && REEL.safe ? REEL.safe : null; }
 function drawLogo(ctx, W, H, u){
   const im = C.logos[MODE], b = B(); if(!im) return;
   const iw = im.naturalWidth || 300, ih = im.naturalHeight || 300;
   const w = Math.min(W, H) * b.logoSize / 100, h = w * ih / iw, m = 34 * u, p = b.logoPos || 'tr';
   let x = p[1] === 'l' ? m : p[1] === 'r' ? W - m - w : (W - w) / 2, y = p[0] === 't' ? m : H - m - h;
   x = clamp(x + b.logoDX * W, -w * 0.5, W - w * 0.5); y = clamp(y + b.logoDY * H, -h * 0.5, H - h * 0.5);
+  const sz = reelSafe(); if(sz) y = clamp(y, sz.t, H - sz.b - h);
   ctx.drawImage(im, x, y, w, h); C.regions.push({ k: 'logo', x, y, w, h });
 }
 /* render into any canvas; opts.tpl / opts.ratio / opts.size for thumbnails */
@@ -2333,7 +2339,8 @@ function renderTo(cv, opts){
   const keep = C.regions; C.regions = [];
   DZ = d;
   C.logoReserve = 0;
-  if(!opts.tpl && C.logos[MODE] && (B().logoPos || 'tr') === 'tc'){ const im = C.logos[MODE], u0 = Math.min(W, H) / 1080, lw = Math.min(W, H) * B().logoSize / 100; C.logoReserve = 34 * u0 + lw * (im.naturalHeight || 1) / (im.naturalWidth || 1) + B().logoDY * H + 16 * u0; }
+  if(!opts.tpl && C.logos[MODE] && (B().logoPos || 'tr') === 'tc'){ const im = C.logos[MODE], u0 = Math.min(W, H) / 1080, lw = Math.min(W, H) * B().logoSize / 100; C.logoReserve = 34 * u0 + lw * (im.naturalHeight || 1) / (im.naturalWidth || 1) + B().logoDY * H + 16 * u0;
+    const sz = reelSafe(); if(sz) C.logoReserve = Math.max(34 * u0 + B().logoDY * H, sz.t) + lw * (im.naturalHeight || 1) / (im.naturalWidth || 1) + 16 * u0; }
   const u = Math.min(W, H) / 1080, land = W > H * 1.2;
   try{ (TPLF[d.template] || tSoft)(ctx, W, H, u, land); if(!opts.tpl){ drawWatermark(ctx, W, H, u); drawCredit(ctx, W, H, u); drawLogo(ctx, W, H, u); } }
   catch(e){ console.error(e); }
@@ -2582,7 +2589,7 @@ function setMode(m){
   C.undo = []; fillSelects(); buildPalettes(); buildElemRows(); buildGallery(); renderPresets(); if(HIST[m].last === null) HIST[m].last = snap(); histButtons(); syncFields(); syncDesign(); syncBrand(); loadLogo();
   showSrc(m === 'islamic' ? (S.srcI || 'hadith') : (S.srcG || 'quick'));
   $('capText').value = store.get('cap_' + m, ''); $('styleEx').value = getStyle(m); $('aiOpts').innerHTML = ''; qgBuildUi(); stBuildUi(); $('stOut').innerHTML = '';
-  if(store.get('abg_on_' + m, false)){ if(C.isrc !== 'anim') setImgSrc('anim', true); else { abgTick(abgNow()); updateImgUi(); } } else if(C.isrc === 'anim') setImgSrc('none');
+  if(store.get('abg_on_' + m, true)){ if(C.isrc !== 'anim') setImgSrc('anim', true); else { abgTick(abgNow()); updateImgUi(); } } else if(C.isrc === 'anim') setImgSrc('none');
   render();
 }
 const TAB_ALIAS = { story:['text','story'], hadith:['text','hadith'], ayah:['text','ayah'], image:['design','image'], brand:['design','brand'] };
@@ -2905,7 +2912,22 @@ function undoText(){ const s = C.undo.pop(); if(!s){ toast(t('tNothingPrev')); r
 /* turns pasted text into card fields. Understands the labelled answer that "📋 AI prompt" asks Gemini / ChatGPT for
    (শিরোনাম: / আরবি: / মূল কথা: / রেফারেন্স: / শেষ লাইন:), otherwise splits Arabic, heading, text and reference by itself */
 const PASTE_KEYS = { heading:/^(শিরোনাম|হেডিং|heading|title)\s*[:：]/i, arabic:/^(আরবি|arabic)\s*[:：]/i, text:/^(মূল\s*কথা|মূল\s*লেখা|লেখা|text|main)\s*[:：]/i, ref:/^(রেফারেন্স|সূত্র|reference|ref)\s*[:：]/i, note:/^(শেষ\s*লাইন|শিক্ষা|note|lesson)\s*[:：]/i };
+/* JSON answer from "📋 AI" (Gemini / ChatGPT) — keys in English or Bengali; "নেই" / "none" = empty */
+const PJ_KEYS = { heading:['heading','title','শিরোনাম'], arabic:['arabic','আরবি'], text:['text','main','body','মূল কথা','মূল_কথা','মূলকথা','লেখা'], ref:['ref','reference','source','রেফারেন্স','সূত্র'], note:['note','lesson','action','শেষ লাইন','শেষ_লাইন','শিক্ষা'], caption:['caption','ক্যাপশন'] };
+function parsePastedJson(s){
+  const a = s.indexOf('{'), b = s.lastIndexOf('}'); if(a < 0 || b <= a) return null;
+  let j; try{ j = JSON.parse(s.slice(a, b + 1)); }catch(e){ try{ j = JSON.parse(s.slice(a, b + 1).replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); }catch(e2){ return null; } }
+  if(!j || typeof j !== 'object' || Array.isArray(j)) return null;
+  const val = v => Array.isArray(v) ? v.map(x => String(x == null ? '' : x).trim()).filter(Boolean).join('\n') : v == null ? '' : String(v).trim();
+  const o = { heading:'', arabic:'', text:'', ref:'', note:'', caption:'' }; let hit = 0;
+  Object.keys(j).forEach(k0 => { const k1 = k0.trim().toLowerCase(); for(const k in PJ_KEYS){ if(PJ_KEYS[k].includes(k1)){ o[k] = val(j[k0]); hit++; break; } } });
+  if(!hit) return null;
+  Object.keys(o).forEach(k => { o[k] = o[k].replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/^["“]|["”]$/g, '').trim(); if(/^(নেই|none|null|n\/a|-|—)$/i.test(o[k])) o[k] = ''; });
+  return o;
+}
 function parsePasted(raw){
+  raw = String(raw || '').replace(/[\u200b\u200e\u200f\ufeff]/g, '').replace(/\u00a0/g, ' ');
+  const js = /^\s*(```(?:json)?\s*)?\{/i.test(raw) || /"(heading|text|শিরোনাম)"\s*:/.test(raw) ? parsePastedJson(raw) : null; if(js) return js;
   const s = String(raw || '').replace(/\r/g, '').replace(/^```\w*\n?|```$/gm, '').replace(/\*\*(.+?)\*\*/g, '*$1*').trim(); if(!s) return null;
   const lab = l => l.trim().replace(/^[-•>#\s]+/, '').replace(/^\*{1,2}([^*\n]{1,24}?)[:：]\*{0,2}\s*/, '$1: ').replace(/^\*{1,2}([^*\n]{1,24}?)\*{1,2}\s*[:：]\s*/, '$1: ');
   const lines = s.split('\n').map(lab);
@@ -2939,6 +2961,7 @@ function applyPasted(o){
   const out = { srcId:keepSrc ? f.srcId : '', heading:o.heading || (labelled ? f.heading : ''), arabic:o.arabic || (labelled ? f.arabic : ''), text:o.text, ref:o.ref || (labelled ? f.ref : ''), note:o.note || '' };
   const sacred = /বুখার|মুসলিম|তিরমি|দাউদ|নাসা|মাজাহ|সূরা|আয়াত|হাদিস/.test(out.ref);
   setFields(Object.assign(out, sacred ? { full: f.full || { text:out.text, arabic:out.arabic, ref:out.ref } } : {}), sacred ? (f.origin === 'hadith' || f.origin === 'ayah' ? f.origin : 'sacred') : 'manual');
+  if(norm(o.caption)) setCaption(String(o.caption).trim());
   return true;
 }
 async function smartPaste(){
@@ -2952,13 +2975,23 @@ async function aiCopyPrompt(){
   const f = F(), src = f.full || {}, body = norm(src.text || f.text), ar = norm(src.arabic || f.arabic), ref = norm(src.ref || f.ref);
   if(!body){ toast(t('tEmpty')); return; }
   const kind = f.origin === 'ayah' || /সূরা|আয়াত/.test(ref) ? 'কুরআনের আয়াত' : f.origin === 'hadith' || /হাদিস|বুখার|মুসলিম/.test(ref) ? 'হাদিস' : 'লেখা';
-  const p = 'নিচের ' + kind + ' থেকে একটা ফেসবুক ফটো-কার্ডের লেখা বানিয়ে দাও।\n' +
-    '- "মূল কথা": মানুষের মনে দাগ কাটে এমন ২–৪ লাইনের সারকথা, সহজ সুন্দর বাংলায়। অর্থ একটুও বদলাবে না, নিজের থেকে কিছু যোগ করবে না' + (kind === 'লেখা' ? '' : ' (হাদিস/আয়াতের বাণী হুবহু অর্থে থাকবে)') + '। সবচেয়ে গুরুত্বপূর্ণ ১–২টা শব্দ *তারকা* দিয়ে ঘিরে দাও।\n' +
-    '- "শিরোনাম": ২–৪ শব্দের ছোট লাইন (যেমন: আজকের হাদিস)।\n- "শেষ লাইন": এক লাইনের শিক্ষা/আহ্বান — না লাগলে "নেই"।\n' +
-    '- শুধু নিচের ফরম্যাটে উত্তর দাও, আর কিছু লিখবে না:\n\nশিরোনাম: …\nআরবি: ' + (ar ? '(নিচের আরবি হুবহু)' : 'নেই') + '\nমূল কথা: …\nরেফারেন্স: ' + (ref || '…') + '\nশেষ লাইন: …\n\n———\n' +
-    (ar ? 'আরবি: ' + ar + '\n' : '') + kind + ': ' + body + (ref ? '\nরেফারেন্স: ' + ref : '');
-  try{ await navigator.clipboard.writeText(p); }catch(e){ const ta = document.createElement('textarea'); ta.value = p; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e2){} ta.remove(); }
+  const sacred = kind !== 'লেখা';
+  const p = 'তুমি একটি বাংলা ফেসবুক পেজের রিলস (৯:১৬ খাড়া ভিডিও) লেখক। নিচের ' + kind + ' থেকে একটা ছোট ভিডিও-কার্ডের লেখা বানাও।\n' +
+    'লক্ষ্য: মানুষ স্ক্রল করতে করতে থেমে যাবে, ধীরে পড়বে, মন থেকে অনুভব করবে, আর আজকের দিনেই নিজের জীবনে (ঘুম থেকে ওঠা, কাজ-অফিস, পরিবার, সন্তান, রাগ, দুশ্চিন্তা, নামাজ, লেনদেন, মোবাইল ব্যবহার) কাজে লাগাতে পারবে।\n\n' +
+    'নিয়ম:\n' +
+    '- "heading": ২–৪ শব্দের ছোট শিরোনাম (যেমন: আজকের হাদিস, মনে রাখুন, একটু থামুন)।\n' +
+    '- "text": ভিডিওতে যে মূল লেখা ভেসে উঠবে — ৩ থেকে ৫টি ছোট লাইন, প্রতিটি লাইন ৫–৯ শব্দ, প্রতিটি লাইন আলাদা (লাইন ভাঙতে \\n)। প্রথম লাইনেই মন ছুঁয়ে যাওয়া কথা। সহজ, উষ্ণ, কথ্য-সুন্দর বাংলা।' + (sacred ? ' ' + kind + 'ের অর্থ একটুও বদলাবে না, নিজের থেকে কোনো কথা ' + kind + 'ের নামে যোগ করবে না।' : ' মূল অর্থ ঠিক রাখবে।') + ' সবচেয়ে গুরুত্বপূর্ণ ১–২টা শব্দ *তারকা* দিয়ে ঘিরে দাও।\n' +
+    '- "note": এক লাইনের (১২ শব্দের মধ্যে) দৈনন্দিন কাজের আহ্বান — আজ ঠিক কী করব (যেমন: আজ কাজ শুরুর আগে নিয়ত ঠিক করে নিন)।\n' +
+    '- "ref": ' + (ref ? 'হুবহু এটা: ' + ref : 'রেফারেন্স থাকলে হুবহু, না থাকলে ""') + '\n' +
+    '- "caption": ফেসবুক পোস্টের ক্যাপশন — ৩–৫ লাইন: একটা ছোট বাস্তব দৃশ্য বা অনুভূতি দিয়ে শুরু, মাঝখানে শিক্ষা, শেষে একটা আন্তরিক প্রশ্ন; শেষ লাইনে ৩টি বাংলা হ্যাশট্যাগ। "লাইক দিন / শেয়ার করুন / আমিন লিখুন" জাতীয় কথা লিখবে না।\n' +
+    '- আরবি লিখবে না (অ্যাপ নিজেই মূল আরবি বসাবে)। কোনো লেবেল ("শিরোনাম:" ইত্যাদি) মানের ভেতরে লিখবে না।\n\n' +
+    'উত্তর হবে শুধু এই JSON — আগে-পরে কোনো লেখা নয়:\n{"heading":"…","text":"…","note":"…","ref":"…","caption":"…"}\n\n———\n' +
+    (ar ? 'আরবি (শুধু বোঝার জন্য): ' + ar + '\n' : '') + kind + ': ' + body + (ref ? '\nরেফারেন্স: ' + ref : '');
+  let ok = true;
+  try{ await navigator.clipboard.writeText(p); }catch(e){ const ta = document.createElement('textarea'); ta.value = p; document.body.appendChild(ta); ta.select(); try{ ok = document.execCommand('copy'); }catch(e2){ ok = false; } ta.remove(); }
   toast(t('aiCopied'));
+  /* opens Gemini right away (the Gemini app on the phone, if installed) — paste, copy the answer, come back, tap 📥 */
+  if(ok) setTimeout(() => { try{ window.open('https://gemini.google.com/app', '_blank', 'noopener'); }catch(e){} }, 350);
 }
 
 /* ================= captions ================= */
@@ -4110,6 +4143,13 @@ function init(){
   /* pasting a labelled AI answer (or hadith + Arabic + reference) straight into the box sorts it into place by itself */
   $('f-text').addEventListener('paste', e => { const tx = (e.clipboardData || window.clipboardData).getData('text'); const o = parsePasted(tx);
     if(o && ('note' in o || norm(o.arabic) || norm(o.ref) || norm(o.heading))){ e.preventDefault(); if(applyPasted(o)) toast(t('pastedOk')); } });
+  /* Android keyboards (Gboard clipboard chip) paste without a "paste" event — catch a whole AI answer on input as well */
+  ['f-text', 'f-heading', 'f-arabic', 'f-ref', 'f-note'].forEach(id => { const el = $(id); if(!el) return;
+    el.addEventListener('input', () => { const v = el.value || ''; if(v.length < 20) return;
+      const labels = v.split('\n').filter(l => Object.values(PASTE_KEYS).some(re => re.test(l.trim().replace(/^[-•>#*\s]+/, '').replace(/\*+/g, '')))).length;
+      const looksJson = /\{[\s\S]*"(heading|text|শিরোনাম)"\s*:[\s\S]*\}/.test(v);
+      if(labels < 2 && !looksJson) return;
+      const o = parsePasted(v); if(o && applyPasted(o)) toast(t('pastedOk')); }); });
   $('hFullChk').addEventListener('change', e => { const v = e.target.checked ? 'full' : 'core'; store.set('h_view', v); hViewUi(); if(F().origin === 'hadith' && F().full) hadithShow(v); });
   $('saveLibBtn').addEventListener('click', addToLib);
   // hadith / ayah
@@ -4350,7 +4390,7 @@ function newPost(){
   Object.assign(F(), { heading:'', arabic:'', text:'', ref:'', note:'', credit:'', origin:'manual', full:null, srcId:'' });
   syncFields(); setCaption('');
   ['stOut', 'qgOut', 'aiOpts'].forEach(id => { const e = $(id); if(e) e.innerHTML = ''; });
-  if(C.isrc !== 'none') setImgSrc('none');
+  if(C.isrc !== 'anim') setImgSrc('anim', true);   /* a new post starts on the moving background again */
   saveSoon(); render(); showTab('text');
   $('newBar').classList.remove('hidden'); clearTimeout(newBarT); newBarT = setTimeout(() => $('newBar').classList.add('hidden'), 10000);
 }
@@ -4666,13 +4706,15 @@ const RGROUPS = ['cam', 'txt', 'txtH', 'txtA', 'txtR', 'fx', 'isl', 'grade', 'in
 const RG_TXT = ['txt', 'txtH', 'txtA', 'txtR'];
 const RS = Object.assign({ open:false, playing:false, t:0, t0:0, raf:0, recipe:null, nLines:1, nWords:1, audio:null, audioKey:'', audioJob:null,
   actx:null, src:null, gain:null, ownBuf:null, ownName:'', exporting:false, cancel:false, blob:null, url:'', name:'', cv:null, cardCv:null, bg:null, shadow:null, grain:null, parts:null, partsKey:'' },
-  { dur:10, durPref:'auto', pace:'mid', fps:30, voiceOn:false, vvol:100, duck:65, ratio:'9:16', layout:'scene', scene:'auto', sound:'', vol:70, ownOff:0, fixed:{} }, store.get('reel_prefs', {}));
+  { dur:10, durPref:'auto', pace:'mid', fps:30, voiceOn:false, vvol:100, duck:65, ratio:'9:16', layout:'scene', scene:'auto', sound:'', vol:70, ownOff:0, fixed:{}, safeOn:true }, store.get('reel_prefs', {}));
 if(!store.get('reel_scene_v1', false)){ RS.layout = 'scene'; RS.scene = 'auto'; store.set('reel_scene_v1', true); }
 if(!['scene', 'fill', 'frame'].includes(RS.layout)) RS.layout = 'scene';
 RS.fixed = RS.fixed || {}; if(RS.durPref !== 'auto') RS.durPref = +RS.durPref || 'auto'; RS.fps = RS.fps === 60 ? 60 : 30;
 const PACE = { slow:2.0, mid:2.6, fast:3.3 };
+Object.assign(T.bn, { rSetT:'⚙️ ভিডিও সেটিং', rLayoutL:'🖼️ কার্ড কীভাবে বসবে', rSceneL:'🌄 চলমান দৃশ্য', rStyleSel:'🎛️ স্টাইল বেছে দেখুন', rSoundSel:'🎵 আওয়াজ', rVoiceSel:'🎙️ ভয়েস', rSafe:'📱 ফেসবুক রিলসের নিরাপদ জায়গা (লোগো একটু নিচে, লেখা ক্যাপশনের উপরে)', rD60:'১ মিনিট', rD90:'দেড় মিনিট', rD120:'২ মিনিট' });
+Object.assign(T.en, { rSetT:'⚙️ Video settings', rLayoutL:'🖼️ Card layout', rSceneL:'🌄 Moving scene', rStyleSel:'🎛️ Try a style', rSoundSel:'🎵 Sound', rVoiceSel:'🎙️ Voice', rSafe:'📱 Facebook Reels safe area (logo a little lower, text above the caption)', rD60:'1 min', rD90:'1.5 min', rD120:'2 min' });
 const EXDIM = { '1:1':[1080,1080], '4:5':[1080,1350], '9:16':[1080,1920], '16:9':[1920,1080] };
-function reelSavePrefs(){ store.set('reel_prefs', { voiceOn:RS.voiceOn, vvol:RS.vvol, duck:RS.duck, durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, scene:RS.scene, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed }); }
+function reelSavePrefs(){ store.set('reel_prefs', { voiceOn:RS.voiceOn, vvol:RS.vvol, duck:RS.duck, durPref:RS.durPref, pace:RS.pace, fps:RS.fps, ratio:RS.ratio, layout:RS.layout, scene:RS.scene, sound:RS.sound, vol:RS.vol, ownOff:RS.ownOff, fixed:RS.fixed, safeOn:RS.safeOn }); }
 function reelSound(){ return RS.sound || (MODE === 'islamic' ? 'serene' : 'pad'); }
 function reelKey(r){ return [r.cam, r.txt, r.txtH, r.txtA, r.txtR, r.fx, r.isl, r.grade, r.intro].join('|'); }
 function reelHist(){ return store.get('reel_hist_' + MODE, []); }
@@ -4944,6 +4986,7 @@ function reelCard(cv, ratio, size){
   const [W, H] = RATIOS[ratio], r = RS.recipe;
   Object.assign(REEL, { on:true, k:0, wk:0, fxDone:false, W, H, u:Math.min(W, H) / 1080, sc:size / Math.max(W, H), pre:null });
   REEL.cam = r ? RX.cam[r.cam].f(ease(RS.t / RS.dur), RS.t * r.spd, r.dir) : null;
+  REEL.safe = RS.safeOn !== false && ratio === '9:16' && RS.layout !== 'frame' ? { t:Math.round(H * 0.10), b:Math.round(H * 0.16) } : null;
   if(RS.layout === 'scene'){
     const keepImg = { isrc:C.isrc, img:C.img, panX:C.panX, panY:C.panY, zoom:C.zoom, tainted:C.tainted }, b = B(), keepB = { pos:b.logoPos, dx:b.logoDX, dy:b.logoDY };
     C.isrc = 'anim'; C.img = REEL.counting ? reelSceneCv() : reelScenePaint(reelSceneKey(), RS.t + ((r && r.seed) || 0) % 97); C.panX = C.panY = 0; C.zoom = 100; C.tainted = false;
@@ -5248,6 +5291,7 @@ function reelUi(){
   document.querySelectorAll('#rvPace [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === RS.pace));
   document.querySelectorAll('#rvFps [data-f]').forEach(b => b.classList.toggle('on', +b.dataset.f === RS.fps));
   if($('rvAr')) $('rvAr').checked = arShow();
+  if($('rvSafe')) $('rvSafe').checked = RS.safeOn !== false;
   reelDurInfo();
   const snd = reelSound(), SND = MODE === 'islamic' ? [['serene', 'sSerene'], ['hum', 'sHum'], ['ney', 'sNey'], ['dua', 'sDua'], ['nature', 'sNature'], ['rain', 'sRain'], ['waves', 'sWaves'], ['pad', 'sPad'], ['silent', 'sSilent'], ['own', 'sOwn']]
     : [['pad', 'sPad'], ['serene', 'sSerene'], ['nature', 'sNature'], ['rain', 'sRain'], ['waves', 'sWaves'], ['silent', 'sSilent'], ['own', 'sOwn']];
@@ -5258,7 +5302,7 @@ function reelUi(){
   $('rvVol').value = RS.vol;
   $('rvSoundNote').textContent = t(snd === 'silent' ? 'nSilent' : snd === 'own' ? 'nOwn' : 'nSynth') + (['serene', 'hum', 'ney', 'dua'].includes(snd) ? ' ' + t('nIsl') : '');
   $('rvManualBox').innerHTML = reelGroups().map(g => '<div class="fld"><span>' + t(RG_LBL[g]) + '</span><div class="qchips">' +
-    reelChip(t('rAuto'), !RS.fixed[g], 'data-g="' + g + '" data-v=""') + reelPool(g).map(k => reelChip(L(RX[g][k].n), RS.fixed[g] === k, 'data-g="' + g + '" data-v="' + k + '"')).join('') + '</div></div>').join('');
+    reelChip(t('rAuto') + ' · ' + L(RX[g][r[g]].n), !RS.fixed[g], 'data-g="' + g + '" data-v=""') + reelPool(g).map(k => reelChip(L(RX[g][k].n), RS.fixed[g] === k, 'data-g="' + g + '" data-v="' + k + '"')).join('') + '</div></div>').join('');
 }
 function reelScenesUi(){
   const box = $('rvSceneBox'); if(!box) return; box.classList.toggle('hidden', RS.layout !== 'scene'); if(RS.layout !== 'scene') return;
@@ -5463,6 +5507,7 @@ function reelWire(){
   $('rvPace').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(!b) return; RS.pace = b.dataset.p; reelSavePrefs(); reelRefresh(true); reelUi(); });
   $('rvFps').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if(!b) return; RS.fps = +b.dataset.f === 60 ? 60 : 30; reelSavePrefs(); reelUi(); });
   $('rvAr').addEventListener('change', e => setArShow(e.target.checked));
+  $('rvSafe').addEventListener('change', e => { RS.safeOn = e.target.checked; RS.bg = null; INK.cache.clear(); reelSavePrefs(); reelRefresh(true); });
   $('rvSound').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if(!b) return; RS.sound = b.dataset.s; reelSavePrefs(); reelUi();
     if(RS.sound === 'own' && !RS.ownBuf) $('rvOwnFile').click(); else if(RS.playing){ RS.t0 = performance.now() - RS.t * 1000; reelPlayAudio(RS.t); } else reelAudio(); });
   $('rvOwnPick').addEventListener('click', () => $('rvOwnFile').click());
@@ -5775,7 +5820,7 @@ Object.assign(T.bn, { verAppS:'বিল্ড', verCheck:'🔄 আপডেট'
   nvCap:'ক্যাপশন', hNum:'নম্বর', todayS:'📅 আজ', fullS:'পুরো', textS:'লেখা', aiCopyS:'📋 AI', pasteS:'📥 পেস্ট',
   fTextPh:'মূল লেখা — *শব্দ* দিলে হাইলাইট', fHeadingPh:'শিরোনাম', fArabicPh:'আরবি', fRefPh:'রেফারেন্স', fNotePh:'শেষ লাইন',
   pasteHere:'লেখার ঘরে চেপে ধরে Paste করুন — নিজে থেকেই সাজিয়ে বসবে', pastedOk:'✓ সাজিয়ে বসানো হয়েছে',
-  aiCopied:'📋 কপি হয়েছে — Gemini/ChatGPT-এ পেস্ট করুন, উত্তর কপি করে এসে 📥 চাপুন' });
+  aiCopied:'📋 কপি হয়েছে — Gemini খুলছে: পেস্ট করে পাঠান, উত্তর কপি করে এসে 📥 চাপুন' });
 Object.assign(T.en, { verAppS:'build', verCheck:'🔄 Update', verApk:'⬇ APK', verWebOnly:'In browser', verLatest:'✓ Latest', vcFetch:'📥 Voice list', vcTest:'▶ Listen', vcManual:'+ Add by ID',
   vcKeySaved:'✓ Key saved', vcGot:'✓ {a} own + {b} Bangla voices', appLookS:'Language & theme', setDataS:'Backup', fullBackupS:'💾 Backup', fullRestoreS:'↩ Restore',
   memSaveS:'🧠 Save memory', memDriveS:'Drive/WhatsApp', memLoadS:'Load memory', resetS:'Reset', masterResetS:'Master reset', keepLibS:'Keep library & keys', installHow:'📲 Install',
@@ -5977,6 +6022,71 @@ MEM.load().then(startApp, startApp);
   /* step bar: hide while scrolling down through the controls, back as soon as you scroll up */
   let lastY = window.scrollY, acc = 0;
 
+})();
+</script>
+<script>
+/* ===== 📱 phone-first dropdowns — every long row of buttons in the reel studio (size, layout, scene, length, reading
+   speed, smoothness, style picks, sound, voice) and the background picker becomes one dropdown.
+   The original buttons stay (hidden) and do the work, so every setting stays connected exactly as before. ===== */
+(function(){
+'use strict';
+const css = document.createElement('style');
+css.textContent = [
+  '.dd-src{display:none!important}',
+  'select.ddsel{width:100%;height:46px;margin:0;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:12px;background-color:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:600;',
+  '  -webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);',
+  '  background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}',
+  'select.ddsel{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)!important;background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;padding-right:34px!important;height:46px!important}',
+  'select.ddsel:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}',
+  '.rgrid,#rvManualBox{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin:4px 0 2px}',
+  '.rgrid .rcell,#rvManualBox .fld{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}',
+  '.rgrid .rcell>small,#rvManualBox .fld>span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rgrid .rcell.hidden{display:none}',
+  '#rvManualBox{margin:6px 0 12px}',
+  '#rvTags{display:none}',
+  '#imgSrcSeg+.ddsel,#imgSrcSeg~.ddsel{margin-top:2px}',
+  '#abgBox .note{display:none}'
+].join('\n');
+document.head.appendChild(css);
+
+const TARGETS = '#reelSheet .seg, #reelSheet .qchips, #rvScenes, #imgSrcSeg, #abgGrid';
+const itemsOf = box => Array.from(box.children).filter(b => b.tagName === 'BUTTON');
+const labelOf = b => { const sp = b.querySelector(':scope > span'); const t = (sp && sp.textContent.trim()) || b.textContent.trim(); return t.replace(/\s+/g, ' '); };
+const isOn = b => b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true';
+
+function sync(box){
+  const items = itemsOf(box);
+  let sel = box._ddsel;
+  if(!items.length){ box.classList.remove('dd-src'); if(sel) sel.hidden = true; return; }
+  if(!sel){
+    sel = document.createElement('select'); sel.className = 'ddsel'; box._ddsel = sel; sel._box = box;
+    if(box.id) sel.id = box.id + 'Dd';
+    sel.addEventListener('change', () => { const b = itemsOf(box)[+sel.value]; if(b && !b.disabled) b.click(); setTimeout(() => sync(box), 60); });
+    box.parentNode.insertBefore(sel, box);
+  }
+  box.classList.add('dd-src'); sel.hidden = false;
+  const labels = items.map(labelOf), onIdx = items.findIndex(isOn);
+  const sig = labels.join('\u0001') + '\u0002' + (onIdx < 0 ? 'x' : '');
+  if(sel._sig !== sig){
+    sel._sig = sig; sel.textContent = '';
+    if(onIdx < 0){ const o = new Option(document.documentElement.lang === 'en' ? '— choose —' : '— বেছে নিন —', ''); o.disabled = true; sel.appendChild(o); }
+    labels.forEach((l, i) => sel.appendChild(new Option(l, String(i))));
+  }
+  const want = onIdx < 0 ? '' : String(onIdx);
+  if(sel.value !== want) sel.value = want;
+}
+function syncAll(){ document.querySelectorAll(TARGETS).forEach(box => { if(!box.closest('.dd-skip')) sync(box); }); }
+
+let pend = false;
+const run = () => { if(pend) return; pend = true; requestAnimationFrame(() => { pend = false; syncAll(); }); };
+const mo = new MutationObserver(muts => { for(const m of muts){ const t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+  if(t && t.tagName !== 'SELECT' && t.tagName !== 'OPTION' && !t.closest('select.ddsel')){ run(); return; } } });
+function start(){
+  syncAll();
+  ['reelSheet', 'des-image'].forEach(id => { const el = document.getElementById(id); if(el) mo.observe(el, { subtree:true, childList:true, attributes:true, attributeFilter:['class'], characterData:true }); });
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+window.addEventListener('load', run);
 })();
 </script>
 </body>
