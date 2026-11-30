@@ -3847,7 +3847,12 @@ function initPwa(){
   $('updateBtn').addEventListener('click', () => location.reload());
   if(isStandalone()) $('installBtn3').classList.add('hidden');
   if(onWeb && 'serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const check = () => { try{ reg.update(); }catch(e){} };
+      check(); setInterval(check, 30 * 60 * 1000); document.addEventListener('visibilitychange', () => { if(!document.hidden) check(); });
+    }).catch(() => {});
+    const hadCtl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if(hadCtl) $('updateBar').classList.remove('hidden'); });
     navigator.serviceWorker.addEventListener('message', e => { if(e.data && e.data.type === 'UPDATED') $('updateBar').classList.remove('hidden'); });
   }
 }
